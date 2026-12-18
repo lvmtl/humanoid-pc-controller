@@ -6,7 +6,7 @@
 
 ![Finch 在 MuJoCo 中摆臂和交替抬腿](docs/finch.gif)
 
-**v0.1.0 仅用于仿真。** 自带的 Finch 模型固定躯干，左右各有肩、肘、腕、髋、膝、踝六个单轴关节。双脚悬空，关闭碰撞。演示用于检查关节跟踪，尚未实现站立平衡、行走、实机总线或硬实时调度。
+**v0.2.0 · 单关节 CAN 台架** 支持达妙 DM4310 MIT 协议、跨平台虚拟总线和 Linux SocketCAN。Finch 仍是固定躯干、关闭接触的仿真模型，尚未实现平衡和实机全身控制。
 
 ## 快速开始
 
@@ -21,7 +21,20 @@ hpc doctor
 hpc demo
 ```
 
-默认按 2 毫秒一步运行 6 秒仿真，共 3,000 步。500 Hz 表示仿真频率，电脑实际耗时随性能变化。
+## 无硬件测试
+
+```sh
+hpc can demo
+hpc can doctor
+hpc can calibrate --out runs/elbow.json
+hpc can doctor --calibration runs/elbow.json
+```
+
+以上命令使用进程内虚拟电机。标定文件只创建一次，已有文件不会被覆盖。参阅 [CAN 台架指南](docs/can.md) 了解 Linux vcan、故障注入和实机只读限制。
+
+## MuJoCo 仿真结果
+
+`hpc demo` 默认按 2 毫秒一步运行 6 秒仿真，共 3,000 步。500 Hz 表示仿真频率，电脑实际耗时随性能变化。
 
 - 用浏览器打开 `runs/finch/tracking.svg`。橙色是目标角度，青色是实际角度，RMSE 是均方根误差，各图纵轴独立缩放。
 - 用表格软件打开 `runs/finch/trace.csv`。每行记录时间、各关节目标角、实际角、角速度和指令力矩。
@@ -51,4 +64,4 @@ for tick in range(500):
 print(state.time, state.position["left_elbow"])
 ```
 
-每一步提交完整关节目标，单位为弧度。修改 [YAML](src/humanoid_pc/assets/finch.yaml) 和 [MJCF](src/humanoid_pc/assets/finch.xml) 后，用 `hpc doctor --config 文件路径` 校验，再用 `Robot(config="文件路径")` 加载。内置演示固定使用 Finch。状态异常会锁定控制器，排除原因后重新创建实例。请勿将本版本直接接入真实电机。
+每一步提交完整关节目标，单位为弧度。修改 [YAML](src/humanoid_pc/assets/finch.yaml) 和 [MJCF](src/humanoid_pc/assets/finch.xml) 后，用 `hpc doctor --config 文件路径` 校验，再用 `Robot(config="文件路径")` 加载。内置演示固定使用 Finch。状态异常会锁定控制器，排除原因后重新创建实例。请勿用 Finch 控制器驱动真实电机。

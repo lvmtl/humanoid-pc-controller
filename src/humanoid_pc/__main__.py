@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from . import DEFAULT_CONFIG, Robot
+from .bench import cli
 from .demo import march
 
 
@@ -91,6 +92,7 @@ def run(robot, steps, out, viewer=False):
 def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
+    cli.register(commands)
     doctor = commands.add_parser(
         "doctor", help="validate config and simulate one neutral tick"
     )
@@ -102,6 +104,8 @@ def main():
     for sub in [doctor, demo]:
         sub.add_argument("--backend", choices=["mock", "mujoco"], default="mujoco")
     args = parser.parse_args()
+    if args.cmd == "can":
+        return cli.run(args)
     try:
         if args.cmd == "doctor":
             robot = Robot(args.config, args.backend)

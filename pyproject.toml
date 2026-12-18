@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "humanoid-pc-controller"
-version = "0.1.0"
-description = "Joint control sandbox for fixed-base humanoids with MuJoCo and mock actuators"
+version = "0.2.0"
+description = "Humanoid simulation and single-joint CAN bench toolkit"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

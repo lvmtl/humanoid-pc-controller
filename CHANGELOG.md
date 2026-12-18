@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Added classic SocketCAN and paired virtual endpoints, a DM4310 MIT driver and deterministic motor emulator.
+- Added JSON diagnostics, virtual fault injection and profile-bound single-axis software zero calibration.
+- Added Linux vcan regression coverage and a virtual feedback publisher. Existing Robot backends remain simulation-only.
+
 ## 0.1.0
 
 - Added Finch, a fixed-base 12-hinge MuJoCo model, and an independent rotor backend.

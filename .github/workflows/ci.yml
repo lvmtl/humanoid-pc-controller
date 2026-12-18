@@ -20,3 +20,11 @@ jobs:
       - run: python -m pip install dist/*.whl
       - run: python -m pytest -q
       - run: hpc doctor && hpc demo --seconds 2
+      - run: hpc can demo && hpc can calibrate --out runs/zero.json && hpc can doctor --calibration runs/zero.json
+      - name: Verify Linux SocketCAN on an isolated virtual CAN link
+        if: runner.os == 'Linux'
+        run: |
+          sudo modprobe vcan
+          sudo ip link add dev vcan0 type vcan
+          sudo ip link set dev vcan0 up
+          HPC_TEST_VCAN=1 python -m pytest -q tests/test_vcan.py

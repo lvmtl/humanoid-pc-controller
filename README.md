@@ -6,7 +6,7 @@ Run a 12-joint humanoid on your laptop. Send joint angles from Python, inspect t
 
 ![Finch moving its arms and legs on a fixed base in MuJoCo](docs/finch.gif)
 
-**v0.1.0 · simulation only.** Finch has a fixed torso and six sagittal hinges per side. Its feet move in the air. Contacts are disabled. This example tests joint tracking. Balance, walking, physical drivers and real-time scheduling are outside this release.
+**v0.2.0 · Single-joint CAN bench.** Try the DM4310 MIT driver on a virtual bus or inspect periodic feedback through Linux SocketCAN. Finch remains a fixed-base simulation with contacts disabled. Whole-body hardware control and balance remain out of scope.
 
 ## Run from a checkout
 
@@ -22,7 +22,20 @@ hpc demo
 hpc demo --backend mock --out runs/mock
 ```
 
-The default run advances 3,000 fixed steps in six simulated seconds. Open `runs/finch/tracking.svg` in a browser to compare target and measured positions. Each panel uses its own vertical scale. `trace.csv` records time and each joint's target, position, velocity and commanded torque. Reusing an output directory replaces these two files.
+## Hardware-free CAN check
+
+```sh
+hpc can demo
+hpc can doctor
+hpc can calibrate --out runs/elbow.json
+hpc can doctor --calibration runs/elbow.json
+```
+
+These commands use an in-process emulator. Choose a new path for each calibration. See the [CAN bench guide](docs/can.md) for vcan, passive diagnostics and limits.
+
+## MuJoCo results
+
+The default `hpc demo` run advances 3,000 fixed steps in six simulated seconds. Open `runs/finch/tracking.svg` in a browser to compare target and measured positions. Each panel uses its own vertical scale. `trace.csv` records time and each joint's target, position, velocity and commanded torque. Reusing an output directory replaces these two files.
 
 For a live window on a desktop with OpenGL use one of the following.
 
@@ -52,4 +65,4 @@ Each step consumes a complete mapping in radians and returns an independent snap
 
 ## Development
 
-See [development and tests](CONTRIBUTING.md) and [release notes](CHANGELOG.md). Future candidates include single-actuator bench tests, SocketCAN and calibration. Do not use this simulation controller to operate physical motors.
+See [development and tests](CONTRIBUTING.md) and [release notes](CHANGELOG.md). The bench is separate from Robot. Physical motion has not been validated.
