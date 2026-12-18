@@ -1,10 +1,12 @@
 import argparse
 import csv
+import json
 import time
 from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 from . import DEFAULT_CONFIG, Robot
 from .bench import cli
@@ -45,7 +47,7 @@ def run(robot, steps, out, viewer=False):
     if viewer:
         import mujoco.viewer
 
-        sim = robot.backend
+        sim = robot.simulation
         context = mujoco.viewer.launch_passive(sim.model, sim.data)
     rows = []
     with context as window:
@@ -93,6 +95,11 @@ def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
     cli.register(commands)
+    report = commands.add_parser(
+        "compare", help="compare Finch backends and export interactive replay"
+    )
+    report.add_argument("--seconds", type=float, default=6.0)
+    report.add_argument("--out", type=Path, default=Path("runs/compare"))
     doctor = commands.add_parser(
         "doctor", help="validate config and simulate one neutral tick"
     )
@@ -100,27 +107,47 @@ def main():
     demo = commands.add_parser("demo", help="run Finch suspended march")
     demo.add_argument("--seconds", type=float, default=6)
     demo.add_argument("--viewer", action="store_true")
-    demo.add_argument("--out", type=Path, default=Path("runs/finch"))
+    demo.add_argument("--out", type=Path, default=None)
     for sub in [doctor, demo]:
-        sub.add_argument("--backend", choices=["mock", "mujoco"], default="mujoco")
+        sub.add_argument("--can-map", type=Path)
+        sub.add_argument(
+            "--backend", choices=["mock", "mujoco", "virtual_can"], default="mujoco"
+        )
     args = parser.parse_args()
     if args.cmd == "can":
         return cli.run(args)
     try:
-        if args.cmd == "doctor":
-            robot = Robot(args.config, args.backend)
-            robot.step(robot.get_state().position)
+        if args.cmd == "compare":
+            from .compare import compare
+
+            stats = compare(args.seconds, args.out)
             print(
-                f"OK | {args.backend} | {len(robot.names)} joints | {robot.frequency} Hz simulation | one step passed"
+                f"{stats['steps']} steps | max difference {stats['max_abs_delta_rad']:.7f} rad | {args.out}/index.html"
             )
+            return
+        if args.cmd == "doctor":
+            with Robot(args.config, args.backend, can_map=args.can_map) as robot:
+                robot.step(robot.get_state().position)
+                print(
+                    f"OK | {args.backend} | {len(robot.names)} joints | {robot.frequency} Hz simulation | one step passed"
+                )
+                if robot.manager:
+                    print(json.dumps(robot.manager.diagnostics(), indent=2))
         else:
-            if args.viewer and args.backend != "mujoco":
-                parser.error("viewer requires mujoco")
+            if args.viewer and args.backend == "mock":
+                parser.error("viewer requires mujoco or virtual_can")
             if not 0.002 <= args.seconds <= 120:
                 parser.error("seconds must be between 0.002 and 120")
-            robot = Robot(backend=args.backend)
-            run(robot, round(args.seconds * robot.frequency), args.out, args.viewer)
-    except (RuntimeError, ValueError, OSError) as exc:
+            out = args.out or Path(
+                "runs/virtual_can" if args.backend == "virtual_can" else "runs/finch"
+            )
+            with Robot(backend=args.backend, can_map=args.can_map) as robot:
+                run(robot, round(args.seconds * robot.frequency), out, args.viewer)
+            if robot.manager and out.is_dir():
+                (out / "can.json").write_text(
+                    json.dumps(robot.manager.diagnostics(), indent=2), encoding="utf8"
+                )
+    except (RuntimeError, ValueError, OSError, yaml.YAMLError) as exc:
         parser.error(str(exc))
 
 

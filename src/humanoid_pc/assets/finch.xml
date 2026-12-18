@@ -19,6 +19,7 @@
     <geom type="plane" size="0 0 .1" material="floor"/>
     <camera name="front" pos="2.05 -1.18 1.12" xyaxes=".5 .866 0 -.12 .07 .99" fovy="39"/>
     <body name="torso" pos="0 0 .79">
+      <site name="imu" pos="0 0 .2" size=".002" rgba="0 0 0 0"/>
       <geom type="box" size=".095 .145 .125" pos="0 0 .22"/>
       <geom type="box" size=".082 .12 .085" material="carbon" pos="0 0 .055"/>
       <geom type="box" size=".01 .09 .017" material="signal" pos=".095 0 .25"/>
@@ -100,6 +101,10 @@
       </body>
     </body>
   </worldbody>
+  <sensor>
+    <accelerometer name="torso_acc" site="imu"/>
+    <gyro name="torso_gyro" site="imu"/>
+  </sensor>
   <actuator>
     <motor name="left_shoulder" joint="left_shoulder"/>
     <motor name="left_elbow" joint="left_elbow"/>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Run Finch through four in-process CAN buses and twelve MIT torque endpoints with the existing Robot interface.
+- Calibrate simulated encoder offsets at initialization, route frames by ID and latch group faults on invalid feedback.
+- Add simulated torso IMU readings, an optional C++ periodic worker and an interactive offline comparison report.
+- Keep the single-motor SocketCAN bench separate. No physical whole-body output.
+
 ## 0.2.0
 
 - Added classic SocketCAN and paired virtual endpoints, a DM4310 MIT driver and deterministic motor emulator.

@@ -6,7 +6,7 @@ Run a 12-joint humanoid on your laptop. Send joint angles from Python, inspect t
 
 ![Finch moving its arms and legs on a fixed base in MuJoCo](docs/finch.gif)
 
-**v0.2.0 · Single-joint CAN bench.** Try the DM4310 MIT driver on a virtual bus or inspect periodic feedback through Linux SocketCAN. Finch remains a fixed-base simulation with contacts disabled. Whole-body hardware control and balance remain out of scope.
+**v0.3.0 · Finch multi-joint control.** Use the same Robot API with direct MuJoCo or 12 simulated drives on four virtual CAN buses. No kernel modules required. Finch is fixed at the torso with contact disabled. Whole-body output stays in simulation.
 
 ## Run from a checkout
 
@@ -22,7 +22,27 @@ hpc demo
 hpc demo --backend mock --out runs/mock
 ```
 
-## Hardware-free CAN check
+## 12-joint virtual CAN
+
+```sh
+hpc doctor --backend virtual_can
+hpc demo --backend virtual_can
+hpc compare
+```
+
+Open `runs/compare/index.html` in your browser to replay each joint. See [multi-joint control](docs/virtual-can.md) for routing, calibration, faults, the viewer and pacing. Switch the example below to `backend="mujoco"` to bypass CAN.
+
+```python
+from humanoid_pc import Robot
+from humanoid_pc.demo import march
+
+with Robot(backend="virtual_can") as robot:
+    for i in range(1, 1001):
+        state = robot.step(march(i * robot.dt))
+    print(state.position["left_knee"], state.imu)
+```
+
+## Single-motor bench
 
 ```sh
 hpc can demo

@@ -21,6 +21,12 @@ jobs:
       - run: python -m pytest -q
       - run: hpc doctor && hpc demo --seconds 2
       - run: hpc can demo && hpc can calibrate --out runs/zero.json && hpc can doctor --calibration runs/zero.json
+      - name: Exercise packaged Finch virtual buses and replay
+        run: |
+          hpc doctor --backend virtual_can
+          hpc demo --backend virtual_can --seconds 2
+          hpc compare --seconds 2
+          python examples/finch_control.py
       - name: Verify Linux SocketCAN on an isolated virtual CAN link
         if: runner.os == 'Linux'
         run: |

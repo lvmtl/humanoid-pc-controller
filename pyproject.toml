@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "humanoid-pc-controller"
-version = "0.2.0"
-description = "Humanoid simulation and single-joint CAN bench toolkit"
+version = "0.3.0"
+description = "Humanoid joint control with MuJoCo and multi-bus virtual CAN"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -22,7 +22,7 @@ hpc = "humanoid_pc.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-humanoid_pc = ["assets/*.yaml", "assets/*.xml"]
+humanoid_pc = ["assets/*.yaml", "assets/*.xml", "assets/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

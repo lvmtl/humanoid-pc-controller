@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from ._core import Controller, Joint
+from ._core import Controller, Joint, periodic
 
 DEFAULT_CONFIG = Path(__file__).with_name("assets") / "finch.yaml"
 
@@ -19,11 +19,18 @@ class UniqueLoader(yaml.SafeLoader):
 
 
 @dataclass(frozen=True)
+class IMU:
+    acceleration: tuple[float, float, float]
+    angular_velocity: tuple[float, float, float]
+
+
+@dataclass(frozen=True)
 class State:
     time: float
     position: dict[str, float]
     velocity: dict[str, float]
     torque: dict[str, float]
+    imu: IMU | None = None
 
 
 class Mock:
@@ -77,6 +84,20 @@ class Simulation:
             self.vids.append(j.dofadr[0])
             self.aids.append(a.id)
         mj.mj_forward(m, self.data)
+        self.has_imu = all(
+            mj.mj_name2id(m, mj.mjtObj.mjOBJ_SENSOR, n) >= 0
+            for n in ("torso_acc", "torso_gyro")
+        )
+
+    def imu(self):
+        if self.has_imu:
+            return IMU(
+                *(
+                    tuple(map(float, self.data.sensor(n).data))
+                    for n in ("torso_acc", "torso_gyro")
+                )
+            )
+        return None
 
     @property
     def q(self):
@@ -101,7 +122,7 @@ class Simulation:
 class Robot:
     """One synchronous step per command. Recreate the instance after a state fault."""
 
-    def __init__(self, config=DEFAULT_CONFIG, backend="mujoco"):
+    def __init__(self, config=DEFAULT_CONFIG, backend="mujoco", *, can_map=None):
         path = Path(config)
         spec = yaml.load(path.read_text(encoding="utf8"), Loader=UniqueLoader)
         if not isinstance(spec, dict) or set(spec) != {"model", "frequency", "joints"}:
@@ -134,16 +155,30 @@ class Robot:
                 raise ValueError(f"expected numeric parameters: {name}")
             params.append(Joint(*values))
         self._core = Controller(params)
+        self.closed = False
+        self.simulation = None
+        self.manager = None
+        if can_map is not None and backend != "virtual_can":
+            raise ValueError("can_map requires virtual_can")
         if backend == "mock":
             self.backend = Mock(len(joints), self.dt)
-        elif backend == "mujoco":
-            self.backend = Simulation(path.parent / spec["model"], joints, self.dt)
+        elif backend in ("mujoco", "virtual_can"):
+            self.simulation = Simulation(path.parent / spec["model"], joints, self.dt)
+            self.backend = self.simulation
+            if backend == "virtual_can":
+                from .virtual_can import DEFAULT_MAP, MotorManager
+
+                self.manager = MotorManager(
+                    self.simulation, joints, DEFAULT_MAP if can_map is None else can_map
+                )
+                self.backend = self.manager
         else:
-            raise ValueError("backend must be mock or mujoco")
+            raise ValueError("backend must be mock, mujoco or virtual_can")
         self._tau = np.zeros(len(joints))
         self._ticks = 0
         self.fault = None
         self._compute(self.backend.q)
+        self._imu = self.simulation.imu() if self.simulation else None
 
     def _compute(self, goal):
         b = self.backend
@@ -158,20 +193,57 @@ class Robot:
             named(self.backend.q),
             named(self.backend.dq),
             named(self._tau),
+            self._imu,
         )
 
     def step(self, targets: Mapping[str, float]) -> State:
+        if self.closed:
+            raise RuntimeError("robot closed")
         if self.fault:
             raise RuntimeError(f"latched fault: {self.fault}")
         if set(targets) != set(self.names):
             raise ValueError("provide exactly one target per joint")
         goal = [float(targets[n]) for n in self.names]
         try:
-            self._tau = self._compute(goal)
-            self.backend.advance(self._tau)
+            tau = self._compute(goal)
+            sent = self.backend.advance(tau)
+            self._tau = tau if sent is None else sent
             self._ticks += 1
+            if self.simulation:
+                self._imu = self.simulation.imu()
             self._compute(goal)  # Validate the resulting state before returning it.
         except RuntimeError as error:
             self.fault = str(error)
+            if self.manager is not None:
+                self.manager.stop(fault=True)
+                self._tau.fill(0)
             raise
         return self.get_state()
+
+    def run_periodic(self, policy, steps):
+        """Call policy(state) on a paced worker. This blocks the caller until done."""
+        if self.closed or self.fault:
+            raise RuntimeError("inactive robot")
+        if type(steps) is not int or steps < 1:
+            raise ValueError("positive step count required")
+
+        def tick(_):
+            self.step(policy(self.get_state()))
+
+        try:
+            return periodic(self.frequency, steps, tick)
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self):
+        if self.manager is not None:
+            self.manager.stop()
+        self.closed = True
+        self._tau.fill(0)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()

@@ -6,7 +6,7 @@
 
 ![Finch 在 MuJoCo 中摆臂和交替抬腿](docs/finch.gif)
 
-**v0.2.0 · 单关节 CAN 台架** 支持达妙 DM4310 MIT 协议、跨平台虚拟总线和 Linux SocketCAN。Finch 仍是固定躯干、关闭接触的仿真模型，尚未实现平衡和实机全身控制。
+**v0.3.0 · Finch 多关节控制** 用同一个 Robot 接口切换 MuJoCo 直连和 12 电机虚拟 CAN。4 条进程内总线各连接 3 个关节，Mac 和 Linux 均无需 CAN 硬件。Finch 躯干固定，关闭接触。此版本仅在仿真中控制全身。
 
 ## 快速开始
 
@@ -21,7 +21,27 @@ hpc doctor
 hpc demo
 ```
 
-## 无硬件测试
+## 12 关节虚拟 CAN
+
+```sh
+hpc doctor --backend virtual_can
+hpc demo --backend virtual_can
+hpc compare
+```
+
+浏览器打开 `runs/compare/index.html`，切换关节、播放或拖动时间轴。查看 [多关节指南](docs/virtual-can.md) 了解路由、批量标定、丢帧保护、3D 窗口和定时线程。以下示例改用 `backend="mujoco"` 即可直连同一动力学模型。
+
+```python
+from humanoid_pc import Robot
+from humanoid_pc.demo import march
+
+with Robot(backend="virtual_can") as robot:
+    for i in range(1, 1001):
+        state = robot.step(march(i * robot.dt))
+    print(state.position["left_knee"], state.imu)
+```
+
+## 单电机台架
 
 ```sh
 hpc can demo

@@ -2,6 +2,9 @@
 #include <pybind11/stl.h>
 #include <algorithm>
 #include <cmath>
+#include <chrono>
+#include <thread>
+#include <exception>
 #include <stdexcept>
 #include <vector>
 
@@ -46,7 +49,55 @@ public:
     }
 };
 
+// Optional wall-clock pacing for simulation. Each callback holds the GIL.
+// Deadlines use a monotonic clock. Rebase after overruns to avoid catch-up bursts.
+static pybind11::dict periodic(int hz, int steps, pybind11::function tick) {
+    namespace py = pybind11;
+    using Clock = std::chrono::steady_clock;
+    if (hz < 1 || hz > 10000 || steps < 1)
+        throw std::invalid_argument("invalid periodic run");
+    const auto period = std::chrono::nanoseconds(1000000000 / hz);
+    int misses = 0;
+    double max_us = 0;
+    std::exception_ptr error;
+    const auto start = Clock::now();
+    {
+        py::gil_scoped_release release;
+        std::thread worker([&] {
+            try {
+                auto next = Clock::now();
+                for (int i = 0; i < steps; ++i) {
+                    std::this_thread::sleep_until(next);
+                    const auto begin = Clock::now();
+                    {
+                        py::gil_scoped_acquire acquire;
+                        tick(i);
+                    }
+                    const auto end = Clock::now();
+                    max_us = std::max(max_us, std::chrono::duration<double, std::micro>(end - begin).count());
+                    next += period;
+                    if (end > next) {
+                        ++misses;
+                        next = end + period;
+                    }
+                }
+            } catch (...) {
+                error = std::current_exception();
+            }
+        });
+        worker.join();
+    }
+    if (error) std::rethrow_exception(error);
+    py::dict result;
+    result["steps"] = steps;
+    result["deadline_misses"] = misses;
+    result["max_callback_us"] = max_us;
+    result["elapsed_s"] = std::chrono::duration<double>(Clock::now() - start).count();
+    return result;
+}
+
 PYBIND11_MODULE(_core, m) {
+    m.def("periodic", &periodic);
     namespace py = pybind11;
     py::class_<Joint>(m, "Joint")
         .def(py::init<double, double, double, double, double, double>());

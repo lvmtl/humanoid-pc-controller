@@ -144,7 +144,18 @@ class Damiao:
                 raise ValueError("bad DM4310 feedback length")
             if data[0] & 15 != p.motor_id:
                 continue
-            return Feedback(
-                data[0] >> 4, *_decode(p.feedback_layout, data[1:6]), *data[6:]
-            )
+            return decode_feedback(p, frame)
         raise TimeoutError("no matching motor feedback")
+
+
+def decode_feedback(profile, frame):
+    data = frame.data
+    if (
+        frame.id != profile.feedback_id
+        or len(data) != 8
+        or data[0] & 15 != profile.motor_id
+    ):
+        raise ValueError(f"invalid feedback for {profile.joint}")
+    return Feedback(
+        data[0] >> 4, *_decode(profile.feedback_layout, data[1:6]), *data[6:]
+    )
