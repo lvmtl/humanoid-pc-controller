@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Added Finch 18 with hip yaw/roll and ankle roll, foot trajectory planning and contact ZMP feedback.
+- Added single support, in-place marching and one forward step through MuJoCo and 18 virtual drives.
+- Added offline gait replay, CSV traces, JSON acceptance checks and six backend/mode trials. Earlier Finch 12 commands remain available.
+
 ## 0.4.0
 
 - Added free-base crouch-to-stand control with ground contacts, torso IMU estimation, CoM, sagittal FK/IK and foot-load feedback.

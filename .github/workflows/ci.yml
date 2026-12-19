@@ -31,6 +31,8 @@ jobs:
         run: |
           hpc stand
           hpc stand --backend virtual_can --push 20
+      - name: Run packaged Finch 18 step
+        run: hpc gait --mode step --backend virtual_can
       - name: Verify Linux SocketCAN on an isolated virtual CAN link
         if: runner.os == 'Linux'
         run: |

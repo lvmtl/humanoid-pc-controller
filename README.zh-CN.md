@@ -2,11 +2,11 @@
 
 [English](README.md) · [配置规范](docs/configuration.md) · [贡献指南](CONTRIBUTING.md)
 
-在电脑上用 Python 指定关节角度，由 C++17 计算力矩。可在 MuJoCo 和虚拟电机之间切换，直接对比关节跟踪曲线。无需实机、ROS 或额外下载模型。
+在电脑上运行 Finch 18 步态实验和 Finch 12 关节控制实验，无需实机、ROS 或额外下载模型。
 
-![Finch 依靠双脚从屈膝姿势起身](docs/stand.gif)
+![Finch 18 在虚拟 CAN 控制下迈出左脚](docs/step.gif)
 
-**v0.4.0 · 自由基座双脚站立** 在重力和地面接触下，Finch 从屈膝姿势伸腿站稳。可选 MuJoCo 直连或 12 电机虚拟 CAN。双脚始终在地面上，模型没有躯干固定约束。详见 [实验与验收条件](docs/standing.md)。
+**v0.5.0 · Finch 18** 在自由浮动基座和地面接触下，完成左右重心转移、单脚悬停、原地踏步和向前迈出一步。支持 MuJoCo 直连和 18 个虚拟 CAN 电机。详见 [步态控制与验收文档](docs/gait.md)。
 
 ## 快速开始
 
@@ -17,11 +17,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install .
-hpc stand
-hpc stand --backend virtual_can --push 20 --out runs/push
+hpc gait --mode step --backend virtual_can
+hpc gait --mode hold
+hpc gait --mode march
 ```
 
-浏览器打开 `runs/push/stand.svg` 查看高度、承重、姿态与支撑裕量。macOS 下使用 `mjpython -m humanoid_pc stand --viewer --backend virtual_can` 观察 3D 起身。Linux 图形桌面执行 `hpc stand --viewer`。以下 `hpc demo` 保留 V0.3 固定基座演示。
+打开 `runs/gait_step_virtual_can/index.html` 回放第一步，观察足底载荷、离地高度、重心和零力矩点（ZMP）。macOS 三维窗口使用 `mjpython -m humanoid_pc gait --backend virtual_can --viewer`，Linux 图形桌面执行 `hpc gait --viewer`。
+
+`hpc stand` 仍使用 Finch 12 进行 [屈膝起身测试](docs/standing.md)，`hpc demo` 保留固定基座关节演示。
 
 ## 12 关节虚拟 CAN
 

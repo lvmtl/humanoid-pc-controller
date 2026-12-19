@@ -95,6 +95,13 @@ def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
     cli.register(commands)
+    gait = commands.add_parser(
+        "gait", help="Finch 18 single support, march or forward step"
+    )
+    gait.add_argument("--mode", choices=["step", "march", "hold"], default="step")
+    gait.add_argument("--backend", choices=["mujoco", "virtual_can"], default="mujoco")
+    gait.add_argument("--viewer", action="store_true")
+    gait.add_argument("--out", type=Path)
     stand = commands.add_parser("stand", help="free-base squat-to-stand validation")
     stand.add_argument("--backend", choices=["mujoco", "virtual_can"], default="mujoco")
     stand.add_argument("--seconds", type=float, default=6.0)
@@ -125,6 +132,20 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd == "gait":
+            from .gait_report import run_gait
+
+            out = args.out or Path("runs") / ("gait_" + args.mode + "_" + args.backend)
+            result = run_gait(args.mode, args.backend, out, args.viewer)
+            print(
+                f"{args.mode} | {args.backend} | {result['steps']} steps | {out}/summary.json"
+            )
+            if not result["passed"]:
+                raise RuntimeError(
+                    "failed: "
+                    + ", ".join(k for k, v in result["checks"].items() if not v)
+                )
+            return
         if args.cmd == "stand":
             from .stand_report import trial
 

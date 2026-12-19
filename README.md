@@ -2,11 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [Configuration](docs/configuration.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
-Run a 12-joint humanoid on your laptop. Send joint angles from Python, inspect the torques computed in C++17 and compare tracking in MuJoCo and a mock motor bank. No hardware, ROS or downloaded robot assets required.
+Run Finch 18 gait trials and Finch 12 joint-control experiments on a laptop. No hardware, ROS or downloaded robot assets required.
 
-![Finch rises from a crouch on two feet in MuJoCo](docs/stand.gif)
+![Finch 18 takes a forward step on virtual CAN](docs/step.gif)
 
-**v0.4.0 · Free-base standing.** Finch rises from a two-foot crouch under gravity with an unactuated floating base. Run the same balance policy directly in MuJoCo or through twelve virtual CAN drives. See [the experiment and acceptance criteria](docs/standing.md).
+**v0.5.0 · Finch 18** shifts its weight, balances on one foot, marches in place and takes a forward step. Run it in MuJoCo with direct torque control or 18 virtual CAN motors. See [gait control and acceptance checks](docs/gait.md).
 
 ## Run from a checkout
 
@@ -17,12 +17,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install .
-hpc stand
-hpc stand --backend virtual_can --push 20 --out runs/push
-hpc demo --backend mock --out runs/mock
+hpc gait --mode step --backend virtual_can
+hpc gait --mode hold
+hpc gait --mode march
 ```
 
-Open `runs/push/stand.svg` to inspect the response. Use `mjpython -m humanoid_pc stand --viewer --backend virtual_can` on macOS or `hpc stand --viewer` on a Linux desktop. The earlier fixed-base demo remains available below.
+Open `runs/gait_step_virtual_can/index.html` for an offline replay of foot loads, clearance, center of mass and zero moment point (ZMP). On macOS use `mjpython -m humanoid_pc gait --backend virtual_can --viewer` for 3D. On a Linux desktop use `hpc gait --viewer`.
+
+`hpc stand` keeps the [Finch 12 squat-to-stand test](docs/standing.md). Use `hpc demo` for the original fixed-base tracker.
 
 ## 12-joint virtual CAN
 

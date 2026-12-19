@@ -56,8 +56,10 @@ def floating_xml():
 
 
 class FloatingPlant(Simulation):
-    def __init__(self):
-        self.model = m = mj.MjModel.from_xml_string(floating_xml())
+    def __init__(self, xml=None):
+        self.model = m = mj.MjModel.from_xml_string(
+            floating_xml() if xml is None else xml
+        )
         self.mj = mj
         self.data = mj.MjData(m)
         self.has_imu = True
