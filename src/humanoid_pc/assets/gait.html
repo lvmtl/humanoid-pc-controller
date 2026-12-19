@@ -41,12 +41,12 @@ canvas{display:block;width:100%;height:108px;margin:4px 0}.flag{background:#d5eb
 <footer>足底轮廓按实测中心位置绘制，省略微小转角。曲线使用仿真数据，拖动时间轴可查看任意时刻。</footer>
 <script>
 const {rows:r,report:a}=__PAYLOAD__, $=id=>document.getElementById(id);
-const names={step:'向前迈步',hold:'单脚悬停',march:'原地踏步'};
+const names={walk:'连续行走',step:'向前迈步',hold:'单脚悬停',march:'原地踏步'};
 $('title').textContent=names[a.mode]+' · 步态回放';
-$('meta').textContent=a.backend+'　 /　500 Hz　 /　'+a.steps+' 步　 /　'+(a.passed?'验收通过':'未通过');
+$('meta').textContent=a.backend+'　 /　500 Hz　 /　'+(a.measured_steps??a.steps)+' 步　 /　'+(a.passed?'验收通过':'未通过');
 const T=r.at(-1).time_s,seek=$('seek');
-seek.max=r.length-1;seek.value=r.reduce((m,v,k)=>v.left_clear_m>r[m].left_clear_m?k:m,0);
-const xy=(d,n)=>[165-800*d[n+'_y_m'],290-800*d[n+'_x_m']];
+seek.max=r.length-1;seek.value=a.mode==="walk"?0:r.reduce((m,v,k)=>v.left_clear_m>r[m].left_clear_m?k:m,0);
+const xy=(d,n)=>[165-800*d[n+'_y_m'],(a.mode==='walk'?190+800*r[+seek.value].base_x_m:290)-800*d[n+'_x_m']];
 const charts=[
  ['force',['left_N','right_N'],1,['#cb571d','#008579']],
  ['height',['left_clear_m','right_clear_m'],1000,['#cb571d','#008579']],
@@ -62,7 +62,7 @@ function build(){
   const lo=Math.floor(Math.min(0,...lines.map(l=>Math.min(...l)))),hi=Math.ceil(Math.max(...lines.map(l=>Math.max(...l))));
   const x=i=>40+(w-53)*i/(r.length-1),y=v=>h-22-(h-32)*(v-lo)/(hi-lo||1);
   g.font='11px monospace';
-  for(let t=0;t<=T;t++){let px=40+(w-53)*t/T;g.fillStyle='#e4ecf0';g.fillRect(px,6,1,h-26);g.fillStyle='#526577';g.fillText(t+'s',px-6,h-5)}
+  for(let t=0;t<=T;t+=Math.ceil(T/10)){let px=40+(w-53)*t/T;g.fillStyle='#e4ecf0';g.fillRect(px,6,1,h-26);g.fillStyle='#526577';g.fillText(t+'s',px-6,h-5)}
   for(let v of [lo,hi])g.fillText(v,2,y(v)+4);
   lines.forEach((line,j)=>{g.beginPath();line.forEach((v,i)=>g.lineTo(x(i),y(v)));g.strokeStyle=colors[j];g.lineWidth=1.6;g.setLineDash(j===2?[4,3]:[]);g.stroke()});
   return i=>{const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(layer,0,0);ctx.fillStyle='#162d45';ctx.fillRect(x(i)*ratio,4,ratio*1.5,(h-20)*ratio)};
@@ -73,7 +73,11 @@ function update(){
  const i=+seek.value,d=r[i];
  $('clock').textContent=d.time_s.toFixed(3)+' / '+T.toFixed(1)+' s';
  $('phase').textContent=d.left_N<1?'右脚支撑':d.right_N<1?'左脚支撑':'双脚支撑';
- $('stats').innerHTML=[['左脚载荷 / N',d.left_N],['右脚载荷 / N',d.right_N],['左脚前移 / cm',100*(d.left_x_m-r[0].left_x_m)],['躯干倾角 / °',d.tilt_deg]].map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(2)+'</b></div>').join('');
+ if(a.mode==='walk'){
+  const stages={ready:'准备',start:'起步',cruise:'巡航',brake:'减速',stop:'收步',stand:'站稳'};
+  $('phase').textContent=stages[d.phase]+' · '+a.events.filter(e=>e.contact_s<=d.time_s).length+' 步 · '+$('phase').textContent;
+ }
+ $('stats').innerHTML=[['左脚载荷 / N',d.left_N],['右脚载荷 / N',d.right_N],a.mode==='walk'?['基座前移 / cm',100*(d.base_x_m-.034)]:['左脚前移 / cm',100*(d.left_x_m-r[0].left_x_m)],['躯干倾角 / °',d.tilt_deg]].map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(2)+'</b></div>').join('');
  for(let n of ['left','right']){
   const [x,y]=xy(d,n),e=$(n),air=d[n+'_N']<1;
   e.setAttribute('x',x-46.4);e.setAttribute('y',y-89.6);e.setAttribute('stroke-dasharray',air?'6 4':'none');e.setAttribute('fill-opacity',air?.05:.27)
@@ -87,9 +91,9 @@ function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent='播�
 $('play').onclick=()=>{
  if(frame)return pause();
  if(+seek.value>=r.length-1)seek.value=0;
- const start=performance.now()-r[+seek.value].time_s*1000;
+ const start=performance.now()-(+seek.value+1)*1000*T/r.length;
  $('play').textContent='暂停';
- function loop(t){seek.value=Math.round((t-start)/2)-1;update();if(+seek.value>=r.length-1)pause();else frame=requestAnimationFrame(loop)}
+ function loop(t){seek.value=Math.round((t-start)*r.length/(1000*T))-1;update();if(+seek.value>=r.length-1)pause();else frame=requestAnimationFrame(loop)}
  frame=requestAnimationFrame(loop)
 };
 seek.oninput=()=>{pause();update()};window.onresize=build;build();

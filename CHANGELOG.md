@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Added continuous walking with adjustable distance, step length, cadence and lift.
+- Added LIPM ZMP preview, contact-gated transitions and automatic double-support stopping.
+- Added measured step events, offline replay and one-meter tests on both simulation backends.
+
 ## 0.5.0
 
 - Added Finch 18 with hip yaw/roll and ankle roll, foot trajectory planning and contact ZMP feedback.

@@ -186,21 +186,27 @@ class Gait(Stand):
         return f, mom / f.sum() if f.sum() > 1 else None, other
 
     def control(self):
+        t = self.d.time
+        return self.track(
+            target(t, self.mode), 0.5 + 0.5 * plan(t, self.mode)[1] / SHIFT
+        )
+
+    def track(self, qref, left, zmp_ref=None):
         m, d = self.m, self.d
-        t = d.time
         imu = self.plant.imu()
         roll, pitch, _ = self.imu.update(imu, DT)
-        qref = target(t, self.mode)
         vref = (qref - self.previous) / DT
         self.previous = qref
         centers = d.site_xpos[self.centers, :2]
         # The load schedule follows the lateral reference, never the measured tilt.
-        left = np.clip(0.5 + 0.5 * plan(t, self.mode)[1] / SHIFT, 0.0, 1.0)
+        left = np.clip(left, 0.0, 1.0)
         mid = left * centers[0] + (1 - left) * centers[1]
         gx, gy, _ = imu.angular_velocity
         goal = self.com[:2] + np.array(
             [0.18 * pitch + 0.055 * gy, -0.18 * roll - 0.055 * gx]
         )
+        if zmp_ref is not None:
+            goal += 0.35 * (zmp_ref - self.com[:2])
         _, zmp, _ = self.contacts()
         if zmp is not None:
             self.filtered += 0.07 * (zmp - self.filtered)

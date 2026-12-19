@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "humanoid-pc-controller"
-version = "0.5.0"
-description = "Free-base humanoid balance and stepping in MuJoCo with virtual CAN"
+version = "0.6.0"
+description = "Free-base humanoid walking with LIPM preview in MuJoCo with virtual CAN"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

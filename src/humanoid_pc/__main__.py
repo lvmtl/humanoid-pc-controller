@@ -95,6 +95,22 @@ def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
     cli.register(commands)
+    walk = commands.add_parser(
+        "walk", help="continuous Finch 18 walk with automatic stop"
+    )
+    walk.add_argument("--backend", choices=["mujoco", "virtual_can"], default="mujoco")
+    walk.add_argument("--distance", type=float, default=1.0, help="meters, 0.3–2")
+    walk.add_argument(
+        "--length", type=float, default=0.10, help="nominal step length, 0.07–0.11 m"
+    )
+    walk.add_argument(
+        "--cadence", type=float, default=24.0, help="18–30 steps per minute"
+    )
+    walk.add_argument(
+        "--lift", type=float, default=0.045, help="swing height, 0.035–0.055 m"
+    )
+    walk.add_argument("--viewer", action="store_true")
+    walk.add_argument("--out", type=Path)
     gait = commands.add_parser(
         "gait", help="Finch 18 single support, march or forward step"
     )
@@ -132,6 +148,28 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd == "walk":
+            from .walk_report import run_walk
+
+            out = args.out or Path("runs") / ("walk_" + args.backend)
+            result = run_walk(
+                out,
+                args.backend,
+                args.viewer,
+                distance=args.distance,
+                length=args.length,
+                cadence=args.cadence,
+                lift=args.lift,
+            )
+            print(
+                f"{args.backend} | {result['measured_steps']} steps | {result['distance_m']:.5f} m | {out}/summary.json"
+            )
+            if not result["passed"]:
+                raise RuntimeError(
+                    "failed: "
+                    + ", ".join(k for k, v in result["checks"].items() if not v)
+                )
+            return
         if args.cmd == "gait":
             from .gait_report import run_gait
 

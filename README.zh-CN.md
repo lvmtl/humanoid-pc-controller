@@ -4,9 +4,9 @@
 
 在电脑上运行 Finch 18 步态实验和 Finch 12 关节控制实验，无需实机、ROS 或额外下载模型。
 
-![Finch 18 在虚拟 CAN 控制下迈出左脚](docs/step.gif)
+![Finch 18 连续行走一米，四倍速播放](docs/walk.gif)
 
-**v0.5.0 · Finch 18** 在自由浮动基座和地面接触下，完成左右重心转移、单脚悬停、原地踏步和向前迈出一步。支持 MuJoCo 直连和 18 个虚拟 CAN 电机。详见 [步态控制与验收文档](docs/gait.md)。
+**v0.6.0 · 连续行走** 默认交替迈出 12 步，前进 1 米后收步站稳。支持可调步长、步频和抬脚高度。见 [线性倒立摆、ZMP 预瞄控制与验收说明](docs/walking.md)。
 
 ## 快速开始
 
@@ -17,6 +17,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install .
+hpc walk --backend virtual_can
+```
+
+打开 `runs/walk_virtual_can/index.html` 回放。macOS 三维窗口使用 `mjpython -m humanoid_pc walk --backend virtual_can --viewer`，Linux 使用 `hpc walk --viewer`。
+
+## 单步与原地踏步
+
+```sh
 hpc gait --mode step --backend virtual_can
 hpc gait --mode hold
 hpc gait --mode march

@@ -4,9 +4,9 @@
 
 Run Finch 18 gait trials and Finch 12 joint-control experiments on a laptop. No hardware, ROS or downloaded robot assets required.
 
-![Finch 18 takes a forward step on virtual CAN](docs/step.gif)
+![Finch 18 walking one meter at 4x speed](docs/walk.gif)
 
-**v0.5.0 · Finch 18** shifts its weight, balances on one foot, marches in place and takes a forward step. Run it in MuJoCo with direct torque control or 18 virtual CAN motors. See [gait control and acceptance checks](docs/gait.md).
+**v0.6.0 · Continuous walking.** Finch 18 takes twelve alternating steps over one meter and stops in double support. Tune length, cadence and clearance. See [LIPM, ZMP preview and acceptance checks](docs/walking.md).
 
 ## Run from a checkout
 
@@ -17,6 +17,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install .
+hpc walk --backend virtual_can
+```
+
+Open `runs/walk_virtual_can/index.html` for offline replay. On macOS run `mjpython -m humanoid_pc walk --backend virtual_can --viewer`. On Linux use `hpc walk --viewer`.
+
+## Single steps and marching
+
+```sh
 hpc gait --mode step --backend virtual_can
 hpc gait --mode hold
 hpc gait --mode march
