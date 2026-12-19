@@ -1,100 +1,74 @@
-# humanoid-pc-controller 中文指南
+# humanoid-pc-controller
 
-[English](README.md) · [配置规范](docs/configuration.md) · [贡献指南](CONTRIBUTING.md)
+**[English](README.md)** · [快速开始](#快速开始) · [行走控制原理](docs/walking.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
 
-在电脑上运行 Finch 18 步态实验和 Finch 12 关节控制实验，无需实机、ROS 或额外下载模型。
+在笔记本上运行 18 关节人形机器人 Finch。它能在 MuJoCo 中交替迈步，前进一米后收步站稳。你可以切换关节力矩直连和 18 个虚拟 CAN 电机，对比两条控制路径的效果。
 
-![Finch 18 连续行走一米，四倍速播放](docs/walk.gif)
+![Finch 18 在 MuJoCo 中交替行走 12 步，收步后双脚站稳](docs/walk.gif)
 
-**v0.6.0 · 连续行走** 默认交替迈出 12 步，前进 1 米后收步站稳。支持可调步长、步频和抬脚高度。见 [线性倒立摆、ZMP 预瞄控制与验收说明](docs/walking.md)。
+*Finch 18 · 虚拟 CAN · 4 倍速播放 · 仿真时长 34.6 秒*
+
+**全身运动仅在仿真中验证。** 运行示例无需实机、CAN 适配器、ROS 或模型训练。独立的 Linux SocketCAN 台架用于单电机诊断，尚未验证真实机器人行走。
 
 ## 快速开始
 
-建议使用 Python 3.11–3.13。macOS 需要 Xcode 命令行工具，Ubuntu 需要 C++17 编译器、对应的 Python 开发头文件和 venv。进入仓库目录执行以下命令。
+准备 Python 3.11–3.13 和 C++17 编译器。macOS 需安装 Xcode 命令行工具。Ubuntu 需安装 `build-essential python3-dev python3-venv`，开发头文件应与 Python 版本一致。
+
+在项目根目录打开终端，执行以下命令。
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -U pip
+python -m pip install --upgrade pip
 python -m pip install .
 hpc walk --backend virtual_can
 ```
 
-打开 `runs/walk_virtual_can/index.html` 回放。macOS 三维窗口使用 `mjpython -m humanoid_pc walk --backend virtual_can --viewer`，Linux 使用 `hpc walk --viewer`。
+用浏览器打开 **`runs/walk_virtual_can/index.html`**，拖动时间轴查看足底载荷、离地高度和零力矩点（ZMP）。同目录的 `summary.json` 保存验收结果，`walk.csv` 保存 500 Hz 原始数据。使用 `--out` 可为不同实验指定独立目录。
 
-## 单步与原地踏步
-
-```sh
-hpc gait --mode step --backend virtual_can
-hpc gait --mode hold
-hpc gait --mode march
-```
-
-打开 `runs/gait_step_virtual_can/index.html` 回放第一步，观察足底载荷、离地高度、重心和零力矩点（ZMP）。macOS 三维窗口使用 `mjpython -m humanoid_pc gait --backend virtual_can --viewer`，Linux 图形桌面执行 `hpc gait --viewer`。
-
-`hpc stand` 仍使用 Finch 12 进行 [屈膝起身测试](docs/standing.md)，`hpc demo` 保留固定基座关节演示。
-
-## 12 关节虚拟 CAN
-
-```sh
-hpc doctor --backend virtual_can
-hpc demo --backend virtual_can
-hpc compare
-```
-
-浏览器打开 `runs/compare/index.html`，切换关节、播放或拖动时间轴。查看 [多关节指南](docs/virtual-can.md) 了解路由、批量标定、丢帧保护、3D 窗口和定时线程。以下示例改用 `backend="mujoco"` 即可直连同一动力学模型。
-
-```python
-from humanoid_pc import Robot
-from humanoid_pc.demo import march
-
-with Robot(backend="virtual_can") as robot:
-    for i in range(1, 1001):
-        state = robot.step(march(i * robot.dt))
-    print(state.position["left_knee"], state.imu)
-```
-
-## 单电机台架
-
-```sh
-hpc can demo
-hpc can doctor
-hpc can calibrate --out runs/elbow.json
-hpc can doctor --calibration runs/elbow.json
-```
-
-以上命令使用进程内虚拟电机。标定文件只创建一次，已有文件不会被覆盖。参阅 [CAN 台架指南](docs/can.md) 了解 Linux vcan、故障注入和实机只读限制。
-
-## MuJoCo 仿真结果
-
-`hpc demo` 默认按 2 毫秒一步运行 6 秒仿真，共 3,000 步。500 Hz 表示仿真频率，电脑实际耗时随性能变化。
-
-- 用浏览器打开 `runs/finch/tracking.svg`。橙色是目标角度，青色是实际角度，RMSE 是均方根误差，各图纵轴独立缩放。
-- 用表格软件打开 `runs/finch/trace.csv`。每行记录时间、各关节目标角、实际角、角速度和指令力矩。
-- 用 `hpc demo --backend mock --out runs/mock` 比较独立虚拟电机与多体动力学。重复使用同一输出目录会覆盖上述两个文件。
-
-## 打开动画窗口
+<details>
+<summary>打开三维窗口或调整步态参数</summary>
 
 ```sh
 # macOS
-mjpython -m humanoid_pc demo --viewer --seconds 20
+mjpython -m humanoid_pc walk --backend virtual_can --viewer
+
 # Linux 图形桌面
-hpc demo --viewer --seconds 20
+hpc walk --backend virtual_can --viewer
+
+# 使用 MuJoCo 直连，走 40 厘米
+hpc walk --distance 0.4 --length 0.08 --cadence 30 --lift 0.04 --out runs/short
 ```
 
-窗口需要 OpenGL。无图形桌面时直接执行 `hpc demo` 即可。
+距离、标称步长和抬脚高度的单位均为米，步频单位为步/分钟。三维窗口需要 OpenGL。没有图形桌面时，去掉 `--viewer` 即可。
 
-## 写第一个控制程序
+</details>
 
-```python
-from humanoid_pc import Robot
+## 如何判断走完了一米？
 
-robot = Robot(backend="mujoco")
-goal = robot.get_state().position
-for tick in range(500):
-    goal["left_elbow"] = -0.6 * (tick + 1) / 500
-    state = robot.step(goal)
-print(state.time, state.position["left_elbow"])
-```
+程序根据脚底离地、前移、重新承重和另一只脚的支撑情况计步。行走距离由浮动基座最后两秒的平均位置与起点之差计算。下表来自 Apple Silicon 上的 v0.6.0 本地仿真，使用 Python 3.13 和 MuJoCo 4.2.0。
 
-每一步提交完整关节目标，单位为弧度。修改 [YAML](src/humanoid_pc/assets/finch.yaml) 和 [MJCF](src/humanoid_pc/assets/finch.xml) 后，用 `hpc doctor --config 文件路径` 校验，再用 `Robot(config="文件路径")` 加载。内置演示固定使用 Finch。状态异常会锁定控制器，排除原因后重新创建实例。请勿用 Finch 控制器驱动真实电机。
+| 指标 | MuJoCo 直连 | 虚拟 CAN |
+| --- | ---: | ---: |
+| 实测交替步数 | 12 | 12 |
+| 前进距离 | 1.00001 米 | 1.00002 米 |
+| 躯干最大倾角 | 0.63° | 0.64° |
+| ZMP 跟踪均方根误差 | 12.43 毫米 | 12.74 毫米 |
+| 最后两秒前后位置变化范围 | 0.44 毫米 | 0.54 毫米 |
+
+[步态规划器](src/humanoid_pc/walk.py) 使用线性倒立摆模型（LIPM），预瞄未来两秒的 ZMP 轨迹。[关节控制器](src/humanoid_pc/gait.py) 结合逆运动学、IMU 和足底载荷反馈计算力矩。[验收程序](src/humanoid_pc/walk_report.py) 独立检查实际运动。模型假设地面平坦、传动理想，详见[实验条件与判定阈值](docs/walking.md)。
+
+## 按目标选择示例
+
+| 实验 | 命令 | 说明 |
+| --- | --- | --- |
+| 直接控制关节力矩行走 | `hpc walk` | [连续行走](docs/walking.md) |
+| 单步、单脚悬停或原地踏步 | `hpc gait --mode step` | [Finch 18 步态](docs/gait.md) |
+| 从屈膝姿势起身并承受外力 | `hpc stand --push 20` | [Finch 12 站立](docs/standing.md) |
+| 对比固定基座下的关节轨迹 | `hpc compare` | [虚拟总线](docs/virtual-can.md) |
+| 校验自定义固定基座模型 | `hpc doctor --config robot.yaml` | [模型配置](docs/configuration.md) |
+| 测试单个虚拟达妙电机 | `hpc can demo` | [CAN 台架](docs/can.md) |
+
+## 参与开发
+
+执行 `python -m pip install -e '.[dev]'` 和 `python -m pytest -q`。Linux 内核 vcan 测试需单独启用。另见[贡献指南](CONTRIBUTING.md)、[持续集成配置](.github/workflows/ci.yml)和[版本记录](CHANGELOG.md)。

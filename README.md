@@ -1,100 +1,74 @@
 # humanoid-pc-controller
 
-[简体中文](README.zh-CN.md) · [Configuration](docs/configuration.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+**[简体中文](README.zh-CN.md)** · [Quick start](#quick-start) · [Walking controller](docs/walking.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
-Run Finch 18 gait trials and Finch 12 joint-control experiments on a laptop. No hardware, ROS or downloaded robot assets required.
+Run an 18-joint humanoid on your laptop. Finch walks one meter in MuJoCo, closes its stance and holds still. Switch between direct torque control and 18 virtual CAN drives to measure how the two paths differ.
 
-![Finch 18 walking one meter at 4x speed](docs/walk.gif)
+![Finch 18 takes twelve alternating steps and stops in double support. MuJoCo simulation at four times speed.](docs/walk.gif)
 
-**v0.6.0 · Continuous walking.** Finch 18 takes twelve alternating steps over one meter and stops in double support. Tune length, cadence and clearance. See [LIPM, ZMP preview and acceptance checks](docs/walking.md).
+*Finch 18 · Virtual CAN · 4× playback · 34.6 simulated seconds*
 
-## Run from a checkout
+**Simulation only for whole-body motion.** The walking demo requires no robot, CAN adapter, ROS installation or GPU training. The separate Linux SocketCAN bench supports single-motor diagnostics. Physical walking has not been validated.
 
-Use Python 3.11–3.13 with a C++17 compiler. On Ubuntu install `build-essential python3-dev python3-venv` for the matching interpreter. On macOS install Xcode Command Line Tools.
+## Quick start
+
+Use Python 3.11–3.13 and a C++17 compiler. On Ubuntu install `build-essential python3-dev python3-venv` for your Python version. On macOS install Xcode Command Line Tools.
+
+From the repository root, run the following commands in a terminal.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -U pip
+python -m pip install --upgrade pip
 python -m pip install .
 hpc walk --backend virtual_can
 ```
 
-Open `runs/walk_virtual_can/index.html` for offline replay. On macOS run `mjpython -m humanoid_pc walk --backend virtual_can --viewer`. On Linux use `hpc walk --viewer`.
+Open **`runs/walk_virtual_can/index.html`** in a browser. Drag the timeline to inspect foot loads, ground clearance and zero moment point (ZMP). The same directory contains `summary.json` with acceptance checks and `walk.csv` with all 500 Hz samples. Use `--out` to keep separate runs.
 
-## Single steps and marching
-
-```sh
-hpc gait --mode step --backend virtual_can
-hpc gait --mode hold
-hpc gait --mode march
-```
-
-Open `runs/gait_step_virtual_can/index.html` for an offline replay of foot loads, clearance, center of mass and zero moment point (ZMP). On macOS use `mjpython -m humanoid_pc gait --backend virtual_can --viewer` for 3D. On a Linux desktop use `hpc gait --viewer`.
-
-`hpc stand` keeps the [Finch 12 squat-to-stand test](docs/standing.md). Use `hpc demo` for the original fixed-base tracker.
-
-## 12-joint virtual CAN
+<details>
+<summary>Watch in a 3D window or change the gait</summary>
 
 ```sh
-hpc doctor --backend virtual_can
-hpc demo --backend virtual_can
-hpc compare
-```
-
-Open `runs/compare/index.html` in your browser to replay each joint. See [multi-joint control](docs/virtual-can.md) for routing, calibration, faults, the viewer and pacing. Switch the example below to `backend="mujoco"` to bypass CAN.
-
-```python
-from humanoid_pc import Robot
-from humanoid_pc.demo import march
-
-with Robot(backend="virtual_can") as robot:
-    for i in range(1, 1001):
-        state = robot.step(march(i * robot.dt))
-    print(state.position["left_knee"], state.imu)
-```
-
-## Single-motor bench
-
-```sh
-hpc can demo
-hpc can doctor
-hpc can calibrate --out runs/elbow.json
-hpc can doctor --calibration runs/elbow.json
-```
-
-These commands use an in-process emulator. Choose a new path for each calibration. See the [CAN bench guide](docs/can.md) for vcan, passive diagnostics and limits.
-
-## MuJoCo results
-
-The default `hpc demo` run advances 3,000 fixed steps in six simulated seconds. Open `runs/finch/tracking.svg` in a browser to compare target and measured positions. Each panel uses its own vertical scale. `trace.csv` records time and each joint's target, position, velocity and commanded torque. Reusing an output directory replaces these two files.
-
-For a live window on a desktop with OpenGL use one of the following.
-
-```sh
-# Linux
-hpc demo --viewer --seconds 20
 # macOS
-mjpython -m humanoid_pc demo --viewer --seconds 20
+mjpython -m humanoid_pc walk --backend virtual_can --viewer
+
+# Linux desktop
+hpc walk --backend virtual_can --viewer
+
+# Shorter trial with direct MuJoCo control
+hpc walk --distance 0.4 --length 0.08 --cadence 30 --lift 0.04 --out runs/short
 ```
 
-A headless run needs no display. If the viewer fails, run without `--viewer` to check physics and reports separately.
+Distance, nominal step length and clearance are in meters. Cadence is in steps per minute. The viewer needs OpenGL. Omit `--viewer` on a headless machine.
 
-## Python
+</details>
 
-```python
-from humanoid_pc import Robot
+## What counts as a successful walk?
 
-robot = Robot(backend="mujoco")  # or "mock"
-goal = robot.get_state().position
-for tick in range(500):
-    goal["left_elbow"] = -0.6 * (tick + 1) / 500
-    state = robot.step(goal)
-print(state.time, state.position["left_elbow"])
-```
+A step counts when the foot clears the ground, advances and reloads while the other foot supports the body. Distance uses the floating base position over the last two seconds. These results come from a local v0.6.0 simulation on Apple Silicon with Python 3.13 and MuJoCo 4.2.0.
 
-Each step consumes a complete mapping in radians and returns an independent snapshot. Use `Robot(config="path/to/robot.yaml")` for another compatible model. See [the configuration contract](docs/configuration.md) for limits, units and faults.
+| Measurement | Direct MuJoCo | Virtual CAN |
+| --- | ---: | ---: |
+| Measured alternating steps | 12 | 12 |
+| Forward displacement | 1.00001 m | 1.00002 m |
+| Peak torso tilt | 0.63° | 0.64° |
+| ZMP tracking RMS error | 12.43 mm | 12.74 mm |
+| Fore-aft position range during final 2 s | 0.44 mm | 0.54 mm |
+
+The [walk planner](src/humanoid_pc/walk.py) uses a linear inverted pendulum model (LIPM) and two seconds of ZMP preview. [Joint control](src/humanoid_pc/gait.py) combines inverse kinematics, IMU feedback and measured foot loads. The [trial evaluator](src/humanoid_pc/walk_report.py) checks the resulting motion independently. See [assumptions and thresholds](docs/walking.md) before interpreting results. The model assumes level ground and ideal gearing.
+
+## Explore the examples
+
+| Goal | Command | Guide |
+| --- | --- | --- |
+| Walk with direct torque control | `hpc walk` | [Continuous walking](docs/walking.md) |
+| Take one step, balance or march | `hpc gait --mode step` | [Finch 18 gait modes](docs/gait.md) |
+| Stand from a crouch and recover from a push | `hpc stand --push 20` | [Finch 12 standing](docs/standing.md) |
+| Compare joint traces on a fixed base | `hpc compare` | [Virtual buses](docs/virtual-can.md) |
+| Validate a custom fixed-base model | `hpc doctor --config robot.yaml` | [Model contract](docs/configuration.md) |
+| Test a simulated DM4310 motor | `hpc can demo` | [CAN bench](docs/can.md) |
 
 ## Development
 
-See [development and tests](CONTRIBUTING.md) and [release notes](CHANGELOG.md). The bench is separate from Robot. Physical motion has not been validated.
+Run `python -m pip install -e '.[dev]'` and `python -m pytest -q`. The Linux kernel vcan test is opt-in. See [contribution instructions](CONTRIBUTING.md), [CI configuration](.github/workflows/ci.yml) and [release history](CHANGELOG.md).
