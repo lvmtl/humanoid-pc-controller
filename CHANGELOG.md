@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Added body-frame velocity sequences for forward, reverse, lateral, turning and curved motion on both simulation backends.
+- Added heading-aware balance feedback and measured foot placement correction at touchdown.
+- Added yaw-aware replay, sole separation and pose checks, and headless direction and disturbance tests.
+
 ## 0.6.0
 
 - Added continuous walking with adjustable distance, step length, cadence and lift.

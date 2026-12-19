@@ -18,7 +18,7 @@ canvas{display:block;width:100%;height:108px;margin:4px 0}.flag{background:#d5eb
 <section id="stats"></section>
 <main>
 <section>
-<h2>足底俯视图　↑ 前进方向</h2>
+<h2>足底俯视图　↑ 世界 X 轴</h2>
 <div class="key"><span style="color:#b45319">左脚</span><span style="color:#007d71">右脚</span><span>虚线表示离地</span></div>
 <svg id="map" viewBox="0 0 330 400">
 <defs><pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M40 0H0V40" stroke="#dae4eb" fill="none"/></pattern></defs>
@@ -38,15 +38,22 @@ canvas{display:block;width:100%;height:108px;margin:4px 0}.flag{background:#d5eb
 </section>
 </main>
 <nav><button id="play">播放</button><input aria-label="时间" type="range" min="0" id="seek"><output id="clock"></output></nav>
-<footer>足底轮廓按实测中心位置绘制，省略微小转角。曲线使用仿真数据，拖动时间轴可查看任意时刻。</footer>
+<footer>足底按实测中心位置绘制，全向模式同时显示足部偏航。曲线使用仿真数据，拖动时间轴可查看任意时刻。</footer>
 <script>
 const {rows:r,report:a}=__PAYLOAD__, $=id=>document.getElementById(id);
-const names={walk:'连续行走',step:'向前迈步',hold:'单脚悬停',march:'原地踏步'};
+const omni=a.mode==='omni';
+if(omni){
+ $('map').querySelector('path[stroke="#526577"]').setAttribute('d','M20 384H71');
+ $('map').querySelector('text').setAttribute('x',79);
+}
+const names={omni:'全向行走',walk:'连续行走',step:'向前迈步',hold:'单脚悬停',march:'原地踏步'};
 $('title').textContent=names[a.mode]+' · 步态回放';
 $('meta').textContent=a.backend+'　 /　500 Hz　 /　'+(a.measured_steps??a.steps)+' 步　 /　'+(a.passed?'验收通过':'未通过');
 const T=r.at(-1).time_s,seek=$('seek');
-seek.max=r.length-1;seek.value=a.mode==="walk"?0:r.reduce((m,v,k)=>v.left_clear_m>r[m].left_clear_m?k:m,0);
-const xy=(d,n)=>[165-800*d[n+'_y_m'],(a.mode==='walk'?190+800*r[+seek.value].base_x_m:290)-800*d[n+'_x_m']];
+seek.max=r.length-1;seek.value=(omni||a.mode==="walk")?0:r.reduce((m,v,k)=>v.left_clear_m>r[m].left_clear_m?k:m,0);
+const xy=(d,n)=>omni
+ ?[165-510*(d[n+'_y_m']-r[+seek.value].base_y_m),195-510*(d[n+'_x_m']-r[+seek.value].base_x_m)]
+ :[165-800*d[n+'_y_m'],(a.mode==='walk'?190+800*r[+seek.value].base_x_m:290)-800*d[n+'_x_m']];
 const charts=[
  ['force',['left_N','right_N'],1,['#cb571d','#008579']],
  ['height',['left_clear_m','right_clear_m'],1000,['#cb571d','#008579']],
@@ -73,13 +80,16 @@ function update(){
  const i=+seek.value,d=r[i];
  $('clock').textContent=d.time_s.toFixed(3)+' / '+T.toFixed(1)+' s';
  $('phase').textContent=d.left_N<1?'右脚支撑':d.right_N<1?'左脚支撑':'双脚支撑';
- if(a.mode==='walk'){
-  const stages={ready:'准备',start:'起步',cruise:'巡航',brake:'减速',stop:'收步',stand:'站稳'};
+ if(omni||a.mode==='walk'){
+  const stages={move:'行走',ready:'准备',start:'起步',cruise:'巡航',brake:'减速',stop:'收步',stand:'站稳'};
   $('phase').textContent=stages[d.phase]+' · '+a.events.filter(e=>e.contact_s<=d.time_s).length+' 步 · '+$('phase').textContent;
  }
- $('stats').innerHTML=[['左脚载荷 / N',d.left_N],['右脚载荷 / N',d.right_N],a.mode==='walk'?['基座前移 / cm',100*(d.base_x_m-.034)]:['左脚前移 / cm',100*(d.left_x_m-r[0].left_x_m)],['躯干倾角 / °',d.tilt_deg]].map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(2)+'</b></div>').join('');
+ $('stats').innerHTML=(omni
+ ?[['基座 X / cm',100*d.base_x_m],['基座 Y / cm',100*d.base_y_m],['偏航 / °',d.base_yaw_rad*180/Math.PI],['躯干倾角 / °',d.tilt_deg]]
+ :[['左脚载荷 / N',d.left_N],['右脚载荷 / N',d.right_N],a.mode==='walk'?['基座前移 / cm',100*(d.base_x_m-.034)]:['左脚前移 / cm',100*(d.left_x_m-r[0].left_x_m)],['躯干倾角 / °',d.tilt_deg]]).map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(2)+'</b></div>').join('');
  for(let n of ['left','right']){
   const [x,y]=xy(d,n),e=$(n),air=d[n+'_N']<1;
+  if(omni)e.setAttribute('transform',`translate(${x} ${y}) rotate(${-d[n+'_yaw_rad']*180/Math.PI}) scale(0.6375) translate(${-x} ${-y})`);
   e.setAttribute('x',x-46.4);e.setAttribute('y',y-89.6);e.setAttribute('stroke-dasharray',air?'6 4':'none');e.setAttribute('fill-opacity',air?.05:.27)
  }
  for(let n of ['com','zmp']){let [x,y]=xy(d,n);$(n).setAttribute('cx',x);$(n).setAttribute('cy',y)}

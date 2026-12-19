@@ -4,6 +4,8 @@
 
 Run an 18-joint humanoid on your laptop. Finch walks one meter in MuJoCo, closes its stance and holds still. Switch between direct torque control and 18 virtual CAN drives to measure how the two paths differ.
 
+**V0.7 omnidirectional walking** · [Commands and results](docs/omni.md) · Move forward, reverse, sidestep, turn in place or follow an arc.
+
 ![Finch 18 takes twelve alternating steps and stops in double support. MuJoCo simulation at four times speed.](docs/walk.gif)
 
 *Finch 18 · Virtual CAN · 4× playback · 34.6 simulated seconds*
@@ -27,6 +29,16 @@ hpc walk --backend virtual_can
 ```
 
 Open **`runs/walk_virtual_can/index.html`** in a browser. Drag the timeline to inspect foot loads, ground clearance and zero moment point (ZMP). The same directory contains `summary.json` with acceptance checks and `walk.csv` with all 500 Hz samples. Use `--out` to keep separate runs.
+
+### Change direction with velocity commands
+
+Curve left, reverse diagonally, turn right and stop in double support. Each segment specifies forward and left speed (m/s), yaw rate (rad/s) and duration (s).
+
+```sh
+hpc omni --backend virtual_can --cmd 0.035 0.007 0.045 6 --cmd -0.025 -0.006 0 4 --cmd 0 0 -0.04 4
+```
+
+Open `runs/omni_virtual_can/index.html` to replay. Supply segments up front in two-second increments, up to 60 seconds total. See [speed limits and validation](docs/omni.md).
 
 <details>
 <summary>Watch in a 3D window or change the gait</summary>

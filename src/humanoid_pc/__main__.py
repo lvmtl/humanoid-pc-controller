@@ -95,6 +95,20 @@ def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
     cli.register(commands)
+    omni = commands.add_parser("omni", help="Finch 18 body-frame velocity sequence")
+    omni.add_argument(
+        "--cmd",
+        dest="velocity",
+        nargs=4,
+        type=float,
+        action="append",
+        required=True,
+        metavar=("VX", "VY", "WZ", "SECONDS"),
+        help="forward, left (m/s), yaw (rad/s), even seconds; repeat for a route",
+    )
+    omni.add_argument("--backend", choices=["mujoco", "virtual_can"], default="mujoco")
+    omni.add_argument("--viewer", action="store_true")
+    omni.add_argument("--out", type=Path)
     walk = commands.add_parser(
         "walk", help="continuous Finch 18 walk with automatic stop"
     )
@@ -148,6 +162,21 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd == "omni":
+            from .omni_report import run_omni
+
+            out = args.out or Path("runs") / ("omni_" + args.backend)
+            result = run_omni(out, args.velocity, args.backend, args.viewer)
+            x, y, yaw = result["measured_xyyaw"]
+            print(
+                f"{args.backend} | {result['measured_steps']} steps | x={x:.4f} m y={y:.4f} m yaw={yaw:.4f} rad | {out}/summary.json"
+            )
+            if not result["passed"]:
+                raise RuntimeError(
+                    "failed: "
+                    + ", ".join(k for k, v in result["checks"].items() if not v)
+                )
+            return
         if args.cmd == "walk":
             from .walk_report import run_walk
 

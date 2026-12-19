@@ -108,8 +108,8 @@ class Plan:
 
 
 class Walk(Gait):
-    def __init__(self, backend="mujoco", **kwargs):
-        self.plan = Plan(**kwargs)
+    def __init__(self, backend="mujoco", *, plan=None, **kwargs):
+        self.plan = plan or Plan(**kwargs)
         super().__init__("step", backend)
         self.duration = self.plan.duration
         self.phase = "ready"
@@ -119,6 +119,9 @@ class Walk(Gait):
         self.air = False
         self.clock = 0
         self.wait = 0
+
+    def on_landing(self):
+        """Hook for adjusting the next swing from the measured stance."""
 
     def control(self):
         t = self.clock * DT
@@ -132,9 +135,10 @@ class Walk(Gait):
                 t -= DT
             else:
                 self.index = i
+                self.on_landing()
                 self.wait = 0
         # Trim residual fore-aft tracking error only after the closing step.
-        if self.index == self.plan.count:
+        if self.index == self.plan.count and isinstance(self.plan, Plan):
             error = self.plan.distance + 0.034 - self.d.qpos[0]
             self.correction = float(
                 np.clip(self.correction + DT * 3 * error, -0.025, 0.025)

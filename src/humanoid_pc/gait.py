@@ -191,6 +191,9 @@ class Gait(Stand):
             target(t, self.mode), 0.5 + 0.5 * plan(t, self.mode)[1] / SHIFT
         )
 
+    def balance_axes(self):
+        return np.eye(2)
+
     def track(self, qref, left, zmp_ref=None):
         m, d = self.m, self.d
         imu = self.plant.imu()
@@ -202,7 +205,8 @@ class Gait(Stand):
         left = np.clip(left, 0.0, 1.0)
         mid = left * centers[0] + (1 - left) * centers[1]
         gx, gy, _ = imu.angular_velocity
-        goal = self.com[:2] + np.array(
+        axes = self.balance_axes()
+        goal = self.com[:2] + axes @ np.array(
             [0.18 * pitch + 0.055 * gy, -0.18 * roll - 0.055 * gx]
         )
         if zmp_ref is not None:
@@ -211,8 +215,10 @@ class Gait(Stand):
         if zmp is not None:
             self.filtered += 0.07 * (zmp - self.filtered)
         self.zmp_goal = goal
-        offset = np.clip(
-            goal + 0.08 * (goal - self.filtered) - mid, [-0.085, -0.042], [0.085, 0.042]
+        offset = axes @ np.clip(
+            axes.T @ (goal + 0.08 * (goal - self.filtered) - mid),
+            [-0.085, -0.042],
+            [0.085, 0.042],
         )
         ff = d.qfrc_bias.copy()
         for i, share in enumerate([left, 1 - left]):

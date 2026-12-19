@@ -13,11 +13,10 @@ from .standing import DT, SIDES
 from .walk import Walk
 
 
-def evaluate(rows, plan, weight):
+def measure_steps(rows, weight):
     def col(key):
         return np.array([r[key] for r in rows])
 
-    x = col("base_x_m")
     forces = np.column_stack([col(k + "_N") for k in SIDES])
     feet = [np.column_stack([col(k + "_x_m"), col(k + "_y_m")]) for k in SIDES]
     events = []
@@ -51,6 +50,15 @@ def evaluate(rows, plan, weight):
                 }
             )
     events.sort(key=lambda e: e["start_s"])
+    return forces, feet, events
+
+
+def evaluate(rows, plan, weight):
+    def col(key):
+        return np.array([r[key] for r in rows])
+
+    forces, feet, events = measure_steps(rows, weight)
+    x = col("base_x_m")
     last = slice(-1000, None)
     distance = float(x[last].mean() - 0.034)
     speed = float(col("speed_m_s")[last].max())
@@ -104,8 +112,12 @@ def evaluate(rows, plan, weight):
 
 
 def run_walk(out, backend="mujoco", viewer=False, **options):
+    return run_trial(Walk(backend, **options), out, viewer, options, evaluate, "walk")
+
+
+def run_trial(session, out, viewer, options, evaluator, mode):
     rows = []
-    with Walk(backend, **options) as s:
+    with session as s:
         ctx = nullcontext()
         if viewer:
             import mujoco.viewer
@@ -131,14 +143,20 @@ def run_walk(out, backend="mujoco", viewer=False, **options):
                     preview_x_m=s.preview_com[0],
                     preview_y_m=s.preview_com[1],
                 )
+                if mode == "omni":
+                    for name, body in zip(
+                        ("base", *SIDES), (s.body, *s.feet), strict=True
+                    ):
+                        matrix = s.d.xmat[body]
+                        row[name + "_yaw_rad"] = float(np.arctan2(matrix[3], matrix[0]))
                 rows.append(row)
                 if window and len(rows) % 8 == 0:
-                    window.cam.lookat[:] = [s.d.qpos[0], 0.0, 0.64]
+                    window.cam.lookat[:] = [*s.d.qpos[:2], 0.64]
                     window.sync()
                     time.sleep(max(0, start + s.d.time - time.monotonic()))
     report = dict(
-        evaluate(rows, s.plan, s.weight),
-        backend=backend,
+        evaluator(rows, s.plan, s.weight),
+        backend=s.backend,
         duration_s=len(rows) * DT,
         settings=options,
     )
@@ -173,13 +191,15 @@ def run_walk(out, backend="mujoco", viewer=False, **options):
         "tilt_deg",
         "phase",
     ]
+    if mode == "omni":
+        keys.extend(["base_y_m", "base_yaw_rad", "left_yaw_rad", "right_yaw_rad"])
     samples = []
     for row in rows[9::10]:
         d = {k: round(row[k], 7) if k != "phase" else row[k] for k in keys}
         d["goal_y_m"] = d.pop("ref_y_m")
         samples.append(d)
     payload = json.dumps(
-        {"rows": samples, "report": dict(report, mode="walk")},
+        {"rows": samples, "report": dict(report, mode=mode)},
         allow_nan=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
