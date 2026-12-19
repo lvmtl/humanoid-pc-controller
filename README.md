@@ -4,9 +4,9 @@
 
 Run a 12-joint humanoid on your laptop. Send joint angles from Python, inspect the torques computed in C++17 and compare tracking in MuJoCo and a mock motor bank. No hardware, ROS or downloaded robot assets required.
 
-![Finch moving its arms and legs on a fixed base in MuJoCo](docs/finch.gif)
+![Finch rises from a crouch on two feet in MuJoCo](docs/stand.gif)
 
-**v0.3.0 · Finch multi-joint control.** Use the same Robot API with direct MuJoCo or 12 simulated drives on four virtual CAN buses. No kernel modules required. Finch is fixed at the torso with contact disabled. Whole-body output stays in simulation.
+**v0.4.0 · Free-base standing.** Finch rises from a two-foot crouch under gravity with an unactuated floating base. Run the same balance policy directly in MuJoCo or through twelve virtual CAN drives. See [the experiment and acceptance criteria](docs/standing.md).
 
 ## Run from a checkout
 
@@ -17,10 +17,12 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install .
-hpc doctor
-hpc demo
+hpc stand
+hpc stand --backend virtual_can --push 20 --out runs/push
 hpc demo --backend mock --out runs/mock
 ```
+
+Open `runs/push/stand.svg` to inspect the response. Use `mjpython -m humanoid_pc stand --viewer --backend virtual_can` on macOS or `hpc stand --viewer` on a Linux desktop. The earlier fixed-base demo remains available below.
 
 ## 12-joint virtual CAN
 

@@ -95,6 +95,14 @@ def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
     cli.register(commands)
+    stand = commands.add_parser("stand", help="free-base squat-to-stand validation")
+    stand.add_argument("--backend", choices=["mujoco", "virtual_can"], default="mujoco")
+    stand.add_argument("--seconds", type=float, default=6.0)
+    stand.add_argument(
+        "--push", type=float, default=0.0, help="horizontal force (N), 3.2 to 3.3 s"
+    )
+    stand.add_argument("--viewer", action="store_true")
+    stand.add_argument("--out", type=Path)
     report = commands.add_parser(
         "compare", help="compare Finch backends and export interactive replay"
     )
@@ -117,6 +125,17 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd == "stand":
+            from .stand_report import trial
+
+            out = args.out or Path("runs") / ("stand_" + args.backend)
+            result = trial(args.backend, out, args.seconds, args.push, args.viewer)
+            print(
+                f"{args.backend} | rise {result['rise_m']:.3f} m | minimum support margin {result['min_margin_m']:.3f} m | {out}/summary.json"
+            )
+            if not result["passed"]:
+                raise RuntimeError("standing criteria failed")
+            return
         if args.cmd == "compare":
             from .compare import compare
 

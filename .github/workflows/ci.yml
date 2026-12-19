@@ -27,6 +27,10 @@ jobs:
           hpc demo --backend virtual_can --seconds 2
           hpc compare --seconds 2
           python examples/finch_control.py
+      - name: Run free-base standing trials
+        run: |
+          hpc stand
+          hpc stand --backend virtual_can --push 20
       - name: Verify Linux SocketCAN on an isolated virtual CAN link
         if: runner.os == 'Linux'
         run: |

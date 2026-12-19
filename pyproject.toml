@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "humanoid-pc-controller"
-version = "0.3.0"
-description = "Humanoid joint control with MuJoCo and multi-bus virtual CAN"
+version = "0.4.0"
+description = "Free-base humanoid standing, joint control and virtual CAN in MuJoCo"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

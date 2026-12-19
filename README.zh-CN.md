@@ -4,9 +4,9 @@
 
 在电脑上用 Python 指定关节角度，由 C++17 计算力矩。可在 MuJoCo 和虚拟电机之间切换，直接对比关节跟踪曲线。无需实机、ROS 或额外下载模型。
 
-![Finch 在 MuJoCo 中摆臂和交替抬腿](docs/finch.gif)
+![Finch 依靠双脚从屈膝姿势起身](docs/stand.gif)
 
-**v0.3.0 · Finch 多关节控制** 用同一个 Robot 接口切换 MuJoCo 直连和 12 电机虚拟 CAN。4 条进程内总线各连接 3 个关节，Mac 和 Linux 均无需 CAN 硬件。Finch 躯干固定，关闭接触。此版本仅在仿真中控制全身。
+**v0.4.0 · 自由基座双脚站立** 在重力和地面接触下，Finch 从屈膝姿势伸腿站稳。可选 MuJoCo 直连或 12 电机虚拟 CAN。双脚始终在地面上，模型没有躯干固定约束。详见 [实验与验收条件](docs/standing.md)。
 
 ## 快速开始
 
@@ -17,9 +17,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install .
-hpc doctor
-hpc demo
+hpc stand
+hpc stand --backend virtual_can --push 20 --out runs/push
 ```
+
+浏览器打开 `runs/push/stand.svg` 查看高度、承重、姿态与支撑裕量。macOS 下使用 `mjpython -m humanoid_pc stand --viewer --backend virtual_can` 观察 3D 起身。Linux 图形桌面执行 `hpc stand --viewer`。以下 `hpc demo` 保留 V0.3 固定基座演示。
 
 ## 12 关节虚拟 CAN
 

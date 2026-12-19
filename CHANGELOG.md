@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Added free-base crouch-to-stand control with ground contacts, torso IMU estimation, CoM, sagittal FK/IK and foot-load feedback.
+- Added optional horizontal perturbation, double-support checks, CSV/JSON/SVG reports and a viewer.
+- Added a virtual 3:1 leg transmission for standing. Fixed-base and single-motor commands are unchanged.
+
 ## 0.3.0
 
 - Run Finch through four in-process CAN buses and twelve MIT torque endpoints with the existing Robot interface.
