@@ -14,9 +14,11 @@
 
 准备 Python 3.11–3.13 和 C++17 编译器。macOS 需安装 Xcode 命令行工具。Ubuntu 需安装 `build-essential python3-dev python3-venv`，开发头文件应与 Python 版本一致。
 
-在项目根目录打开终端，执行以下命令。
+克隆仓库，在虚拟环境中运行行走示例。
 
 ```sh
+git clone https://github.com/lvmtl/humanoid-pc-controller.git
+cd humanoid-pc-controller
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

@@ -14,9 +14,11 @@ Run an 18-joint humanoid on your laptop. Finch walks one meter in MuJoCo, closes
 
 Use Python 3.11–3.13 and a C++17 compiler. On Ubuntu install `build-essential python3-dev python3-venv` for your Python version. On macOS install Xcode Command Line Tools.
 
-From the repository root, run the following commands in a terminal.
+Clone the repository and run the demo in a virtual environment.
 
 ```sh
+git clone https://github.com/lvmtl/humanoid-pc-controller.git
+cd humanoid-pc-controller
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
