@@ -1,0 +1,38 @@
+# Changelog
+
+## 0.6.0
+
+- Added continuous walking with adjustable distance, step length, cadence and lift.
+- Added LIPM ZMP preview, contact-gated transitions and automatic double-support stopping.
+- Added measured step events, offline replay and one-meter tests on both simulation backends.
+
+## 0.5.0
+
+- Added Finch 18 with hip yaw/roll and ankle roll, foot trajectory planning and contact ZMP feedback.
+- Added single support, in-place marching and one forward step through MuJoCo and 18 virtual drives.
+- Added offline gait replay, CSV traces, JSON acceptance checks and six backend/mode trials. Earlier Finch 12 commands remain available.
+
+## 0.4.0
+
+- Added free-base crouch-to-stand control with ground contacts, torso IMU estimation, CoM, sagittal FK/IK and foot-load feedback.
+- Added optional horizontal perturbation, double-support checks, CSV/JSON/SVG reports and a viewer.
+- Added a virtual 3:1 leg transmission for standing. Fixed-base and single-motor commands are unchanged.
+
+## 0.3.0
+
+- Run Finch through four in-process CAN buses and twelve MIT torque endpoints with the existing Robot interface.
+- Calibrate simulated encoder offsets at initialization, route frames by ID and latch group faults on invalid feedback.
+- Add simulated torso IMU readings, an optional C++ periodic worker and an interactive offline comparison report.
+- Keep the single-motor SocketCAN bench separate. No physical whole-body output.
+
+## 0.2.0
+
+- Added classic SocketCAN and paired virtual endpoints, a DM4310 MIT driver and deterministic motor emulator.
+- Added JSON diagnostics, virtual fault injection and profile-bound single-axis software zero calibration.
+- Added Linux vcan regression coverage and a virtual feedback publisher. Existing Robot backends remain simulation-only.
+
+## 0.1.0
+
+- Added Finch, a fixed-base 12-hinge MuJoCo model, and an independent rotor backend.
+- Added C++17 joint PD control with bias compensation, torque saturation and state checks.
+- Added Python snapshots, YAML configuration, a diagnostic command, a viewer and CSV/SVG export.

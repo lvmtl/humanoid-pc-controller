@@ -1,0 +1,15 @@
+model: finch.xml
+frequency: 500
+joints:
+  left_shoulder: {range: [-2, 2], kp: 60, kd: 5, max_torque: 16, max_speed: 12}
+  left_elbow: {range: [-2.2, 0.1], kp: 60, kd: 5, max_torque: 16, max_speed: 12}
+  left_wrist: {range: [-1, 1], kp: 60, kd: 5, max_torque: 16, max_speed: 12}
+  left_hip: {range: [-1.6, 1], kp: 135, kd: 12, max_torque: 45, max_speed: 12}
+  left_knee: {range: [-0.1, 2], kp: 135, kd: 12, max_torque: 45, max_speed: 12}
+  left_ankle: {range: [-0.9, 0.9], kp: 135, kd: 12, max_torque: 45, max_speed: 12}
+  right_shoulder: {range: [-2, 2], kp: 60, kd: 5, max_torque: 16, max_speed: 12}
+  right_elbow: {range: [-2.2, 0.1], kp: 60, kd: 5, max_torque: 16, max_speed: 12}
+  right_wrist: {range: [-1, 1], kp: 60, kd: 5, max_torque: 16, max_speed: 12}
+  right_hip: {range: [-1.6, 1], kp: 135, kd: 12, max_torque: 45, max_speed: 12}
+  right_knee: {range: [-0.1, 2], kp: 135, kd: 12, max_torque: 45, max_speed: 12}
+  right_ankle: {range: [-0.9, 0.9], kp: 135, kd: 12, max_torque: 45, max_speed: 12}

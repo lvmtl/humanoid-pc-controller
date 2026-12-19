@@ -1,0 +1,9 @@
+joint: left_elbow
+model: DM4310
+motor_id: 1
+feedback_id: 0x11
+direction: 1
+# Protocol full scales, not rated operating limits.
+p_max: 12.5
+v_max: 30.0
+t_max: 10.0

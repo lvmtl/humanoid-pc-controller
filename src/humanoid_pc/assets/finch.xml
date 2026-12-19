@@ -1,0 +1,122 @@
+<mujoco model="Finch 12">
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <visual><global azimuth="120" elevation="-12" offwidth="960" offheight="720"/></visual>
+  <default>
+    <joint damping="0.4" armature="0.04" limited="true" axis="0 1 0"/>
+    <geom material="shell" density="500" contype="0" conaffinity="0"/>
+  </default>
+  <asset>
+    <material name="shell" rgba=".82 .89 .94 1"/>
+    <material name="carbon" rgba=".055 .09 .16 1"/>
+    <material name="signal" rgba="1 .32 .06 1"/>
+    <material name="led" rgba=".04 .9 .82 1" emission=".55"/>
+    <texture name="grid" type="2d" builtin="checker" width="256" height="256" rgb1=".15 .20 .26" rgb2=".18 .23 .29"/>
+    <material name="floor" texture="grid" texrepeat="3 3"/>
+  </asset>
+  <worldbody>
+    <light pos="1 -2 3" dir="-.3 .5 -1"/>
+    <geom type="plane" size="0 0 .1" material="floor"/>
+    <camera name="front" pos="2.05 -1.18 1.12" xyaxes=".5 .866 0 -.12 .07 .99" fovy="39"/>
+    <body name="torso" pos="0 0 .79">
+      <site name="imu" pos="0 0 .2" size=".002" rgba="0 0 0 0"/>
+      <geom type="box" size=".095 .145 .125" pos="0 0 .22"/>
+      <geom type="box" size=".082 .12 .085" material="carbon" pos="0 0 .055"/>
+      <geom type="box" size=".01 .09 .017" material="signal" pos=".095 0 .25"/>
+      <geom type="cylinder" size=".047 .05" pos="0 0 .37" material="carbon"/>
+      <geom type="ellipsoid" size=".108 .122 .109" pos="0 0 .49"/>
+      <geom type="ellipsoid" size=".068 .119 .063" pos=".055 0 .49" material="carbon"/>
+      <geom type="box" size=".008 .046 .008" pos=".122 0 .49" material="led"/>
+      <body name="left_shoulder" pos="0 0.21 0.29">
+        <joint name="left_shoulder" range="-2 2"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+        <geom type="capsule" fromto="0 0 -.045 0 0 -0.185" size="0.039"/>
+        <body name="left_elbow" pos="0 0 -0.23">
+          <joint name="left_elbow" range="-2.2 0.1"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+          <geom type="capsule" fromto="0 0 -.045 0 0 -0.185" size="0.039"/>
+          <body name="left_wrist" pos="0 0 -0.23">
+            <joint name="left_wrist" range="-1 1"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+            <geom type="ellipsoid" size=".047 .032 .075" pos="0 0 -.068"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_hip" pos="0 0.076 0">
+        <joint name="left_hip" range="-1.6 1"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+        <geom type="capsule" fromto="0 0 -.045 0 0 -0.255" size="0.052"/>
+        <body name="left_knee" pos="0 0 -0.3">
+          <joint name="left_knee" range="-0.1 2"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+          <geom type="capsule" fromto="0 0 -.045 0 0 -0.255" size="0.052"/>
+          <body name="left_ankle" pos="0 0 -0.3">
+            <joint name="left_ankle" range="-0.9 0.9"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+            <geom type="box" size=".112 .058 .034" pos=".044 0 -.061"/>
+          </body>
+        </body>
+      </body>
+      <body name="right_shoulder" pos="0 -0.21 0.29">
+        <joint name="right_shoulder" range="-2 2"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+        <geom type="capsule" fromto="0 0 -.045 0 0 -0.185" size="0.039"/>
+        <body name="right_elbow" pos="0 0 -0.23">
+          <joint name="right_elbow" range="-2.2 0.1"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+          <geom type="capsule" fromto="0 0 -.045 0 0 -0.185" size="0.039"/>
+          <body name="right_wrist" pos="0 0 -0.23">
+            <joint name="right_wrist" range="-1 1"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+            <geom type="ellipsoid" size=".047 .032 .075" pos="0 0 -.068"/>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip" pos="0 -0.076 0">
+        <joint name="right_hip" range="-1.6 1"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+        <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+        <geom type="capsule" fromto="0 0 -.045 0 0 -0.255" size="0.052"/>
+        <body name="right_knee" pos="0 0 -0.3">
+          <joint name="right_knee" range="-0.1 2"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+          <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+          <geom type="capsule" fromto="0 0 -.045 0 0 -0.255" size="0.052"/>
+          <body name="right_ankle" pos="0 0 -0.3">
+            <joint name="right_ankle" range="-0.9 0.9"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".052 .055" material="carbon"/>
+            <geom type="cylinder" euler="1.5708 0 0" size=".032 .057" material="signal"/>
+            <geom type="box" size=".112 .058 .034" pos=".044 0 -.061"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <accelerometer name="torso_acc" site="imu"/>
+    <gyro name="torso_gyro" site="imu"/>
+  </sensor>
+  <actuator>
+    <motor name="left_shoulder" joint="left_shoulder"/>
+    <motor name="left_elbow" joint="left_elbow"/>
+    <motor name="left_wrist" joint="left_wrist"/>
+    <motor name="left_hip" joint="left_hip"/>
+    <motor name="left_knee" joint="left_knee"/>
+    <motor name="left_ankle" joint="left_ankle"/>
+    <motor name="right_shoulder" joint="right_shoulder"/>
+    <motor name="right_elbow" joint="right_elbow"/>
+    <motor name="right_wrist" joint="right_wrist"/>
+    <motor name="right_hip" joint="right_hip"/>
+    <motor name="right_knee" joint="right_knee"/>
+    <motor name="right_ankle" joint="right_ankle"/>
+  </actuator>
+</mujoco>

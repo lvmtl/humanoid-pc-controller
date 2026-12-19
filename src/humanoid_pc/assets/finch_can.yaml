@@ -1,0 +1,13 @@
+# Simulated encoder mounting and routing only. Never connected to Linux links.
+left_shoulder: {bus: limb0, motor_id: 1, feedback_id: 17, direction: 1, encoder_bias: 0.025}
+left_elbow: {bus: limb0, motor_id: 2, feedback_id: 18, direction: 1, encoder_bias: 0.050}
+left_wrist: {bus: limb0, motor_id: 3, feedback_id: 19, direction: 1, encoder_bias: 0.075}
+left_hip: {bus: limb1, motor_id: 1, feedback_id: 17, direction: 1, encoder_bias: 0.100}
+left_knee: {bus: limb1, motor_id: 2, feedback_id: 18, direction: 1, encoder_bias: 0.125}
+left_ankle: {bus: limb1, motor_id: 3, feedback_id: 19, direction: 1, encoder_bias: 0.150}
+right_shoulder: {bus: limb2, motor_id: 1, feedback_id: 17, direction: -1, encoder_bias: 0.175}
+right_elbow: {bus: limb2, motor_id: 2, feedback_id: 18, direction: -1, encoder_bias: 0.200}
+right_wrist: {bus: limb2, motor_id: 3, feedback_id: 19, direction: -1, encoder_bias: 0.225}
+right_hip: {bus: limb3, motor_id: 1, feedback_id: 17, direction: -1, encoder_bias: 0.250}
+right_knee: {bus: limb3, motor_id: 2, feedback_id: 18, direction: -1, encoder_bias: 0.275}
+right_ankle: {bus: limb3, motor_id: 3, feedback_id: 19, direction: -1, encoder_bias: 0.300}
