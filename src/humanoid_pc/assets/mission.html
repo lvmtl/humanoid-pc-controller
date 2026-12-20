@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finch 18 · 任务回放</title>
+<style>
+body{background:#edf2f4;color:#143247;font:16px system-ui;max-width:940px;margin:4vh auto;padding:0 4vw}
+h1{font-size:26px}small{letter-spacing:2px;color:#526577}main{background:white;border-radius:18px;padding:20px}
+canvas{display:block;width:100%;background:#f8fafb;border-radius:12px}nav,header{display:flex;align-items:center;gap:14px;justify-content:space-between}
+nav{margin-top:16px}input{flex:1;min-width:60px;accent-color:#008879}button{padding:9px 18px;border:0;border-radius:10px;background:#143247;color:white;cursor:pointer}
+output,pre{font:15px monospace;white-space:pre-wrap}b{color:#008879}footer{font-size:14px;line-height:2;margin-top:14px}
+</style>
+<header><div><small>FINCH 18　/　MUJOCO</small><h1 id="title"></h1></div><b id="status"></b></header>
+<main><canvas id="map" width="1600" height="820"></canvas>
+<nav><button id="play">播放</button><input id="seek" type="range" min="0" value="0" aria-label="时间"><output id="clock"></output></nav>
+<pre id="metrics"></pre></main>
+<footer>俯视图　向右为世界 X 正向，向上为 Y 正向。深蓝箭头表示机身，青色轨迹表示双脚中心，绿色圆环表示目标，橙色圆盘表示移动障碍物。虚线圈是基座周围 0.40 米的检查范围。</footer>
+<script>
+const [a,r]=__DATA__, $=id=>document.getElementById(id), seek=$('seek'), ctx=$('map').getContext('2d');
+$('title').textContent=a.goal_m?'目标点导航':'在线遥控';
+seek.max=r.length-1;
+const states={stand:'站立',settle:'回正',transfer:'移重',swing:'迈步',lower:'落脚'};
+let left=0,right=0,bottom=0,topY=0;
+for(const d of r){left=Math.min(left,d.x_m);right=Math.max(right,d.x_m);bottom=Math.min(bottom,d.y_m);topY=Math.max(topY,d.y_m)}
+if(a.goal_m){const [x,y]=a.goal_m;left=Math.min(left,x);right=Math.max(right,x);bottom=Math.min(bottom,y);topY=Math.max(topY,y)}
+const scale=Math.min(1600/(right-left+1.15),820/(topY-bottom+1.15)), X=x=>800+(x-(right+left)/2)*scale,Y=y=>410-(y-(topY+bottom)/2)*scale;
+function circle(x,y,r,color,fill=false){ctx.beginPath();ctx.arc(X(x),Y(y),r*scale,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle=color;fill?ctx.fill():ctx.stroke()}
+function draw(){
+ const i=+seek.value,d=r[i],t=d.time_s;
+ ctx.clearRect(0,0,1600,820);ctx.strokeStyle='#dce6eb';ctx.lineWidth=2;
+ for(let x=X(0)%(scale*.1);x<1600;x+=scale*.1){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,820);ctx.stroke()}
+ for(let y=Y(0)%(scale*.1);y<820;y+=scale*.1){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1600,y);ctx.stroke()}
+ ctx.lineWidth=6;
+ if(a.goal_m)circle(...a.goal_m,.04,'#36995b');
+ ctx.beginPath();for(let k=0;k<=i;k++)ctx.lineTo(X(r[k].x_m),Y(r[k].y_m));ctx.strokeStyle='#009e91';ctx.stroke();
+ for(const o of a.obstacles)circle(o.x+t*o.vx,o.y+t*o.vy,o.radius,'#e76436',true);
+ ctx.setLineDash([12,10]);ctx.lineWidth=3;circle(d.base_x,d.base_y,.4,'#8d9eac');ctx.setLineDash([]);
+ ctx.save();ctx.translate(X(d.base_x),Y(d.base_y));ctx.rotate(-d.yaw_rad);ctx.fillStyle=d.locked?'#be3131':'#16394e';ctx.beginPath();ctx.moveTo(42,0);ctx.lineTo(-30,-24);ctx.lineTo(-16,0);ctx.lineTo(-30,24);ctx.fill();ctx.restore();
+ $('status').textContent=(d.locked?'急停锁定':d.mode==='yield'?'让行':d.mode==='evade'?'避让':states[d.phase])+' · '+d.steps+' 步';
+ $('clock').textContent=t.toFixed(2)+' / '+a.elapsed_s.toFixed(2)+' s';
+ $('metrics').textContent='X '+d.x_m.toFixed(3)+' m    Y '+d.y_m.toFixed(3)+' m    偏航 '+(d.yaw_rad*180/Math.PI).toFixed(1)+'°\n速度指令  '+[d.vx,d.vy,d.wz].map(x=>x.toFixed(4)).join('   ')+'  (m/s, m/s, rad/s)';
+}
+let task=0;
+function pause(){cancelAnimationFrame(task);task=0;$('play').textContent='播放'}
+$('play').onclick=()=>{if(task)return pause();if(+seek.value===r.length-1)seek.value=0;
+const start=performance.now()-20*seek.value;$('play').textContent='暂停';
+function tick(t){seek.value=(t-start)/20;draw();if(+seek.value===r.length-1)pause();else task=requestAnimationFrame(tick)}
+task=requestAnimationFrame(tick)};
+seek.oninput=()=>{pause();draw()};draw();
+</script></html>

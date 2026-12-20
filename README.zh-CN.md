@@ -4,7 +4,7 @@
 
 在笔记本上运行 18 关节人形机器人 Finch。它能在 MuJoCo 中交替迈步，前进一米后收步站稳。你可以切换关节力矩直连和 18 个虚拟 CAN 电机，对比两条控制路径的效果。
 
-**V0.7 全向行走** · [速度指令与测试结果](docs/omni.md) · 支持前进、后退、左右侧移、原地转向和弧线行走。
+**V0.8 实时遥控与导航** · [操作说明和实测结果](docs/live.md) · WASD、Xbox 手柄、急停、目标点和移动障碍物让行。
 
 ![Finch 18 在 MuJoCo 中交替行走 12 步，收步后双脚站稳](docs/walk.gif)
 
@@ -29,6 +29,24 @@ hpc walk --backend virtual_can
 ```
 
 用浏览器打开 **`runs/walk_virtual_can/index.html`**，拖动时间轴查看足底载荷、离地高度和零力矩点（ZMP）。同目录的 `summary.json` 保存验收结果，`walk.csv` 保存 500 Hz 原始数据。使用 `--out` 可为不同实验指定独立目录。
+
+### 实时遥控与目标点导航
+
+在桌面窗口按住 W/S 前进或后退，A/D 侧移，Q/E 转向，左 Shift 加速。按空格锁定急停，站稳并松开方向键后按 R 复位。Xbox 左摇杆平移，右摇杆转向，B 急停，回中后按 Start 复位。
+
+```sh
+hpc teleop --input keyboard
+hpc teleop --input xbox
+```
+
+无屏幕、无手柄时可直接执行下面两条命令。第一条测试切速、半步急停与恢复。第二条让 Finch 避让横穿的圆柱，再走到目标点。
+
+```sh
+hpc teleop --input demo --out runs/remote
+hpc navigate --goal 0.60 0.04 --obstacle 0.62 -1 0 0.10 0.065 --out runs/crossing
+```
+
+打开 `runs/crossing/index.html` 查看回放。导航使用仿真中已知的障碍物位置和速度。普通换向在下一次抬脚前生效。急停会停止水平摆动、放下悬空脚并保持平衡。详见[控制时序与边界](docs/live.md)。
 
 ### 用速度指令连续换向
 

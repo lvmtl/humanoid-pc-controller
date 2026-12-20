@@ -113,14 +113,14 @@ def target(t, mode):
 
 
 class Gait(Stand):
-    def __init__(self, mode="step", backend="mujoco"):
+    def __init__(self, mode="step", backend="mujoco", *, xml=None):
         if mode not in DURATION or backend not in ("mujoco", "virtual_can"):
             raise ValueError("unknown gait or backend")
         self.mode = mode
         self.duration = DURATION[mode]
         self.backend = backend
         self.closed = False
-        self.plant = FloatingPlant(walking_xml())
+        self.plant = FloatingPlant(xml or walking_xml())
         self.m = m = self.plant.model
         self.d = d = self.plant.data
         self.imu = Attitude()

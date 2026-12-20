@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Added online contact-gated walking, keyboard and Xbox inputs, a latched simulation stop and command timeout.
+- Added XY goal tracking, predictive yielding and escape velocities for moving cylinders.
+- Added offline mission replay, headless controller input tests and navigation trials on both simulation backends.
+
 ## 0.7.0
 
 - Added body-frame velocity sequences for forward, reverse, lateral, turning and curved motion on both simulation backends.

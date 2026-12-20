@@ -118,19 +118,24 @@ class OmniPlan:
         if i < self.count:
             offsets[i % 2] *= 1 - smooth(((p - 0.55) / 0.45 - 0.08) / 0.84)
         feet += offsets
-        yaw = feet[:, 2].mean()
-        axes = rotation(yaw)
-        pelvis = xy + axes @ [-0.012, 0.018 * (2 * left - 1)]
-        q = []
-        for j, foot in enumerate(feet):
-            hip = pelvis + axes[:, 1] * (0.076 if j == 0 else -0.076)
-            x, y = rotation(foot[2]).T @ (ankle(foot, j) - hip)
-            h = HEIGHT - lift[j]
-            roll = atan2(y, h)
-            q.extend(
-                [0.0, -0.12, 0.0, foot[2] - yaw, roll, *leg_ik(x, -hypot(h, y)), -roll]
-            )
-        return phase, i, np.array(q), left, ref, xy
+        return phase, i, leg_targets(feet, lift, left, xy), left, ref, xy
+
+
+def leg_targets(feet, lift, left, xy):
+    """Resolve world-frame ankle poses about the yawing pelvis."""
+    yaw = feet[:, 2].mean()
+    axes = rotation(yaw)
+    pelvis = xy + axes @ [-0.012, 0.018 * (2 * left - 1)]
+    q = []
+    for j, foot in enumerate(feet):
+        hip = pelvis + axes[:, 1] * (0.076 if j == 0 else -0.076)
+        x, y = rotation(foot[2]).T @ (ankle(foot, j) - hip)
+        h = HEIGHT - lift[j]
+        roll = atan2(y, h)
+        q.extend(
+            [0.0, -0.12, 0.0, foot[2] - yaw, roll, *leg_ik(x, -hypot(h, y)), -roll]
+        )
+    return np.array(q)
 
 
 class OmniWalk(Walk):

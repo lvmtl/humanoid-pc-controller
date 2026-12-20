@@ -4,7 +4,7 @@
 
 Run an 18-joint humanoid on your laptop. Finch walks one meter in MuJoCo, closes its stance and holds still. Switch between direct torque control and 18 virtual CAN drives to measure how the two paths differ.
 
-**V0.7 omnidirectional walking** · [Commands and results](docs/omni.md) · Move forward, reverse, sidestep, turn in place or follow an arc.
+**V0.8 live control and navigation** · [Controls and results](docs/live.md) · WASD, Xbox, latched stop, XY targets and moving obstacles.
 
 ![Finch 18 takes twelve alternating steps and stops in double support. MuJoCo simulation at four times speed.](docs/walk.gif)
 
@@ -29,6 +29,24 @@ hpc walk --backend virtual_can
 ```
 
 Open **`runs/walk_virtual_can/index.html`** in a browser. Drag the timeline to inspect foot loads, ground clearance and zero moment point (ZMP). The same directory contains `summary.json` with acceptance checks and `walk.csv` with all 500 Hz samples. Use `--out` to keep separate runs.
+
+### Drive Finch or follow a goal
+
+Hold WASD to move, Q/E to turn and left Shift for full speed. Space latches stop. Return to neutral and press R after settling. On Xbox use the left stick to move, right stick to yaw, B to stop and Start to reset.
+
+```sh
+hpc teleop --input keyboard
+hpc teleop --input xbox
+```
+
+Run both scenarios without a display or gamepad. First test speed changes, a mid-swing stop and recovery. Then yield to a crossing cylinder and continue to the goal.
+
+```sh
+hpc teleop --input demo --out runs/remote
+hpc navigate --goal 0.60 0.04 --obstacle 0.62 -1 0 0.10 0.065 --out runs/crossing
+```
+
+Open `runs/crossing/index.html` for the replay. Navigation uses known simulated obstacle motion. Direction changes take effect at the next liftoff. See [timing and limits](docs/live.md).
 
 ### Change direction with velocity commands
 
