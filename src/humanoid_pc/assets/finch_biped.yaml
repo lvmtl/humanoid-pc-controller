@@ -1,0 +1,4 @@
+name: finch
+mjcf: finch_biped.xml
+scale: 1.0
+aliases: {}

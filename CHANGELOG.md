@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Added validated biped model descriptors, canonical role mapping and the Finch/Sparrow model registry.
+- Added a size-normalized balance and walking benchmark across both simulation backends with CSV, JSON and Markdown reports.
+- Added model integration documentation and cross-model regression tests.
+
 ## 0.8.1
 
 - Clarified project purpose, architecture, reproduction instructions and simulation limits.

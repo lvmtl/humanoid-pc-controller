@@ -1,0 +1,31 @@
+name: sparrow
+mjcf: sparrow_biped.xml
+scale: 0.9
+aliases:
+  sparrow_base: base
+  sparrow_imu: imu
+  sparrow_left_ankle: left_ankle
+  sparrow_left_ankle_roll: left_ankle_roll
+  sparrow_left_center: left_center
+  sparrow_left_elbow: left_elbow
+  sparrow_left_hip: left_hip
+  sparrow_left_hip_roll: left_hip_roll
+  sparrow_left_hip_yaw: left_hip_yaw
+  sparrow_left_knee: left_knee
+  sparrow_left_shoulder: left_shoulder
+  sparrow_left_sole: left_sole
+  sparrow_left_wrist: left_wrist
+  sparrow_right_ankle: right_ankle
+  sparrow_right_ankle_roll: right_ankle_roll
+  sparrow_right_center: right_center
+  sparrow_right_elbow: right_elbow
+  sparrow_right_hip: right_hip
+  sparrow_right_hip_roll: right_hip_roll
+  sparrow_right_hip_yaw: right_hip_yaw
+  sparrow_right_knee: right_knee
+  sparrow_right_shoulder: right_shoulder
+  sparrow_right_sole: right_sole
+  sparrow_right_wrist: right_wrist
+  sparrow_torso: torso
+  sparrow_torso_acc: torso_acc
+  sparrow_torso_gyro: torso_gyro

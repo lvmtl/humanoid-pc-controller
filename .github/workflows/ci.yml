@@ -41,6 +41,8 @@ jobs:
         run: |
           hpc teleop --input demo
           hpc navigate --goal 0.12 0.01 --backend virtual_can
+      - name: Validate packaged model registry
+        run: hpc models --validate sparrow
       - name: Verify Linux SocketCAN on an isolated virtual CAN link
         if: runner.os == 'Linux'
         run: |

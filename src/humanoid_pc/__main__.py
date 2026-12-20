@@ -94,10 +94,11 @@ def run(robot, steps, out, viewer=False):
 def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
-    from . import mission
+    from . import benchmark, mission
 
     cli.register(commands)
     mission.register(commands)
+    benchmark.register(commands)
     omni = commands.add_parser("omni", help="Finch 18 body-frame velocity sequence")
     omni.add_argument(
         "--cmd",
@@ -165,6 +166,8 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd in ("models", "benchmark"):
+            return benchmark.execute(args)
         if args.cmd in ("teleop", "navigate"):
             return mission.execute(args)
         if args.cmd == "omni":

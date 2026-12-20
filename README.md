@@ -14,6 +14,18 @@ Develop and evaluate a humanoid controller on a laptop before connecting physica
 
 *Finch 18 walking through 18 virtual CAN drives at 4× playback speed.*
 
+## V0.9 — compare compatible robot models
+
+Run the same locomotion and balance stack on Finch and Sparrow, two synthetic models with different geometry, mass and source joint names. The model adapter validates topology and maps roles before control starts.
+
+```bash
+hpc models
+hpc models --validate sparrow
+hpc benchmark --out runs/benchmark
+```
+
+The eight-trial matrix compares both models through MuJoCo and virtual CAN. Reports include raw traces, size-normalized walking errors, contact checks, step latency and model hashes. [Benchmark and model integration guide](docs/benchmark.md)
+
 ## Why this project exists
 
 Humanoid control software spans motion planning, balance, joint tracking, motor protocols and diagnostics. Testing these layers together usually requires robot-specific hardware and integration work. This repository provides a reproducible reference implementation for robotics developers, students and researchers who want to experiment with that control stack using a simulated floating-base robot.
@@ -21,7 +33,7 @@ Humanoid control software spans motion planning, balance, joint tracking, motor 
 - Exercise the same Finch controller against direct MuJoCo actuation and DaMiao-style virtual CAN feedback.
 - Measure actual contacts, foot clearance, body orientation, pose error and stopping stability.
 - Reproduce motor communication faults and calibration procedures without energizing motors.
-- Extend the fixed-base model contract or use Finch as a starting point for new locomotion controllers.
+- Integrate a compatible free-base model through the biped adapter or extend the fixed-base model contract.
 
 ## Quick start
 
@@ -102,6 +114,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 | Task | Command | Guide |
 | --- | --- | --- |
+| Register and compare compatible bipeds | `hpc benchmark` | [Benchmark and adapter](docs/benchmark.md) |
 | Live control and navigation | `hpc teleop --input demo` | [Live control](docs/live.md) |
 | Forward, reverse, lateral and turning motion | `hpc omni --cmd 0.03 0 0 6` | [Omnidirectional walking](docs/omni.md) |
 | Continuous forward walking | `hpc walk` | [Walking controller](docs/walking.md) |
@@ -113,7 +126,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 ## Scope and limitations
 
-- The free-base locomotion controllers are tuned for Finch on flat simulated ground. General humanoid adaptation and physical locomotion remain future work.
+- The free-base adapter supports Finch-compatible geometry and topology on flat simulated ground. Other kinematic layouts require new control policies. Physical locomotion remains future work.
 - Virtual CAN models frame exchange and ideal transmissions. Physical bus timing, arbitration, electrical faults and gearbox dynamics require separate validation.
 - Live navigation uses known simulated obstacle positions and velocities. It does not include camera or lidar perception, SLAM or general global path planning. Xbox behavior is tested with simulated inputs.
 - The Linux SocketCAN bench supports single-motor feedback diagnostics and software zero calibration. Hardware operation requires independent validation. Simulation stop maintains balance torque and provides no physical emergency power cutoff.

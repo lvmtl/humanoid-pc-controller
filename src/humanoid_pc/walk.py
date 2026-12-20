@@ -108,9 +108,11 @@ class Plan:
 
 
 class Walk(Gait):
-    def __init__(self, backend="mujoco", *, plan=None, **kwargs):
+    def __init__(
+        self, backend="mujoco", *, plan=None, xml=None, scale=1.0, effort=1.0, **kwargs
+    ):
         self.plan = plan or Plan(**kwargs)
-        super().__init__("step", backend)
+        super().__init__("step", backend, xml=xml, scale=scale, effort=effort)
         self.duration = self.plan.duration
         self.phase = "ready"
         self.index = 0
@@ -139,7 +141,7 @@ class Walk(Gait):
                 self.wait = 0
         # Trim residual fore-aft tracking error only after the closing step.
         if self.index == self.plan.count and isinstance(self.plan, Plan):
-            error = self.plan.distance + 0.034 - self.d.qpos[0]
+            error = self.plan.distance + 0.034 - self.d.qpos[0] / self.scale
             self.correction = float(
                 np.clip(self.correction + DT * 3 * error, -0.025, 0.025)
             )
@@ -148,7 +150,7 @@ class Walk(Gait):
         if self.index < self.plan.count:
             j = self.index % 2
             if (
-                self.clearance()[j] > 0.01
+                self.clearance()[j] > 0.01 * self.scale
                 and force[j] < 1
                 and force[1 - j] > 0.9 * self.weight
             ):
@@ -159,4 +161,6 @@ class Walk(Gait):
         self.phase, _, q, left, self.ref, self.preview_com = self.plan.command(
             t, self.correction
         )
+        self.ref = self.ref * self.scale
+        self.preview_com = self.preview_com * self.scale
         return self.track(q, left, self.ref)

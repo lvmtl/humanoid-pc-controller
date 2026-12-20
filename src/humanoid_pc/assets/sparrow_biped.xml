@@ -1,0 +1,141 @@
+<mujoco model="Sparrow 18">
+  <compiler angle="radian" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global azimuth="120" elevation="-12" offwidth="960" offheight="720" />
+  </visual>
+  <default>
+    <joint damping="0.4" armature="0.04" limited="true" axis="0 1 0" />
+    <geom material="shell" density="475.0" contype="1" conaffinity="0" condim="3" friction="1 .005 .0001" solref=".008 1" />
+  </default>
+  <asset>
+    <material name="shell" rgba=".82 .89 .94 1" />
+    <material name="carbon" rgba=".055 .09 .16 1" />
+    <material name="signal" rgba="1 .32 .06 1" />
+    <material name="led" rgba=".04 .9 .82 1" emission=".55" />
+    <texture name="grid" type="2d" builtin="checker" width="256" height="256" rgb1=".21 .27 .33" rgb2=".26 .32 .38" />
+    <material name="floor" texture="grid" texrepeat="3 3" />
+    <material name="teal" rgba=".03 .67 .65 1" />
+  </asset>
+  <worldbody>
+    <light pos="1 -2 3" dir="-.3 .5 -1" />
+    <geom type="plane" size="0 0 0.09" material="floor" name="ground" contype="0" conaffinity="1" />
+    <camera name="front" pos="2.09 -1.51 1.12" xyaxes=".6 .8 0 -.16 .12 .98" fovy="35" />
+    <body name="sparrow_torso" pos="0 0 0.711">
+      <freejoint name="sparrow_base" />
+      <site name="sparrow_imu" pos="0 0 0.18" size="0.0018" rgba="0 0 0 0" />
+      <geom type="box" size="0.0855 0.1305 0.1125" pos="0 0 0.198" />
+      <geom type="box" size="0.0738 0.108 0.0765" material="carbon" pos="0 0 0.0495" />
+      <geom type="box" size="0.009 0.081 0.0153" material="signal" pos="0.0855 0 0.225" />
+      <geom type="cylinder" size="0.0423 0.045" pos="0 0 0.333" material="carbon" />
+      <geom type="ellipsoid" size="0.0972 0.1098 0.0981" pos="0 0 0.441" />
+      <geom type="ellipsoid" size="0.0612 0.1071 0.0567" pos="0.0495 0 0.441" material="carbon" />
+      <geom type="box" size="0.0072 0.0414 0.0072" pos="0.1098 0 0.441" material="led" />
+      <body name="sparrow_left_shoulder" pos="0 0.189 0.261">
+        <joint name="sparrow_left_shoulder" range="-2 2" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+        <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.1665" size="0.0351" />
+        <body name="sparrow_left_elbow" pos="0 0 -0.207">
+          <joint name="sparrow_left_elbow" range="-2.2 0.1" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+          <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.1665" size="0.0351" />
+          <body name="sparrow_left_wrist" pos="0 0 -0.207">
+            <joint name="sparrow_left_wrist" range="-1 1" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+            <geom type="ellipsoid" size="0.0423 0.0288 0.0675" pos="0 0 -0.0612" />
+          </body>
+        </body>
+      </body>
+      <body name="sparrow_left_hip" pos="0 0.0684 0">
+        <joint name="sparrow_left_hip_yaw" axis="0 0 1" range="-.65 .65" />
+        <joint name="sparrow_left_hip_roll" axis="1 0 0" range="-.65 .65" />
+        <joint name="sparrow_left_hip" range="-1.6 1" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+        <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.2295" size="0.0468" />
+        <body name="sparrow_left_knee" pos="0 0 -0.27">
+          <joint name="sparrow_left_knee" range="-0.1 2" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+          <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.2295" size="0.0468" />
+          <body name="sparrow_left_ankle" pos="0 0 -0.27">
+            <joint name="sparrow_left_ankle" range="-0.9 0.9" />
+            <joint name="sparrow_left_ankle_roll" axis="1 0 0" range="-.60 .60" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+            <geom type="box" size="0.1008 0.0522 0.0306" pos="0.0396 0 -0.0549" name="sparrow_left_sole" material="signal" />
+            <site name="sparrow_left_center" pos="0.0396 0 -0.0855" size="0.0018" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="sparrow_right_shoulder" pos="0 -0.189 0.261">
+        <joint name="sparrow_right_shoulder" range="-2 2" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+        <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.1665" size="0.0351" />
+        <body name="sparrow_right_elbow" pos="0 0 -0.207">
+          <joint name="sparrow_right_elbow" range="-2.2 0.1" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+          <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.1665" size="0.0351" />
+          <body name="sparrow_right_wrist" pos="0 0 -0.207">
+            <joint name="sparrow_right_wrist" range="-1 1" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+            <geom type="ellipsoid" size="0.0423 0.0288 0.0675" pos="0 0 -0.0612" />
+          </body>
+        </body>
+      </body>
+      <body name="sparrow_right_hip" pos="0 -0.0684 0">
+        <joint name="sparrow_right_hip_yaw" axis="0 0 1" range="-.65 .65" />
+        <joint name="sparrow_right_hip_roll" axis="1 0 0" range="-.65 .65" />
+        <joint name="sparrow_right_hip" range="-1.6 1" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+        <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+        <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.2295" size="0.0468" />
+        <body name="sparrow_right_knee" pos="0 0 -0.27">
+          <joint name="sparrow_right_knee" range="-0.1 2" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+          <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+          <geom type="capsule" fromto="0 0 -0.0405 0 0 -0.2295" size="0.0468" />
+          <body name="sparrow_right_ankle" pos="0 0 -0.27">
+            <joint name="sparrow_right_ankle" range="-0.9 0.9" />
+            <joint name="sparrow_right_ankle_roll" axis="1 0 0" range="-.60 .60" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0468 0.0495" material="carbon" />
+            <geom type="cylinder" euler="1.5708 0 0" size="0.0288 0.0513" material="signal" />
+            <geom type="box" size="0.1008 0.0522 0.0306" pos="0.0396 0 -0.0549" name="sparrow_right_sole" material="teal" />
+            <site name="sparrow_right_center" pos="0.0396 0 -0.0855" size="0.0018" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+    <light pos="0 2 2" dir="0 -1 -1" diffuse=".4 .45 .55" castshadow="false" />
+  </worldbody>
+  <sensor>
+    <accelerometer name="sparrow_torso_acc" site="sparrow_imu" />
+    <gyro name="sparrow_torso_gyro" site="sparrow_imu" />
+  </sensor>
+  <actuator>
+    <motor name="sparrow_left_shoulder" joint="sparrow_left_shoulder" />
+    <motor name="sparrow_left_elbow" joint="sparrow_left_elbow" />
+    <motor name="sparrow_left_wrist" joint="sparrow_left_wrist" />
+    <motor name="sparrow_left_hip_yaw" joint="sparrow_left_hip_yaw" />
+    <motor name="sparrow_left_hip_roll" joint="sparrow_left_hip_roll" />
+    <motor name="sparrow_left_hip" joint="sparrow_left_hip" />
+    <motor name="sparrow_left_knee" joint="sparrow_left_knee" />
+    <motor name="sparrow_left_ankle" joint="sparrow_left_ankle" />
+    <motor name="sparrow_left_ankle_roll" joint="sparrow_left_ankle_roll" />
+    <motor name="sparrow_right_shoulder" joint="sparrow_right_shoulder" />
+    <motor name="sparrow_right_elbow" joint="sparrow_right_elbow" />
+    <motor name="sparrow_right_wrist" joint="sparrow_right_wrist" />
+    <motor name="sparrow_right_hip_yaw" joint="sparrow_right_hip_yaw" />
+    <motor name="sparrow_right_hip_roll" joint="sparrow_right_hip_roll" />
+    <motor name="sparrow_right_hip" joint="sparrow_right_hip" />
+    <motor name="sparrow_right_knee" joint="sparrow_right_knee" />
+    <motor name="sparrow_right_ankle" joint="sparrow_right_ankle" />
+    <motor name="sparrow_right_ankle_roll" joint="sparrow_right_ankle_roll" />
+  </actuator>
+</mujoco>

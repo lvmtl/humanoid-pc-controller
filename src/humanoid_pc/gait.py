@@ -113,10 +113,13 @@ def target(t, mode):
 
 
 class Gait(Stand):
-    def __init__(self, mode="step", backend="mujoco", *, xml=None):
+    def __init__(
+        self, mode="step", backend="mujoco", *, xml=None, scale=1.0, effort=1.0
+    ):
         if mode not in DURATION or backend not in ("mujoco", "virtual_can"):
             raise ValueError("unknown gait or backend")
         self.mode = mode
+        self.scale = scale
         self.duration = DURATION[mode]
         self.backend = backend
         self.closed = False
@@ -134,6 +137,9 @@ class Gait(Stand):
         self.kp = np.tile([65, 65, 30, 250, 750, 620, 600, 540, 680], 2)
         self.kd = np.tile([5, 5, 3, 12, 42, 36, 30, 32, 36], 2)
         self.limit = np.tile([10, 10, 10, 30, 40, 40, 40, 40, 40], 2)
+        self.kp = self.kp * effort
+        self.kd = self.kd * effort
+        self.limit = self.limit * min(effort, 1.0)
         self.manager = None
         if backend == "virtual_can":
             from .virtual_can import MotorManager
@@ -152,7 +158,7 @@ class Gait(Stand):
             self.manager = MotorManager(
                 gearbox, js, DEFAULT_CONFIG.with_name("finch18_can.yaml")
             )
-        d.qpos[:3] = [0.034, 0.0, HEIGHT + 0.095]
+        d.qpos[:3] = np.array([0.034, 0.0, HEIGHT + 0.095]) * scale
         d.qpos[self.plant.qids] = target(0, mode)
         mj.mj_forward(m, d)
         self.previous = target(0, mode)
@@ -206,7 +212,7 @@ class Gait(Stand):
         mid = left * centers[0] + (1 - left) * centers[1]
         gx, gy, _ = imu.angular_velocity
         axes = self.balance_axes()
-        goal = self.com[:2] + axes @ np.array(
+        goal = self.com[:2] + self.scale * axes @ np.array(
             [0.18 * pitch + 0.055 * gy, -0.18 * roll - 0.055 * gx]
         )
         if zmp_ref is not None:
@@ -217,8 +223,8 @@ class Gait(Stand):
         self.zmp_goal = goal
         offset = axes @ np.clip(
             axes.T @ (goal + 0.08 * (goal - self.filtered) - mid),
-            [-0.085, -0.042],
-            [0.085, 0.042],
+            np.array([-0.085, -0.042]) * self.scale,
+            np.array([0.085, 0.042]) * self.scale,
         )
         ff = d.qfrc_bias.copy()
         for i, share in enumerate([left, 1 - left]):
