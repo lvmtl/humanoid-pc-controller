@@ -16,7 +16,7 @@ Develop and evaluate a humanoid controller on a laptop before connecting physica
 
 ## V0.9 — compare compatible robot models
 
-Run the same locomotion and balance stack on Finch and Sparrow, two synthetic models with different geometry, mass and source joint names. The model adapter validates topology and maps roles before control starts.
+Run the same locomotion and balance stack on Finch and Sparrow, two synthetic models with different geometry, mass and source joint names. The model adapter validates topology and maps roles before control starts. After completing the [installation](#quick-start), run the benchmark matrix.
 
 ```bash
 hpc models
@@ -24,7 +24,7 @@ hpc models --validate sparrow
 hpc benchmark --out runs/benchmark
 ```
 
-The eight-trial matrix compares both models through MuJoCo and virtual CAN. Reports include raw traces, size-normalized walking errors, contact checks, step latency and model hashes. [Benchmark and model integration guide](docs/benchmark.md)
+The eight-trial matrix compares both models through MuJoCo and virtual CAN. Reports include raw traces, size-normalized walking errors, contact checks, step latency and model hashes. [Benchmark protocol, copy-and-run external adapter example and custom model integration](docs/benchmark.md)
 
 ## Why this project exists
 
