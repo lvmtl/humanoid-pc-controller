@@ -1,24 +1,33 @@
 # humanoid-pc-controller
 
-**[简体中文](README.zh-CN.md)** · [Quick start](#quick-start) · [Walking controller](docs/walking.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[![CI](https://github.com/lvmtl/humanoid-pc-controller/actions/workflows/ci.yml/badge.svg)](https://github.com/lvmtl/humanoid-pc-controller/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/tag/lvmtl/humanoid-pc-controller?sort=semver)](https://github.com/lvmtl/humanoid-pc-controller/tags)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Run an 18-joint humanoid on your laptop. Finch walks one meter in MuJoCo, closes its stance and holds still. Switch between direct torque control and 18 virtual CAN drives to measure how the two paths differ.
+**A simulation-first PC control framework for humanoid robotics, from joint commands and CAN feedback to bipedal locomotion and live navigation.**
 
-**V0.8 live control and navigation** · [Controls and results](docs/live.md) · WASD, Xbox, latched stop, XY targets and moving obstacles.
+Develop and evaluate a humanoid controller on a laptop before connecting physical hardware. The reference robot, Finch, stands, walks, turns and responds to live commands in MuJoCo. Run the same controller through direct joint torque control or virtual CAN drives to study communication and tracking effects.
 
-![Finch 18 takes twelve alternating steps and stops in double support. MuJoCo simulation at four times speed.](docs/walk.gif)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Results](#measured-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
-*Finch 18 · Virtual CAN · 4× playback · 34.6 simulated seconds*
+![Finch walks one meter, takes twelve alternating steps and stops in double support](docs/walk.gif)
 
-**Simulation only for whole-body motion.** The walking demo requires no robot, CAN adapter, ROS installation or GPU training. The separate Linux SocketCAN bench supports single-motor diagnostics. Physical walking has not been validated.
+*Finch 18 walking through 18 virtual CAN drives at 4× playback speed.*
+
+## Why this project exists
+
+Humanoid control software spans motion planning, balance, joint tracking, motor protocols and diagnostics. Testing these layers together usually requires robot-specific hardware and integration work. This repository provides a reproducible reference implementation for robotics developers, students and researchers who want to experiment with that control stack using a simulated floating-base robot.
+
+- Exercise the same Finch controller against direct MuJoCo actuation and DaMiao-style virtual CAN feedback.
+- Measure actual contacts, foot clearance, body orientation, pose error and stopping stability.
+- Reproduce motor communication faults and calibration procedures without energizing motors.
+- Extend the fixed-base model contract or use Finch as a starting point for new locomotion controllers.
 
 ## Quick start
 
-Use Python 3.11–3.13 and a C++17 compiler. On Ubuntu install `build-essential python3-dev python3-venv` for your Python version. On macOS install Xcode Command Line Tools.
+Requires Python 3.11–3.13 and a C++17 compiler. On Ubuntu install `build-essential python3-dev python3-venv` for your Python version. On macOS install Xcode Command Line Tools.
 
-Clone the repository and run the demo in a virtual environment.
-
-```sh
+```bash
 git clone https://github.com/lvmtl/humanoid-pc-controller.git
 cd humanoid-pc-controller
 python3 -m venv .venv
@@ -28,79 +37,97 @@ python -m pip install .
 hpc walk --backend virtual_can
 ```
 
-Open **`runs/walk_virtual_can/index.html`** in a browser. Drag the timeline to inspect foot loads, ground clearance and zero moment point (ZMP). The same directory contains `summary.json` with acceptance checks and `walk.csv` with all 500 Hz samples. Use `--out` to keep separate runs.
+Open `runs/walk_virtual_can/index.html` in a browser for the offline replay. The same directory includes `summary.json` with acceptance checks and `walk.csv` with 500 Hz measurements.
 
-### Drive Finch or follow a goal
+### Live control and navigation
 
-Hold WASD to move, Q/E to turn and left Shift for full speed. Space latches stop. Return to neutral and press R after settling. On Xbox use the left stick to move, right stick to yaw, B to stop and Start to reset.
-
-```sh
+```bash
 hpc teleop --input keyboard
 hpc teleop --input xbox
 ```
 
-Run both scenarios without a display or gamepad. First test speed changes, a mid-swing stop and recovery. Then yield to a crossing cylinder and continue to the goal.
+Hold WASD to translate, Q/E to turn, and left Shift for full speed. Space latches a simulation stop. Return to neutral and press R after settling. Xbox uses the left stick for translation, right stick for yaw, B to stop and Start to reset.
 
-```sh
+Without a display or controller, reproduce the input sequence and crossing-obstacle trial below.
+
+```bash
 hpc teleop --input demo --out runs/remote
 hpc navigate --goal 0.60 0.04 --obstacle 0.62 -1 0 0.10 0.065 --out runs/crossing
 ```
 
-Open `runs/crossing/index.html` for the replay. Navigation uses known simulated obstacle motion. Direction changes take effect at the next liftoff. See [timing and limits](docs/live.md).
+Open `runs/crossing/index.html` to inspect the path and obstacle motion. Add `--viewer` for the live 3D window. See [live controls and navigation](docs/live.md).
 
-### Change direction with velocity commands
+### Omnidirectional walking
 
-Curve left, reverse diagonally, turn right and stop in double support. Each segment specifies forward and left speed (m/s), yaw rate (rad/s) and duration (s).
-
-```sh
+```bash
 hpc omni --backend virtual_can --cmd 0.035 0.007 0.045 6 --cmd -0.025 -0.006 0 4 --cmd 0 0 -0.04 4
 ```
 
-Open `runs/omni_virtual_can/index.html` to replay. Supply segments up front in two-second increments, up to 60 seconds total. See [speed limits and validation](docs/omni.md).
+Each segment specifies forward and left velocity (m/s), yaw rate (rad/s) and duration (s). See [command limits and examples](docs/omni.md).
 
-<details>
-<summary>Watch in a 3D window or change the gait</summary>
+## Architecture
 
-```sh
-# macOS
-mjpython -m humanoid_pc walk --backend virtual_can --viewer
-
-# Linux desktop
-hpc walk --backend virtual_can --viewer
-
-# Shorter trial with direct MuJoCo control
-hpc walk --distance 0.4 --length 0.08 --cadence 30 --lift 0.04 --out runs/short
+```mermaid
+flowchart TD
+    A[Velocity commands / keyboard / gamepad / XY navigation] --> B[Footstep and load-transfer planner]
+    B --> C[Balance control and inverse kinematics]
+    C --> D[Joint torque tracking]
+    D --> E[Direct MuJoCo]
+    D --> F[Virtual CAN motor manager]
+    F --> E
+    E --> G[Contact / IMU / joint state]
+    G --> C
+    G --> H[Acceptance metrics and offline replay]
+    I[Independent single-motor diagnostics] --> J[Virtual CAN or Linux SocketCAN]
 ```
 
-Distance, nominal step length and clearance are in meters. Cadence is in steps per minute. The viewer needs OpenGL. Omit `--viewer` on a headless machine.
+The walking controllers use Python, NumPy and MuJoCo, with 2 ms physics steps. The fixed-base joint tracker and paced callback loop use a C++17 extension. The CAN bench implements a DaMiao DM4310 MIT frame profile. [Model contract](docs/configuration.md) · [Virtual CAN](docs/virtual-can.md) · [CAN bench](docs/can.md)
 
-</details>
+## Measured results
 
-## What counts as a successful walk?
+Reference trials from v0.6–v0.8 on Apple Silicon with Python 3.13 and MuJoCo 4.2.0. Measurements come from simulated motion and contact feedback.
 
-A step counts when the foot clears the ground, advances and reloads while the other foot supports the body. Distance uses the floating base position over the last two seconds. These results come from a local v0.6.0 simulation on Apple Silicon with Python 3.13 and MuJoCo 4.2.0.
-
-| Measurement | Direct MuJoCo | Virtual CAN |
+| Trial | Direct MuJoCo | Virtual CAN |
 | --- | ---: | ---: |
-| Measured alternating steps | 12 | 12 |
+| One-meter walk | 12 steps | 12 steps |
 | Forward displacement | 1.00001 m | 1.00002 m |
-| Peak torso tilt | 0.63° | 0.64° |
-| ZMP tracking RMS error | 12.43 mm | 12.74 mm |
-| Fore-aft position range during final 2 s | 0.44 mm | 0.54 mm |
+| Omnidirectional arc | 20 steps | 20 steps |
+| Arc endpoint error | 0.50 mm | 0.26 mm |
+| Moving-obstacle navigation | 11 steps | 11 steps |
+| Navigation endpoint error | 3.57 mm | 3.67 mm |
 
-The [walk planner](src/humanoid_pc/walk.py) uses a linear inverted pendulum model (LIPM) and two seconds of ZMP preview. [Joint control](src/humanoid_pc/gait.py) combines inverse kinematics, IMU feedback and measured foot loads. The [trial evaluator](src/humanoid_pc/walk_report.py) checks the resulting motion independently. See [assumptions and thresholds](docs/walking.md) before interpreting results. The model assumes level ground and ideal gearing.
+Reproduce individual trials with the [walking](docs/walking.md), [omnidirectional](docs/omni.md) and [live navigation](docs/live.md) guides. Automated CI builds the package and exercises the controllers on Ubuntu and macOS with Python 3.11 and 3.13.
 
-## Explore the examples
+## Documentation
 
-| Goal | Command | Guide |
+| Task | Command | Guide |
 | --- | --- | --- |
-| Walk with direct torque control | `hpc walk` | [Continuous walking](docs/walking.md) |
-| Take one step, balance or march | `hpc gait --mode step` | [Finch 18 gait modes](docs/gait.md) |
-| Stand from a crouch and recover from a push | `hpc stand --push 20` | [Finch 12 standing](docs/standing.md) |
-| Compare joint traces on a fixed base | `hpc compare` | [Virtual buses](docs/virtual-can.md) |
-| Validate a custom fixed-base model | `hpc doctor --config robot.yaml` | [Model contract](docs/configuration.md) |
-| Test a simulated DM4310 motor | `hpc can demo` | [CAN bench](docs/can.md) |
+| Live control and navigation | `hpc teleop --input demo` | [Live control](docs/live.md) |
+| Forward, reverse, lateral and turning motion | `hpc omni --cmd 0.03 0 0 6` | [Omnidirectional walking](docs/omni.md) |
+| Continuous forward walking | `hpc walk` | [Walking controller](docs/walking.md) |
+| Single support or march | `hpc gait --mode march` | [Finch 18 gait](docs/gait.md) |
+| Crouch to stand and disturbance recovery | `hpc stand --push 20` | [Finch 12 standing](docs/standing.md) |
+| Compare fixed-base tracking | `hpc compare` | [Virtual CAN](docs/virtual-can.md) |
+| Validate a fixed-base model | `hpc doctor --config robot.yaml` | [Model contract](docs/configuration.md) |
+| Single-motor diagnostics and calibration | `hpc can demo` | [CAN bench](docs/can.md) |
+
+## Scope and limitations
+
+- The free-base locomotion controllers are tuned for Finch on flat simulated ground. General humanoid adaptation and physical locomotion remain future work.
+- Virtual CAN models frame exchange and ideal transmissions. Physical bus timing, arbitration, electrical faults and gearbox dynamics require separate validation.
+- Live navigation uses known simulated obstacle positions and velocities. It does not include camera or lidar perception, SLAM or general global path planning. Xbox behavior is tested with simulated inputs.
+- The Linux SocketCAN bench supports single-motor feedback diagnostics and software zero calibration. Hardware operation requires independent validation. Simulation stop maintains balance torque and provides no physical emergency power cutoff.
+- Control timing is simulated or best-effort paced. Hard real-time Linux scheduling and EtherCAT are outside the current implementation.
 
 ## Development
 
-Run `python -m pip install -e '.[dev]'` and `python -m pytest -q`. The Linux kernel vcan test is opt-in. See [contribution instructions](CONTRIBUTING.md), [CI configuration](.github/workflows/ci.yml) and [release history](CHANGELOG.md).
+```bash
+python -m pip install -e '.[dev]'
+ruff check src tests examples setup.py
+python -m pytest -q
+python -m build
+```
+
+The Linux kernel vcan test is opt-in. See [contribution instructions](CONTRIBUTING.md), [CI workflow](.github/workflows/ci.yml) and [release history](CHANGELOG.md).
+
+MIT licensed. Contributions to model adaptation, reproducible controller tests and hardware-independent diagnostics are welcome.

@@ -1,8 +1,8 @@
-# Finch 18 · Continuous walking / 连续行走
+# Finch 18 · Continuous walking
 
 ![Virtual CAN rollout at four times simulation speed](walk.gif)
 
-## Reproduce / 复现
+## Reproduce the walk
 
 ```sh
 hpc walk
@@ -21,15 +21,15 @@ The default trial uses 17,300 physics steps of 2 ms. Use `--viewer` for a follow
 
 The input bounds define a simulation experiment. Run the checks on each combination. The commanded length is an upper bound on spacing between successive leading footprints. At cruise a trailing foot swings forward about twice that length. The planner divides the distance into N = ceil(distance / length) equal increments, halves the first and last increments and adds a closing placement. For 1 m with 10 cm increments the leading positions are 5, 15, …, 95, 100 cm, then both feet finish at 100 cm. The final closing placement counts only if the trailing foot lifts, advances and lands.
 
-默认输出在 `runs/walk_mujoco` 或 `runs/walk_virtual_can`，重复运行覆盖同名文件。打开 `index.html` 可以播放和拖动时间轴。足印图随基座前移，忽略足底微小转角。CSV 使用世界坐标，保存全部 500 Hz 样本，回放取 50 Hz。JSON 提供实测步数、每步离地与落地时间、支撑脚漂移、ZMP 裕量和最终判定。
+Default outputs go to `runs/walk_mujoco` or `runs/walk_virtual_can`. Repeated runs replace files with the same names. Open `index.html` to play or scrub through the 50 Hz replay. The footprint view follows the base and omits small foot rotations. The CSV retains all 500 Hz world-frame samples. The JSON lists measured steps, liftoff and touchdown times, stance drift, ZMP margins and pass criteria.
 
-## Controller / 控制原理
+## Controller
 
 The [planner](../src/humanoid_pc/walk.py) runs a linear inverted pendulum model independently in two horizontal axes. With constant CoM height 0.67 m, the estimated zero moment point is p = x − (0.67 / 9.81) x″. A discrete triple integrator updates position, velocity and acceleration under constant jerk at 100 Hz. The Riccati iteration minimizes squared ZMP error plus 10⁻⁵ times squared jerk. The preview term uses 200 future reference samples (2 s), holding the last reference beyond the end. This generates the nominal CoM path before rollout. The controller interpolates it at 500 Hz, applies Finch's pelvis offsets, solves leg IK and uses the existing measured contact ZMP and IMU feedback to adjust joint torques.
 
-状态依次为准备、起步、巡航、减速、收步、静止。每步前 55% 转移载荷，后 45% 规划摆动。起步和减速通过改变步幅实现，步频保持不变。检测到摆动脚离地后，法向载荷恢复到 2 N 以上才允许进入下一周期，否则最多等待 0.5 秒。收步后用基座位置误差积分微调骨盆参考，限幅 ±25 mm，1.5 秒内回到双脚均衡承重，再保持站立 2.5 秒。整个过程只施加关节力矩，不重置基座或借助外部推力。
+The phases are preparation, startup, cruise, braking, closing and standing. Each step allocates 55% to load transfer and 45% to swing. Step length changes during startup and braking while cadence stays constant. After liftoff the controller waits up to 0.5 s for load to exceed 2 N before advancing. After the closing step, integrated base position error trims the pelvis target by at most ±25 mm. Load returns to equal support over 1.5 s, followed by 2.5 s of standing. Joint torques drive the motion throughout, with no base resets or external pushes.
 
-## Acceptance / 验收
+## Acceptance criteria
 
 - Distance uses the last two seconds' mean base X minus its initialized X of 0.034 m. Tolerance is 5 mm. Both feet must finish within 25 mm of their target X.
 - The [independent report](../src/humanoid_pc/walk_report.py) requires alternating feet, sole clearance above 10 mm, swing load below 1 N and stance load above 90% of weight. Each counted swing must exceed 0.3 s and advance over 20 mm before reloading above 5 N. The stance foot must drift less than 5 mm during that interval, with at least 3 mm ZMP margin.

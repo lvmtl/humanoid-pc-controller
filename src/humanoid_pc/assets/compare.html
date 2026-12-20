@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finch 12 · 关节回放</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finch 12 · Joint replay</title>
 <style>
 *{box-sizing:border-box}body{font:15px system-ui;color:#162d39;background:#f0f4f5;margin:auto;max-width:1120px;padding:4vh 3vw}
 header,nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px;margin:4px 0}small{color:#466379;letter-spacing:1px}section{background:white;border-radius:16px;padding:20px;margin:16px 0}
@@ -8,19 +8,19 @@ header,nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header
 button,select{font:inherit;border:1px solid #c4d2dd;background:white;padding:8px 12px;border-radius:8px}button{background:#143b4b;color:white;cursor:pointer}input{flex:1;accent-color:#048678;min-width:90px}
 canvas{width:100%;height:270px;display:block;margin:14px 0}#delta{height:132px}#time{font:14px monospace}label{font-weight:600}footer{font-size:13px;color:#456}
 </style>
-<header><div><small>HUMANOID PC CONTROLLER　 /　 FINCH 12</small><h1>关节控制对比回放</h1></div><span id="meta"></span></header>
+<header><div><small>HUMANOID PC CONTROLLER / FINCH 12</small><h1>Joint tracking comparison</h1></div><span id="meta"></span></header>
 <section id="cards"></section>
 <section>
-<nav><select id="joint" aria-label="选择关节"></select><label style="color:#ae5419">目标角</label><label style="color:#3856bc">MuJoCo</label><label style="color:#008576">虚拟 CAN</label><span>rad</span></nav>
+<nav><select id="joint" aria-label="Select joint"></select><label style="color:#ae5419">Target</label><label style="color:#3856bc">MuJoCo</label><label style="color:#008576">Virtual CAN</label><span>rad</span></nav>
 <canvas id="angles"></canvas>
-<label>虚拟 CAN − MuJoCo　/　mrad</label><canvas id="delta"></canvas>
-<nav><button id="play">播放</button><input type="range" min="0" value="0" id="seek" aria-label="仿真步"><output id="time"></output></nav>
+<label>Virtual CAN − MuJoCo / mrad</label><canvas id="delta"></canvas>
+<nav><button id="play">Play</button><input type="range" min="0" value="0" id="seek" aria-label="Simulation step"><output id="time"></output></nav>
 </section>
 <footer id="detail"></footer>
 <script>
 const {names,samples,stats}=__DATA__;
 const $=id=>document.getElementById(id), freq=stats.frequency_hz;
-$('meta').textContent=stats.steps+' 步　·　'+freq+' Hz　·　'+Object.keys(stats.can.buses).length+' 条虚拟总线';
+$('meta').textContent=stats.steps+' steps · '+freq+' Hz · '+Object.keys(stats.can.buses).length+' virtual buses';
 names.forEach((n,i)=>$('joint').add(new Option(n,i)));
 $('seek').max=samples.length-1;
 let index=0,playing=false,last=0,series;
@@ -37,15 +37,15 @@ function chart(id,lines,colors){
 }
 function render(){
  const j=+$('joint').value,n=names[j],cur=samples[index][j];
- $('cards').innerHTML=[['当前目标 / rad',cur[0]],['MuJoCo / rad',cur[1]],['虚拟 CAN / rad',cur[2]],['指令力矩 / N·m',cur[3]],['最大角差 / mrad',stats.per_joint_max_rad[n]*1000]].map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(4)+'</b></div>').join('');
+ $('cards').innerHTML=[['Target / rad',cur[0]],['MuJoCo / rad',cur[1]],['Virtual CAN / rad',cur[2]],['Torque command / N·m',cur[3]],['Peak difference / mrad',stats.per_joint_max_rad[n]*1000]].map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(4)+'</b></div>').join('');
  $('time').textContent=((index+1)/freq).toFixed(3)+' s';
  const m=stats.can.joints[n];
- $('detail').textContent=m.bus+'　 /　 ID '+m.id+'　 /　 零点 '+m.zero_rad.toFixed(5)+' rad　 /　 全部关节最大角差 '+(stats.max_abs_delta_rad*1000).toFixed(4)+' mrad';
+ $('detail').textContent=m.bus+' / ID '+m.id+' / Zero '+m.zero_rad.toFixed(5)+' rad / Peak difference across all joints '+(stats.max_abs_delta_rad*1000).toFixed(4)+' mrad';
  chart('angles',series.slice(0,3),['#bc651c','#395bd1','#029781']);chart('delta',[series[3]],['#007b70']);
 }
 function select(){let j=+$('joint').value;series=[0,1,2,3].map(k=>samples.map(s=>k===3?(s[j][2]-s[j][1])*1000:s[j][k]));render()}
-function pause(){playing=false;$('play').textContent='播放'}
+function pause(){playing=false;$('play').textContent='Play'}
 function tick(now){if(!playing)return;index=Math.min(samples.length-1,Math.floor((now-last)*freq/1000));$('seek').value=index;render();if(index===samples.length-1)pause();else requestAnimationFrame(tick)}
-$('play').onclick=()=>{if(playing)return pause();if(index===samples.length-1)index=0;last=performance.now()-index*1000/freq;playing=true;$('play').textContent='暂停';requestAnimationFrame(tick)};
+$('play').onclick=()=>{if(playing)return pause();if(index===samples.length-1)index=0;last=performance.now()-index*1000/freq;playing=true;$('play').textContent='Pause';requestAnimationFrame(tick)};
 $('seek').oninput=e=>{pause();index=+e.target.value;render()};$('joint').onchange=select;window.onresize=render;select();
 </script></html>

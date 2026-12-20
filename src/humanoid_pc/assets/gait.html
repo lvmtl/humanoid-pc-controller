@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finch 18 · 步态回放</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finch 18 · Gait replay</title>
 <style>
 *{box-sizing:border-box}body{margin:3vh auto;max-width:1100px;padding:0 3vw;font:15px system-ui;color:#143044;background:#eff3f6}
 header,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -14,12 +14,12 @@ canvas{display:block;width:100%;height:108px;margin:4px 0}.flag{background:#d5eb
 #map{width:100%;height:auto;max-height:365px}footer{margin:14px 0;font-size:13px;color:#526577}
 @media(max-width:740px){main{grid-template-columns:1fr}#stats{grid-template-columns:repeat(2,1fr)}body{font-size:13px}}
 </style>
-<header><div><small>HUMANOID PC CONTROLLER　 /　 FINCH 18</small><h1 id="title"></h1><small id="meta"></small></div><div class="flag" id="phase"></div></header>
+<header><div><small>HUMANOID PC CONTROLLER / FINCH 18</small><h1 id="title"></h1><small id="meta"></small></div><div class="flag" id="phase"></div></header>
 <section id="stats"></section>
 <main>
 <section>
-<h2>足底俯视图　↑ 世界 X 轴</h2>
-<div class="key"><span style="color:#b45319">左脚</span><span style="color:#007d71">右脚</span><span>虚线表示离地</span></div>
+<h2>Footprints ↑ World X</h2>
+<div class="key"><span style="color:#b45319">Left foot</span><span style="color:#007d71">Right foot</span><span>Dashed outline for unloaded feet</span></div>
 <svg id="map" viewBox="0 0 330 400">
 <defs><pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M40 0H0V40" stroke="#dae4eb" fill="none"/></pattern></defs>
 <rect width="330" height="400" fill="url(#grid)"/>
@@ -29,16 +29,16 @@ canvas{display:block;width:100%;height:108px;margin:4px 0}.flag{background:#d5eb
 <circle r="7" fill="#293d65" stroke="white" stroke-width="2" id="com"/>
 <circle r="5" fill="#ad1b73" id="zmp"/>
 <path d="M20 384H100" stroke="#526577" stroke-width="2"/><text x="108" y="389" fill="#526577" font-size="12">10 cm</text></svg>
-<div class="key"><span style="color:#293d65">● 重心投影</span><span style="color:#ad1b73">● 实测 ZMP</span></div>
+<div class="key"><span style="color:#293d65">● Projected center of mass</span><span style="color:#ad1b73">● Measured ZMP</span></div>
 </section>
 <section>
-<h2>足底载荷 / N</h2><canvas id="force"></canvas>
-<h2>鞋底最低点 / mm</h2><canvas id="height"></canvas>
-<h2>横向位置 / mm</h2><div class="key"><span style="color:#293d65">重心</span><span style="color:#ad1b73">实测 ZMP</span><span style="color:#777">目标 ZMP</span></div><canvas id="lateral"></canvas>
+<h2>Foot loads / N</h2><canvas id="force"></canvas>
+<h2>Sole clearance / mm</h2><canvas id="height"></canvas>
+<h2>Lateral position / mm</h2><div class="key"><span style="color:#293d65">Center of mass</span><span style="color:#ad1b73">Measured ZMP</span><span style="color:#777">Target ZMP</span></div><canvas id="lateral"></canvas>
 </section>
 </main>
-<nav><button id="play">播放</button><input aria-label="时间" type="range" min="0" id="seek"><output id="clock"></output></nav>
-<footer>足底按实测中心位置绘制，全向模式同时显示足部偏航。曲线使用仿真数据，拖动时间轴可查看任意时刻。</footer>
+<nav><button id="play">Play</button><input aria-label="Simulation time" type="range" min="0" id="seek"><output id="clock"></output></nav>
+<footer>Footprints follow the measured sole centers. Omnidirectional replay also shows foot yaw. Drag the timeline to inspect the simulation.</footer>
 <script>
 const {rows:r,report:a}=__PAYLOAD__, $=id=>document.getElementById(id);
 const omni=a.mode==='omni';
@@ -46,9 +46,9 @@ if(omni){
  $('map').querySelector('path[stroke="#526577"]').setAttribute('d','M20 384H71');
  $('map').querySelector('text').setAttribute('x',79);
 }
-const names={omni:'全向行走',walk:'连续行走',step:'向前迈步',hold:'单脚悬停',march:'原地踏步'};
-$('title').textContent=names[a.mode]+' · 步态回放';
-$('meta').textContent=a.backend+'　 /　500 Hz　 /　'+(a.measured_steps??a.steps)+' 步　 /　'+(a.passed?'验收通过':'未通过');
+const names={omni:'Omnidirectional walking',walk:'Continuous walking',step:'Forward step',hold:'Single support',march:'March in place'};
+$('title').textContent=names[a.mode]+' · Gait replay';
+$('meta').textContent=a.backend+' / 500 Hz / '+(a.measured_steps??a.steps)+' steps / '+(a.passed?'Passed':'Failed');
 const T=r.at(-1).time_s,seek=$('seek');
 seek.max=r.length-1;seek.value=(omni||a.mode==="walk")?0:r.reduce((m,v,k)=>v.left_clear_m>r[m].left_clear_m?k:m,0);
 const xy=(d,n)=>omni
@@ -79,14 +79,14 @@ function build(){
 function update(){
  const i=+seek.value,d=r[i];
  $('clock').textContent=d.time_s.toFixed(3)+' / '+T.toFixed(1)+' s';
- $('phase').textContent=d.left_N<1?'右脚支撑':d.right_N<1?'左脚支撑':'双脚支撑';
+ $('phase').textContent=d.left_N<1?'Right support':d.right_N<1?'Left support':'Double support';
  if(omni||a.mode==='walk'){
-  const stages={move:'行走',ready:'准备',start:'起步',cruise:'巡航',brake:'减速',stop:'收步',stand:'站稳'};
-  $('phase').textContent=stages[d.phase]+' · '+a.events.filter(e=>e.contact_s<=d.time_s).length+' 步 · '+$('phase').textContent;
+  const stages={move:'Walking',ready:'Ready',start:'Starting',cruise:'Cruising',brake:'Braking',stop:'Closing',stand:'Standing'};
+  $('phase').textContent=stages[d.phase]+' · '+a.events.filter(e=>e.contact_s<=d.time_s).length+' steps · '+$('phase').textContent;
  }
  $('stats').innerHTML=(omni
- ?[['基座 X / cm',100*d.base_x_m],['基座 Y / cm',100*d.base_y_m],['偏航 / °',d.base_yaw_rad*180/Math.PI],['躯干倾角 / °',d.tilt_deg]]
- :[['左脚载荷 / N',d.left_N],['右脚载荷 / N',d.right_N],a.mode==='walk'?['基座前移 / cm',100*(d.base_x_m-.034)]:['左脚前移 / cm',100*(d.left_x_m-r[0].left_x_m)],['躯干倾角 / °',d.tilt_deg]]).map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(2)+'</b></div>').join('');
+ ?[['Base X / cm',100*d.base_x_m],['Base Y / cm',100*d.base_y_m],['Yaw / °',d.base_yaw_rad*180/Math.PI],['Torso tilt / °',d.tilt_deg]]
+ :[['Left load / N',d.left_N],['Right load / N',d.right_N],a.mode==='walk'?['Base travel / cm',100*(d.base_x_m-.034)]:['Left foot travel / cm',100*(d.left_x_m-r[0].left_x_m)],['Torso tilt / °',d.tilt_deg]]).map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(2)+'</b></div>').join('');
  for(let n of ['left','right']){
   const [x,y]=xy(d,n),e=$(n),air=d[n+'_N']<1;
   if(omni)e.setAttribute('transform',`translate(${x} ${y}) rotate(${-d[n+'_yaw_rad']*180/Math.PI}) scale(0.6375) translate(${-x} ${-y})`);
@@ -97,12 +97,12 @@ function update(){
  layers.forEach(fn=>fn(i));
 }
 let frame=0;
-function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent='播放'}
+function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent='Play'}
 $('play').onclick=()=>{
  if(frame)return pause();
  if(+seek.value>=r.length-1)seek.value=0;
  const start=performance.now()-(+seek.value+1)*1000*T/r.length;
- $('play').textContent='暂停';
+ $('play').textContent='Pause';
  function loop(t){seek.value=Math.round((t-start)*r.length/(1000*T))-1;update();if(+seek.value>=r.length-1)pause();else frame=requestAnimationFrame(loop)}
  frame=requestAnimationFrame(loop)
 };

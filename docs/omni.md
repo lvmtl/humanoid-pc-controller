@@ -1,6 +1,6 @@
 # Finch 18 omnidirectional walking
 
-[English quick start](../README.md) · [中文快速开始](../README.zh-CN.md) · [Planner](../src/humanoid_pc/omni.py) · [Acceptance checks](../src/humanoid_pc/omni_report.py)
+[Quick start](../README.md#quick-start) · [Planner](../src/humanoid_pc/omni.py) · [Acceptance checks](../src/humanoid_pc/omni_report.py)
 
 After installation, use one or more `--cmd VX VY WZ SECONDS` segments. The axes turn with Finch. Forward is positive X, left is positive Y, and positive yaw turns left about Z. Both simulation backends run without a display.
 

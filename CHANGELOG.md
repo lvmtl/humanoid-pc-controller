@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+- Clarified project purpose, architecture, reproduction instructions and simulation limits.
+- Standardized all current guides and replay interfaces in English.
+
 ## 0.8.0
 
 - Added online contact-gated walking, keyboard and Xbox inputs, a latched simulation stop and command timeout.

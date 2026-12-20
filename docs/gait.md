@@ -1,8 +1,8 @@
-# Finch 18 · 迈步与平衡 / Balance and stepping
+# Finch 18 · Balance and stepping
 
 ![Forward step with the orange left foot](step.gif)
 
-## Reproduce the trials / 复现实验
+## Reproduce the trials
 
 Use the project installation instructions first. These commands need no display, hardware or kernel CAN modules.
 
@@ -20,7 +20,7 @@ hpc gait --mode hold --backend virtual_can --out runs/balance
 hpc gait --mode march --backend virtual_can --out runs/march
 ```
 
-默认结果目录为 `runs/gait_<mode>_<backend>`。每次运行会替换该目录的同名结果文件。用浏览器打开 `index.html` 即可离线回放，初始画面停在左脚离地最高点。橙色标识左脚，青色标识右脚，虚线表示载荷低于 1 N。页面中的足印忽略微小转角，验收计算保留足底转角。原始数据保存在 `gait.csv`，各项验收和虚拟总线统计保存在 `summary.json`。验收失败返回非零状态，失去地面支撑、跌倒或通信故障将中止运行。
+Results go to `runs/gait_<mode>_<backend>` by default. Repeating a run replaces files with the same names. Open `index.html` offline to see the left foot at peak clearance. Orange marks the left foot and teal marks the right. A dashed outline indicates a load below 1 N. The view omits small foot rotations, while the evaluator uses the oriented sole. Inspect `gait.csv` for raw samples and `summary.json` for checks and virtual bus statistics. A failed check returns a nonzero exit code. Loss of support, a fall or a communication fault aborts the trial.
 
 ## Model and controller
 
@@ -31,12 +31,12 @@ hpc gait --mode march --backend virtual_can --out runs/march
 - On a flat horizontal plane the ZMP estimate uses the normal-force-weighted mean of active sole contact positions. Soft contact penetration is ignored in this approximation. The target is the projected CoM plus tilt and angular-rate corrections. The controller low-pass filters contact ZMP, adds 0.08 times the target-minus-filtered error, and clips the per-foot offset to ±85 mm fore-aft and ±42 mm laterally. The lateral schedule sets each leg's load share. Jacobian transposes map the planned ground forces into joint torque compensation. This is feedback with a prescribed load schedule, without a predictive optimizer.
 - [Virtual CAN routes](../src/humanoid_pc/assets/finch18_can.yaml) assign 3, 6, 3 and 6 drives to four independent in-memory buses. The simulation assumes ideal reductions of 1:1 on arms, 3:1 on hip yaw and 4:1 on all other leg joints. The first command uses the initialized pose, then joint feedback comes from MIT frames. The experiment does not model gearbox losses, added motor mass, bus arbitration or physical timing.
 
-## What counts as a step / 验收依据
+## What counts as a step
 
-1. 从有方向的足底盒体求最低点。连续离地计时要求整块摆动脚高于 10 mm、法向载荷低于 1 N，并且另一只脚承重超过模型重量的 90%。报告中的 liftoff_s 和 end_s 是满足该条件的最长连续区间边界。
-2. 前迈和踏步的每次有效离地超过 0.6 s，悬停模式超过 2.4 s，最低点的峰值超过 40 mm。支撑脚在该区间内的中心漂移小于 4 mm，实测 ZMP 在局部足底矩形内，距边缘超过 5 mm。
-3. 前迈时左脚在离地区间内前进超过 115 mm，最终脚位与目标的平面误差小于 10 mm。右脚全程保持接触且漂移小于 4 mm，基座前移超过 50 mm。原地踏步必须依次通过左右离地检查，重心先右移再左移，各超过 50 mm。
-4. 全程只有脚底接地，躯干倾角小于 5°，基座高度超过 0.60 m。二维 ZMP 轨迹均方根距离小于 30 mm。最后一秒两脚各承重超过 25%，平均总承重与重量相差小于 2%，躯干倾角小于 1°，基座速度小于 0.025 m/s，平均重心横向偏差小于 10 mm。
+1. Clearance uses the lowest corner of the rotated sole box. A swing counts while the entire foot is above 10 mm, its load is below 1 N and the opposite foot carries over 90% of body weight. The report records the longest continuous interval as `liftoff_s` and `end_s`.
+2. Each swing must last over 0.6 s for stepping and marching, or over 2.4 s for a hold. Peak clearance must exceed 40 mm. The stance foot center must drift less than 4 mm and the measured zero moment point (ZMP) must stay more than 5 mm inside the stance sole.
+3. In a forward step the left foot must advance over 115 mm during swing and finish within 10 mm of its planar target. The right foot must remain in contact with less than 4 mm drift. The base must advance over 50 mm. Marching requires left then right swings and center of mass shifts over 50 mm to the right and then the left.
+4. Only the soles may contact the floor. Torso tilt must stay below 5°, base height above 0.60 m and planar ZMP RMS error below 30 mm. During the final second, each foot must carry over 25% of body weight, mean total load must be within 2% of body weight, tilt below 1°, base speed below 0.025 m/s and mean lateral center of mass offset below 10 mm.
 
 ![One in-place marching cycle](march.gif)
 
@@ -53,4 +53,4 @@ with Gait(mode="step", backend="virtual_can") as trial:
     print(trial.com, loads, zmp, other)
 ```
 
-Run `python -m pytest -q tests/test_gait.py` for the control and integration tests. Install Pillow with a working OpenGL context to regenerate the two GIFs via `python examples/render_gait.py`. The trials start from standing and end on two feet. Continuous forward walking, uneven terrain and real robot operation remain outside this release.
+Run `python -m pytest -q tests/test_gait.py` for the control and integration tests. Install Pillow with a working OpenGL context to regenerate the two GIFs via `python examples/render_gait.py`. The trials start from standing and end on two feet. For continuous forward walking, see [the walking controller](walking.md). These trials assume a flat simulated floor.

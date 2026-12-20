@@ -1,6 +1,6 @@
-# Finch 12 · 双脚起身 / Free-base standing
+# Finch 12 · Free-base standing
 
-## 可复现实验 / Trials
+## Reproduce the trials
 
 Run from an installed checkout. No display or CAN adapter is needed for the first three commands. Each output path is overwritten on repeat runs.
 
@@ -15,7 +15,7 @@ mjpython -m humanoid_pc stand --backend virtual_can --viewer
 hpc stand --viewer
 ```
 
-实验从双脚落地、屈膝、躯干直立的姿势开始。前 0.4 秒保持姿势，随后用 2 秒伸腿，膝关节保留少量弯曲。默认总时长 6 秒，可用 `--seconds` 选择 5 至 30 秒。可选 `--push` 在 3.2 到 3.3 秒间对躯干施加沿世界 X 轴的力，范围为 −35 至 35 N。默认没有外加推力。
+Finch starts upright with bent knees and both feet on the ground. After a 0.4 s hold, it extends its legs over two seconds while retaining a slight knee bend. The default trial lasts six seconds. Set `--seconds` to 5–30. The optional `--push` applies a force of −35 to 35 N along world X at the torso from 3.2 to 3.3 s. The default force is zero.
 
 Open `stand.svg` for base height, center of mass (CoM) height, foot loads, pitch and support margin. `stand.csv` contains one row per 2 ms, including world-frame CoM coordinates and actual horizontal disturbance. `summary.json` records checks and summary values. A failed check returns a nonzero status. A fall or simulation fault aborts immediately. Use a fresh output directory for each trial.
 
@@ -28,17 +28,17 @@ Open `stand.svg` for base height, center of mass (CoM) height, foot loads, pitch
 - `virtual_can` uses the same four virtual buses as v0.3. Calibration is performed before setting the crouch. The first control step reads the initialized pose, then joint feedback travels through MIT frames. Simulated legs use an **ideal 3:1 reduction** to respect the ±10 N·m motor encoding range. Motor position and speed are three times joint values. Joint torque is three times motor torque. Gear losses, backlash, temperature and electrical limits are not modeled. Arms are direct drive. The direct MuJoCo path has no gearbox and keeps the original joint torque caps.
 - The 12 hinges rotate about local Y. Balance is limited to this double-support, flat-ground experiment. There is no independent hip or ankle roll actuation, stepping, walking or recovery from lying down. Sensor fusion does not estimate the complete floating-base state. No physical drives are commanded.
 
-## 验收条件 / Acceptance criteria
+## Acceptance criteria
 
-| 检查 | 判定条件 |
+| Check | Requirement |
 | --- | --- |
-| 起身高度 | 最后一秒平均髋部高度比首个采样点高 12 cm 以上 |
-| 双脚承重 | 0.2 s 起每只脚法向接触力均大于 5 N |
-| 无额外支撑 | 全程没有足底之外的部位接触地面 |
-| 支撑裕量 | 0.2 s 起重心投影始终在有效接触点凸包内 |
-| 重力平衡 | 最后一秒双脚平均总承重与模型重量偏差小于 2% |
-| 姿态 | 最后一秒俯仰、横滚绝对值均小于 1° |
-| 静止 | 最后一秒基座平移速度始终小于 0.02 m/s |
+| Rise | Mean hip height in the final second exceeds the first sample by more than 12 cm |
+| Foot loads | Both feet carry more than 5 N each from 0.2 s onward |
+| Contacts | Only the soles touch the ground |
+| Support margin | The projected center of mass stays inside the convex hull of active contacts from 0.2 s onward |
+| Weight balance | Mean total load in the final second differs from model weight by less than 2% |
+| Orientation | Absolute pitch and roll stay below 1° in the final second |
+| Rest | Base translation speed stays below 0.02 m/s in the final second |
 
 The support margin is the signed distance from projected CoM to the nearest supporting edge of the contact hull. It is a geometric diagnostic. Dynamic stability is checked separately by rolling the model forward and measuring the response. Tests verify zero base actuation, independent mass-weighted CoM, FK against MuJoCo, posture recovery and collapse with all torques off.
 

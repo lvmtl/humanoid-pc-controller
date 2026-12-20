@@ -1,6 +1,6 @@
 # Finch 18 · Live control and navigation
 
-[中文快速开始](../README.zh-CN.md) · [Online gait](../src/humanoid_pc/live.py) · [Input mapping](../src/humanoid_pc/teleop.py) · [Navigation](../src/humanoid_pc/navigation.py) · [Tests](../tests/test_live.py)
+[Quick start](../README.md#quick-start) · [Online gait](../src/humanoid_pc/live.py) · [Input mapping](../src/humanoid_pc/teleop.py) · [Navigation](../src/humanoid_pc/navigation.py) · [Tests](../tests/test_live.py)
 
 Use a regular Python terminal on macOS or Linux after [installation](../README.md#quick-start). The live viewer runs its own GLFW loop on the main thread. Only the simulated Finch plant is available, including when using virtual CAN.
 
