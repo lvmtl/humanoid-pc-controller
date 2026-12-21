@@ -6,13 +6,25 @@
 
 **A simulation-first PC control framework for humanoid robotics, from joint commands and CAN feedback to bipedal locomotion and live navigation.**
 
-Develop and evaluate a humanoid controller on a laptop before connecting physical hardware. The reference robot, Finch, stands, walks, turns and responds to live commands in MuJoCo. Run the same controller through direct joint torque control or virtual CAN drives to study communication and tracking effects.
+Develop and evaluate a humanoid controller on a laptop before connecting physical hardware. The reference robot, Finch, stands, walks, turns and responds to live commands in MuJoCo. Import other named-hinge robots for joint-space control and floating-base balance benchmarks. Run the same controller through direct joint torque control or virtual CAN drives to study communication and tracking effects.
 
 [Quick start](#quick-start) · [Architecture](#architecture) · [Results](#measured-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
 ![Finch walks one meter, takes twelve alternating steps and stops in double support](docs/walk.gif)
 
 *Finch 18 walking through 18 virtual CAN drives at 4× playback speed.*
+
+## V1.0 — import real open humanoid models
+
+Load URDF or MJCF into MuJoCo, discover named joints and reuse one control interface across different hinge-tree topologies. V1.0 includes ROBOTIS OP3 (20 hinges) and Berkeley Humanoid Lite (32 hinges), with joint tracking, numeric position IK and floating-base balance trials on direct and virtual CAN backends.
+
+```sh
+hpc topology op3
+hpc topology berkeley-lite
+hpc topology-benchmark --out runs/open-models
+```
+
+[URDF/MJCF integration and results](docs/topology.md) · [Upstream models and licenses](docs/model-provenance.md)
 
 ## V0.9 — compare compatible robot models
 
@@ -114,6 +126,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 | Task | Command | Guide |
 | --- | --- | --- |
+| Import an open or custom URDF/MJCF | `hpc topology op3` | [Topology-independent adapter](docs/topology.md) |
 | Register and compare compatible bipeds | `hpc benchmark` | [Benchmark and adapter](docs/benchmark.md) |
 | Live control and navigation | `hpc teleop --input demo` | [Live control](docs/live.md) |
 | Forward, reverse, lateral and turning motion | `hpc omni --cmd 0.03 0 0 6` | [Omnidirectional walking](docs/omni.md) |
@@ -126,7 +139,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 ## Scope and limitations
 
-- The free-base adapter supports Finch-compatible geometry and topology on flat simulated ground. Other kinematic layouts require new control policies. Physical locomotion remains future work.
+- The walking adapter targets Finch-compatible geometry. The generic topology adapter validates tracking, position IK and standing on OP3 and Berkeley Lite. Other walking policies and physical locomotion require further work.
 - Virtual CAN models frame exchange and ideal transmissions. Physical bus timing, arbitration, electrical faults and gearbox dynamics require separate validation.
 - Live navigation uses known simulated obstacle positions and velocities. It does not include camera or lidar perception, SLAM or general global path planning. Xbox behavior is tested with simulated inputs.
 - The Linux SocketCAN bench supports single-motor feedback diagnostics and software zero calibration. Hardware operation requires independent validation. Simulation stop maintains balance torque and provides no physical emergency power cutoff.

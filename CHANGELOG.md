@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- Added URDF and MJCF hinge-tree import, named joint computed-torque control, numerical Cartesian IK and floating-base balance benchmarks.
+- Added licensed open OP3 and Berkeley Humanoid Lite descriptions with different joint counts and topologies.
+- Added eight cross-model, cross-backend trials and model provenance documentation.
+
 ## 0.9.0
 
 - Added validated biped model descriptors, canonical role mapping and the Finch/Sparrow model registry.

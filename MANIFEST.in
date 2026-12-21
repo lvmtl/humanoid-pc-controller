@@ -1,3 +1,4 @@
 include CONTRIBUTING.md CHANGELOG.md
 recursive-include docs *.md *.gif
 recursive-include examples *.py
+recursive-include src/humanoid_pc/assets/open_models *.xml *.urdf *.stl LICENSE
