@@ -7,6 +7,7 @@ V1.0 adds a model-independent joint-space controller and numeric Cartesian inver
 Install the project using the repository's [quick start](../README.md#quick-start).
 
 ```sh
+python examples/compare_models.py
 hpc topology op3
 hpc topology berkeley-lite
 hpc topology-benchmark --out runs/open-models

@@ -4,48 +4,9 @@
 [![Version](https://img.shields.io/github/v/tag/lvmtl/humanoid-pc-controller?sort=semver)](https://github.com/lvmtl/humanoid-pc-controller/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**A simulation-first PC control framework for humanoid robotics, from joint commands and CAN feedback to bipedal locomotion and live navigation.**
+**Test humanoid controllers in MuJoCo on your laptop.** Import a URDF or MJCF robot, send named joint targets and measure how virtual CAN changes tracking and balance. The package includes two open humanoid models and a walking demo. All examples run without robot hardware.
 
-Develop and evaluate a humanoid controller on a laptop before connecting physical hardware. The reference robot, Finch, stands, walks, turns and responds to live commands in MuJoCo. Import other named-hinge robots for joint-space control and floating-base balance benchmarks. Run the same controller through direct joint torque control or virtual CAN drives to study communication and tracking effects.
-
-[Quick start](#quick-start) · [Architecture](#architecture) · [Results](#measured-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
-
-![Finch walks one meter, takes twelve alternating steps and stops in double support](docs/walk.gif)
-
-*Finch 18 walking through 18 virtual CAN drives at 4× playback speed.*
-
-## V1.0 — import real open humanoid models
-
-Load URDF or MJCF into MuJoCo, discover named joints and reuse one control interface across different hinge-tree topologies. V1.0 includes ROBOTIS OP3 (20 hinges) and Berkeley Humanoid Lite (32 hinges), with joint tracking, numeric position IK and floating-base balance trials on direct and virtual CAN backends.
-
-```sh
-hpc topology op3
-hpc topology berkeley-lite
-hpc topology-benchmark --out runs/open-models
-```
-
-[URDF/MJCF integration and results](docs/topology.md) · [Upstream models and licenses](docs/model-provenance.md)
-
-## V0.9 — compare compatible robot models
-
-Run the same locomotion and balance stack on Finch and Sparrow, two synthetic models with different geometry, mass and source joint names. The model adapter validates topology and maps roles before control starts. After completing the [installation](#quick-start), run the benchmark matrix.
-
-```bash
-hpc models
-hpc models --validate sparrow
-hpc benchmark --out runs/benchmark
-```
-
-The eight-trial matrix compares both models through MuJoCo and virtual CAN. Reports include raw traces, size-normalized walking errors, contact checks, step latency and model hashes. [Benchmark protocol, copy-and-run external adapter example and custom model integration](docs/benchmark.md)
-
-## Why this project exists
-
-Humanoid control software spans motion planning, balance, joint tracking, motor protocols and diagnostics. Testing these layers together usually requires robot-specific hardware and integration work. This repository provides a reproducible reference implementation for robotics developers, students and researchers who want to experiment with that control stack using a simulated floating-base robot.
-
-- Exercise the same Finch controller against direct MuJoCo actuation and DaMiao-style virtual CAN feedback.
-- Measure actual contacts, foot clearance, body orientation, pose error and stopping stability.
-- Reproduce motor communication faults and calibration procedures without energizing motors.
-- Integrate a compatible free-base model through the biped adapter or extend the fixed-base model contract.
+[Quick start](#quick-start) · [Compare robots](#compare-robots) · [Bring your own model](docs/topology.md#use-your-own-model) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -58,6 +19,33 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install .
+python examples/compare_models.py
+```
+
+## Compare robots
+
+The example sends the same one-second joint motion to both robots, first through direct MuJoCo control and then through virtual CAN. It prints the root mean square tracking error across all joints. Change the motion in [the example](examples/compare_models.py) to test your own commands.
+
+| Model | Format | Joints | Direct (mrad) | Virtual CAN (mrad) |
+| --- | --- | ---: | ---: | ---: |
+| ROBOTIS OP3 | MJCF | 20 | 8.76 | 8.72 |
+| Berkeley Humanoid Lite | URDF | 32 | 6.74 | 7.10 |
+
+These are local results with MuJoCo 4.2.0 on Apple Silicon. For the full eight trials, including inverse kinematics and recovery from a lateral push, run
+
+```sh
+hpc topology-benchmark --out runs/open-models
+```
+
+Read `runs/open-models/benchmark.md` for the comparison and `benchmark.json` for the checks. Each trial includes a 500 Hz CSV trace. See the [protocol and model requirements](docs/topology.md) and [model sources and licenses](docs/model-provenance.md).
+
+## Walking demo
+
+![Finch takes twelve alternating steps and stops in double support](docs/walk.gif)
+
+*Finch 18 walks one meter using 18 virtual CAN drives. Playback runs at 4× speed.*
+
+```sh
 hpc walk --backend virtual_can
 ```
 
@@ -107,7 +95,7 @@ flowchart TD
 
 The walking controllers use Python, NumPy and MuJoCo, with 2 ms physics steps. The fixed-base joint tracker and paced callback loop use a C++17 extension. The CAN bench implements a DaMiao DM4310 MIT frame profile. [Model contract](docs/configuration.md) · [Virtual CAN](docs/virtual-can.md) · [CAN bench](docs/can.md)
 
-## Measured results
+## Finch walking and navigation results
 
 Reference trials from v0.6–v0.8 on Apple Silicon with Python 3.13 and MuJoCo 4.2.0. Measurements come from simulated motion and contact feedback.
 
@@ -153,6 +141,8 @@ ruff check src tests examples setup.py
 python -m pytest -q
 python -m build
 ```
+
+If this project helps you test a controller, consider starring it on GitHub. To share a model integration or report a failed trial, include the model source, command and summary JSON.
 
 The Linux kernel vcan test is opt-in. See [contribution instructions](CONTRIBUTING.md), [CI workflow](.github/workflows/ci.yml) and [release history](CHANGELOG.md).
 
