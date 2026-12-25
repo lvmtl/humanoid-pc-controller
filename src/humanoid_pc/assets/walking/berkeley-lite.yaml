@@ -1,0 +1,3 @@
+model: berkeley-lite
+feet: [left_foot, right_foot]
+seed: {left_knee_pitch: 0.25, right_knee_pitch: 0.25}

@@ -29,7 +29,7 @@ hpc topology path/to/robot.urdf
 hpc topology-benchmark --model path/to/robot.urdf --out runs/custom
 ```
 
-To exercise floating-base balance as well, specify the two collision-bearing foot body names. The adapter adds a free root to a fixed-root model and places its neutral stance just above the floor. Foot collision primitives must be boxes or cylinders. A stable initial upright configuration is required.
+To exercise floating-base balance as well, specify the two collision-bearing foot body names. The adapter adds a free root to a fixed-root model and places its neutral stance just above the floor. Foot collision primitives must be boxes, cylinders or spheres. A stable initial upright configuration is required.
 
 ```sh
 hpc topology-benchmark --model path/to/robot.xml --feet left_foot right_foot --out runs/custom-balance
@@ -76,4 +76,4 @@ Local MuJoCo 4.2.0 on Apple Silicon. All eight trials passed.
 
 ## Scope
 
-The generic controller supports hinge-tree import, joint tracking, position IK, static standing and small perturbations for compatible upright models. Ball joints, closed-loop mechanisms, mimic/follower constraints, arbitrary floating-base locomotion and hardware-specific actuation need dedicated adapters or policies. The existing Finch/Sparrow [locomotion benchmarks](benchmark.md) continue to validate walking. OP3 and Berkeley Lite walking has not been validated in V1.0.
+The generic controller supports hinge-tree import, joint tracking, position IK, static standing and small perturbations for compatible upright models. Ball joints, closed-loop mechanisms, mimic/follower constraints, arbitrary floating-base locomotion and hardware-specific actuation need dedicated adapters or policies. The existing Finch/Sparrow [locomotion benchmarks](benchmark.md) continue to validate walking. The shared four-step walking experiment is documented in the [portability guide](portable-walk.md).

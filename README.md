@@ -4,9 +4,9 @@
 [![Version](https://img.shields.io/github/v/tag/lvmtl/humanoid-pc-controller?sort=semver)](https://github.com/lvmtl/humanoid-pc-controller/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Test humanoid controllers in MuJoCo on your laptop.** Import a URDF or MJCF robot, send named joint targets and measure how virtual CAN changes tracking and balance. The package includes two open humanoid models and a walking demo. All examples run without robot hardware.
+**Test humanoid controllers in MuJoCo on your laptop.** Import a URDF or MJCF robot, send named joint targets and measure how virtual CAN changes tracking and balance. Run the same four-step walking controller on OP3 and Berkeley Humanoid Lite, or bring your own model with a YAML profile. All examples run without robot hardware.
 
-[Quick start](#quick-start) · [Compare robots](#compare-robots) · [Bring your own model](docs/topology.md#use-your-own-model) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Compare robots](#compare-robots) · [Bring your own model](docs/topology.md#use-your-own-model) · [Port a walking controller](docs/portable-walk.md) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -38,6 +38,17 @@ hpc topology-benchmark --out runs/open-models
 ```
 
 Read `runs/open-models/benchmark.md` for the comparison and `benchmark.json` for the checks. Each trial includes a 500 Hz CSV trace. See the [protocol and model requirements](docs/topology.md) and [model sources and licenses](docs/model-provenance.md).
+
+## Walk three different robots
+
+The shared controller discovers leg joints from the model tree. The two built-in profiles specify only the model, foot bodies and knee seeds.
+
+```sh
+hpc portable-walk op3 --out runs/op3
+hpc portable-walk berkeley-lite --backend virtual_can --out runs/lite
+```
+
+Both robots completed four alternating steps and stopped in double support on both backends. An independent Unitree G1 checkout also passed in direct MuJoCo after adjusting the profile. [Reproduce the trials and see the failed attempts](docs/portable-walk.md)
 
 ## Walking demo
 
@@ -127,7 +138,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 ## Scope and limitations
 
-- The walking adapter targets Finch-compatible geometry. The generic topology adapter validates tracking, position IK and standing on OP3 and Berkeley Lite. Other walking policies and physical locomotion require further work.
+- The portable walking trial covers four slow steps on level ground. The longer walking and navigation demos use Finch. Physical locomotion requires further work.
 - Virtual CAN models frame exchange and ideal transmissions. Physical bus timing, arbitration, electrical faults and gearbox dynamics require separate validation.
 - Live navigation uses known simulated obstacle positions and velocities. It does not include camera or lidar perception, SLAM or general global path planning. Xbox behavior is tested with simulated inputs.
 - The Linux SocketCAN bench supports single-motor feedback diagnostics and software zero calibration. Hardware operation requires independent validation. Simulation stop maintains balance torque and provides no physical emergency power cutoff.

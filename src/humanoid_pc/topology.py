@@ -197,12 +197,16 @@ class TopologyRobot:
             m, d = self.model, self.data
             bottoms = []
             for g in range(m.ngeom):
-                if m.geom_bodyid[g] not in self.foot_ids:
+                if m.geom_bodyid[g] not in self.foot_ids or not (
+                    m.geom_contype[g] or m.geom_conaffinity[g]
+                ):
                     continue
                 axis = d.geom_xmat[g].reshape(3, 3)[2]
                 size = m.geom_size[g]
                 if m.geom_type[g] == mj.mjtGeom.mjGEOM_BOX:
                     extent = abs(axis) @ size
+                elif m.geom_type[g] == mj.mjtGeom.mjGEOM_SPHERE:
+                    extent = size[0]
                 elif m.geom_type[g] == mj.mjtGeom.mjGEOM_CYLINDER:
                     extent = size[0] * np.linalg.norm(axis[:2]) + size[1] * abs(axis[2])
                 else:

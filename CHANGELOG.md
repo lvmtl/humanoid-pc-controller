@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a shared four-step walking controller, YAML profiles and measured contact checks for OP3 and Berkeley Lite.
+- Added spherical sole support and an external Unitree G1 reproduction example.
+
 ## 1.0.0
 
 - Added URDF and MJCF hinge-tree import, named joint computed-torque control, numerical Cartesian IK and floating-base balance benchmarks.

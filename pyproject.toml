@@ -22,7 +22,7 @@ hpc = "humanoid_pc.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-humanoid_pc = ["assets/*.yaml", "assets/*.xml", "assets/*.html", "assets/open_models/op3/*.xml", "assets/open_models/op3/LICENSE", "assets/open_models/op3/assets/simplified_convex/*.stl", "assets/open_models/lite/*.urdf", "assets/open_models/lite/LICENSE"]
+humanoid_pc = ["assets/*.yaml", "assets/walking/*.yaml", "assets/*.xml", "assets/*.html", "assets/open_models/op3/*.xml", "assets/open_models/op3/LICENSE", "assets/open_models/op3/assets/simplified_convex/*.stl", "assets/open_models/lite/*.urdf", "assets/open_models/lite/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

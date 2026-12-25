@@ -1,0 +1,3 @@
+model: op3
+feet: [l_ank_roll_link, r_ank_roll_link]
+seed: {l_knee: -0.25, r_knee: 0.25}

@@ -100,6 +100,14 @@ def main():
     mission.register(commands)
     benchmark.register(commands)
     topology_report.register(commands)
+    portable = commands.add_parser(
+        "portable-walk", help="Run a four-step walking trial on a biped profile"
+    )
+    portable.add_argument("profile", help="op3, berkeley-lite or a YAML profile path")
+    portable.add_argument(
+        "--backend", choices=["mujoco", "virtual_can"], default="mujoco"
+    )
+    portable.add_argument("--out", type=Path, default=Path("runs/portable-walk"))
     omni = commands.add_parser("omni", help="Finch 18 body-frame velocity sequence")
     omni.add_argument(
         "--cmd",
@@ -167,6 +175,16 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd == "portable-walk":
+            from .portable_walk import run
+
+            report = run(args.profile, args.backend, args.out)
+            print(
+                f"{len(report['steps'])} measured steps | {report['distance_m']:.4f} m | {args.out}/summary.json"
+            )
+            if not report["passed"]:
+                raise RuntimeError("walking acceptance failed")
+            return
         if args.cmd in ("topology", "topology-benchmark"):
             return topology_report.execute(args)
         if args.cmd in ("models", "benchmark"):

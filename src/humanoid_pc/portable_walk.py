@@ -1,0 +1,289 @@
+"""Slow, four-step walking with a shared numerical IK and support controller."""
+
+import csv
+import json
+from pathlib import Path
+
+import mujoco as mj
+import numpy as np
+import yaml
+
+from .gait import smooth
+from .robot import UniqueLoader
+from .topology import MODELS, TopologyRobot
+
+PROFILES = Path(__file__).with_name("assets") / "walking"
+
+
+def schedule(t, height):
+    """Transfer load before each swing and close the stance on step four."""
+    shift = 0.0
+    advance = np.zeros(2)
+    lift = np.zeros(2)
+    for k in range(4):
+        a = t - 1 - k * 4.5
+        side = k % 2
+        shift += (-1) ** side * (smooth(a / 3.1) - smooth((a - 4.5) / 3.1))
+        lift[side] += (
+            0.035 * height * (smooth((a - 3.1) / 0.7) - smooth((a - 3.8) / 0.7))
+        )
+        advance[side] += (
+            0.028 * height * (1 if k in (0, 3) else 2) * smooth((a - 3.2) / 1.2)
+        )
+    return shift, advance, lift
+
+
+class Walker:
+    def __init__(self, robot, seed, kp=8.0, kd=0.35):
+        self.kp, self.kd = kp, kd
+        self.crouch = 0.009
+        self.robot = robot
+        m, d = robot.model, robot.data
+        self.height = d.qpos[2]
+        self.feet = d.xpos[robot.foot_ids].copy()
+        self.orientation = d.xquat[robot.foot_ids].copy()
+        self.com = d.subtree_com[1].copy()
+        self.weight = m.body_mass.sum() * 9.81
+        self.ik = mj.MjData(m)
+        self.ik.qpos[:] = d.qpos
+        # Discover leg chains by ancestry, independent of joint names and order.
+        active = set(range(3))
+        for foot in robot.foot_ids:
+            while foot > 1:
+                active.update(np.flatnonzero(m.dof_bodyid == foot))
+                foot = m.body_parentid[foot]
+        self.locked = sorted(set(range(m.nv)) - active)
+        for name, value in seed.items():
+            joint = m.joint(name)
+            if (
+                joint.dofadr[0] not in active
+                or type(value) not in (float, int)
+                or not np.isfinite(value)
+            ):
+                raise ValueError("expected a finite leg joint seed")
+            self.ik.qpos[joint.qposadr[0]] = value
+
+    def solve(self, t, advance, lateral, lift):
+        r = self.robot
+        m, d = r.model, self.ik
+        for _ in range(12):
+            mj.mj_forward(m, d)
+            matrices, errors = [], []
+            for j, foot in enumerate(r.foot_ids):
+                jac = np.zeros((6, m.nv))
+                mj.mj_jacBody(m, d, jac[:3], jac[3:], foot)
+                angle = np.zeros(3)
+                mj.mju_subQuat(angle, self.orientation[j], d.xquat[foot])
+                matrices.extend(jac)
+                errors.extend(self.feet[j] + [advance[j], 0, lift[j]] - d.xpos[foot])
+                errors.extend(angle)
+            jac = np.zeros((3, m.nv))
+            mj.mj_jacSubtreeCom(m, d, jac, 1)
+            matrices.extend(jac[:2])
+            errors.extend(
+                self.com[:2] + [advance.mean(), lateral] - d.subtree_com[1, :2]
+            )
+            matrices.append(np.eye(m.nv)[2])
+            errors.append(self.height * (1 - self.crouch * smooth(t)) - d.qpos[2])
+            if np.linalg.norm(errors) < 1e-5:
+                break
+            A = np.array(matrices)
+            A[:, self.locked] = 0
+            update = A.T @ np.linalg.solve(A @ A.T + 1e-4 * np.eye(len(errors)), errors)
+            mj.mj_integratePos(m, d.qpos, update, 1)
+            d.qpos[r.qids] = np.clip(d.qpos[r.qids], *r.bounds.T)
+        return d.qpos[r.qids].copy()
+
+    def step(self, tick):
+        r = self.robot
+        m, d = r.model, r.data
+        t = tick * 0.002
+        shift, advance, lift = schedule(t, self.height)
+        lateral = (self.feet[1, 1] - self.com[1]) * shift
+        if tick % 5 == 0:
+            self.error = (
+                d.subtree_com[1, 1]
+                - d.xpos[r.foot_ids, 1].mean()
+                - self.com[1]
+                + self.feet[:, 1].mean()
+                - lateral
+            )
+            correction = np.clip(
+                0.65 * self.error, -0.035 * self.height, 0.035 * self.height
+            )
+            self.target = self.solve(t, advance, lateral - correction, lift)
+        force = d.qfrc_bias - d.qfrc_passive
+        jac = np.zeros((3, m.nv))
+        x = (
+            d.subtree_com[1, 0]
+            + 0.05 * d.qvel[0]
+            + 0.18 * d.xmat[1, 2]
+            + 0.05 * d.qvel[4]
+        )
+        y = np.clip(
+            1.5 * self.error + 0.3 * d.qvel[1],
+            -0.023 * self.height,
+            0.023 * self.height,
+        )
+        for foot, share in zip(
+            r.foot_ids, ((1 - shift) / 2, (1 + shift) / 2), strict=True
+        ):
+            mj.mj_jac(m, d, jac, None, np.array([x, d.xpos[foot, 1] + y, 0]), foot)
+            force -= jac[2] * self.weight * share
+        position, velocity = r.position, d.qvel[r.vids]
+        if r.manager and r.manager.ticks:
+            position = r.home + r.manager.q / r.ratio
+            velocity = r.manager.dq / r.ratio
+        torque = force[r.vids] + r.limits * (
+            self.kp * (self.target - position) - self.kd * velocity
+        )
+        torque = np.clip(torque, -r.limits, r.limits)
+        if r.manager:
+            r.manager.advance(torque / r.ratio)
+        else:
+            r.advance(torque)
+
+
+def observe(walker):
+    r = walker.robot
+    m, d = r.model, r.data
+    loads = np.zeros(2)
+    other = False
+    for i, contact in enumerate(d.contact):
+        if r.floor not in contact.geom:
+            continue
+        geom = contact.geom[1] if contact.geom[0] == r.floor else contact.geom[0]
+        body = m.geom_bodyid[geom]
+        if body not in r.foot_ids:
+            other = True
+        else:
+            wrench = np.zeros(6)
+            mj.mj_contactForce(m, d, i, wrench)
+            loads[r.foot_ids.index(body)] += wrench[0]
+    return [
+        d.time,
+        *d.qpos[:2],
+        *d.xpos[r.foot_ids, 0],
+        *d.xpos[r.foot_ids, 2],
+        *loads,
+        np.linalg.norm(d.qvel[:3]),
+        np.degrees(np.arccos(np.clip(d.xmat[1, 8], -1, 1))),
+        int(other),
+    ]
+
+
+def evaluate(rows, weight, height):
+    data = np.array(rows)
+    events = []
+    for j in range(2):
+        airborne = (data[:, 7 + j] < 1) & (data[:, 8 - j] > 0.8 * weight)
+        edges = np.flatnonzero(np.diff(np.r_[False, airborne, False].astype(int)))
+        for a, b in edges.reshape(-1, 2):
+            if (
+                b - a < 100
+                or b >= len(data)
+                or data[b : min(b + 1000, len(data)), 7 + j].max() < 0.2 * weight
+            ):
+                continue
+            travel = data[b, 3 + j] - data[a, 3 + j]
+            lift = data[a:b, 5 + j].max() - data[a, 5 + j]
+            if travel > 0.005 * height and lift > 0.01 * height:
+                events.append((float(data[a, 0]), j, float(travel)))
+    events.sort()
+    last = data[-500:]
+    distance = float(last[:, 1].mean() - data[0, 1])
+    checks = {
+        "alternating_steps": [e[1] for e in events] == [0, 1, 0, 1],
+        "complete": len(data) == 12500,
+        "forward": bool(distance > 0.04 * height),
+        "upright": bool(data[:, 10].max() < 5 and not data[:, 11].any()),
+        "stopped": bool(last[:, 9].max() < 0.02 and last[:, 7:9].min() > 0.2 * weight),
+    }
+    return {
+        "passed": all(checks.values()),
+        "checks": checks,
+        "steps": events,
+        "distance_m": distance,
+        "peak_tilt_deg": float(data[:, 10].max()),
+        "final_speed_m_s": float(last[:, 9].max()),
+    }
+
+
+def run(profile, backend, out):
+    path = (
+        PROFILES / (str(profile) + ".yaml") if str(profile) in MODELS else Path(profile)
+    )
+    config = yaml.load(path.read_text(), Loader=UniqueLoader)
+    if (
+        not isinstance(config, dict)
+        or not {"model", "feet", "seed"} <= config.keys()
+        or not config.keys()
+        <= {"model", "feet", "seed", "kp", "kd", "torque_limit", "crouch"}
+    ):
+        raise ValueError(
+            "expected model, feet, seed and optional kp, kd, torque_limit, crouch"
+        )
+    if (
+        not isinstance(config["model"], str)
+        or not isinstance(config["feet"], list)
+        or not all(isinstance(n, str) for n in config["feet"])
+        or not isinstance(config["seed"], dict)
+    ):
+        raise ValueError("invalid walking profile")
+    for field in ("kp", "kd", "torque_limit", "crouch"):
+        if field in config and (
+            type(config[field]) not in (float, int)
+            or not np.isfinite(config[field])
+            or config[field] <= 0
+        ):
+            raise ValueError("expected finite positive gain or torque limit")
+    source = config["model"]
+    if source not in MODELS:
+        source = path.parent / source
+    rows = []
+    with TopologyRobot(
+        source,
+        backend=backend,
+        feet=config["feet"],
+        torque_limit=config.get("torque_limit", 5.0),
+    ) as robot:
+        walker = Walker(
+            robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
+        )
+        walker.crouch = config.get("crouch", 0.009)
+        if walker.crouch > 0.06:
+            raise ValueError("crouch must be at most 0.06")
+        for tick in range(12500):
+            walker.step(tick)
+            rows.append(observe(walker))
+            if rows[-1][10] > 15:
+                break
+        report = evaluate(rows, walker.weight, walker.height)
+        report.update(
+            robot.metadata(), backend=backend, profile=config, samples=len(rows)
+        )
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "trace.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(
+            [
+                "time_s",
+                "base_x_m",
+                "base_y_m",
+                "left_x_m",
+                "right_x_m",
+                "left_z_m",
+                "right_z_m",
+                "left_N",
+                "right_N",
+                "speed_m_s",
+                "tilt_deg",
+                "other_contact",
+            ]
+        )
+        writer.writerows(rows)
+    (out / "summary.json").write_text(
+        json.dumps(report, indent=2, allow_nan=False) + "\n"
+    )
+    return report

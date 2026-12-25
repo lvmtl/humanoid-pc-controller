@@ -1,0 +1,7 @@
+model: menagerie/unitree_g1/g1.xml
+feet: [left_ankle_roll_link, right_ankle_roll_link]
+seed: {left_knee_joint: 0.25, right_knee_joint: 0.25}
+torque_limit: 60
+kp: 1
+kd: 0.1
+crouch: 0.025
