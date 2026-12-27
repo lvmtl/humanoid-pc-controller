@@ -1,0 +1,4 @@
+# Deliberate typo for the inspection tutorial.
+model: op3
+feet: [l_ank_roll_link, r_ank_rol_link]
+seed: {l_knee: -0.25, r_knee: 0.25}

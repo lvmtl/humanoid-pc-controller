@@ -45,6 +45,12 @@ jobs:
         run: |
           hpc topology op3
           hpc topology berkeley-lite
+      - name: Inspect and simulate from outside the repository
+        working-directory: ${{ runner.temp }}
+        run: |
+          hpc inspect op3 --write-profile op3.yaml --out inspect-op3
+          hpc inspect --profile op3.yaml --support --walk --out inspect-trials
+          hpc inspect berkeley-lite --backend virtual_can --out inspect-lite
       - name: Validate packaged model registry
         run: hpc models --validate sparrow
       - name: Verify Linux SocketCAN on an isolated virtual CAN link

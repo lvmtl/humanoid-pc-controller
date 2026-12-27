@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
+- Added `hpc inspect` and a Python API for URDF, MJCF and walking profile diagnostics. Reports include suggested repairs, per-joint drive ranges and separate support and walking results.
+- Added portable YAML generation, a runnable broken-profile example and a versioned JSON report schema.
+- Fixed the Finch demo entry point and validated each foot collider independently.
 - Added a shared four-step walking controller, YAML profiles and measured contact checks for OP3 and Berkeley Lite.
 - Added spherical sole support and an external Unitree G1 reproduction example.
 

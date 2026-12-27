@@ -17,10 +17,15 @@ FEET = {
 }
 
 
-def run_trial(source, backend, task, out, feet=None):
+def run_trial(
+    source, backend, task, out, feet=None, *, torque_limit=5.0, local_paths=True
+):
     rows = []
     with TopologyRobot(
-        source, backend=backend, feet=feet if task == "balance" else None
+        source,
+        backend=backend,
+        feet=feet if task == "balance" else None,
+        torque_limit=torque_limit,
     ) as robot:
         m, d = robot.model, robot.data
         weight = m.body_mass.sum() * 9.81
@@ -81,7 +86,7 @@ def run_trial(source, backend, task, out, feet=None):
         last = rows[-500:]
         result = {
             **robot.metadata(),
-            "model": str(source),
+            "model": str(source) if local_paths else Path(source).name,
             "backend": backend,
             "task": task,
             "duration_s": duration,

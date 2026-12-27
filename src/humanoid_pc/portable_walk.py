@@ -10,7 +10,7 @@ import yaml
 
 from .gait import smooth
 from .robot import UniqueLoader
-from .topology import MODELS, TopologyRobot
+from .topology import MODELS, TopologyRobot, leg_chain
 
 PROFILES = Path(__file__).with_name("assets") / "walking"
 
@@ -49,9 +49,7 @@ class Walker:
         # Discover leg chains by ancestry, independent of joint names and order.
         active = set(range(3))
         for foot in robot.foot_ids:
-            while foot > 1:
-                active.update(np.flatnonzero(m.dof_bodyid == foot))
-                foot = m.body_parentid[foot]
+            active.update(m.joint(name).dofadr[0] for name in leg_chain(m, foot))
         self.locked = sorted(set(range(m.nv)) - active)
         for name, value in seed.items():
             joint = m.joint(name)
@@ -209,37 +207,50 @@ def evaluate(rows, weight, height):
     }
 
 
-def run(profile, backend, out):
+def load_profile(profile):
+    """Read one walking profile with model paths relative to its YAML file."""
     path = (
         PROFILES / (str(profile) + ".yaml") if str(profile) in MODELS else Path(profile)
     )
     config = yaml.load(path.read_text(), Loader=UniqueLoader)
-    if (
-        not isinstance(config, dict)
-        or not {"model", "feet", "seed"} <= config.keys()
-        or not config.keys()
-        <= {"model", "feet", "seed", "kp", "kd", "torque_limit", "crouch"}
-    ):
-        raise ValueError(
-            "expected model, feet, seed and optional kp, kd, torque_limit, crouch"
-        )
+    required = {"model", "feet", "seed"}
+    allowed = required | {"kp", "kd", "torque_limit", "crouch"}
+    if not isinstance(config, dict) or not config:
+        raise ValueError("Expected a YAML mapping with model, feet and seed")
+    if missing := required - config.keys():
+        raise ValueError(f"Missing profile fields: {sorted(missing)}")
+    if extra := config.keys() - allowed:
+        raise ValueError(f"Unknown profile fields: {sorted(map(str, extra))}")
     if (
         not isinstance(config["model"], str)
         or not isinstance(config["feet"], list)
         or not all(isinstance(n, str) for n in config["feet"])
         or not isinstance(config["seed"], dict)
+        or not all(isinstance(name, str) for name in config["seed"])
     ):
         raise ValueError("invalid walking profile")
     for field in ("kp", "kd", "torque_limit", "crouch"):
         if field in config and (
             type(config[field]) not in (float, int)
-            or not np.isfinite(config[field])
+            or not np.isfinite(float(config[field]))
             or config[field] <= 0
         ):
-            raise ValueError("expected finite positive gain or torque limit")
+            raise ValueError(f"{field}: expected finite positive gain or torque limit")
     source = config["model"]
     if source not in MODELS:
         source = path.parent / source
+    if config.get("crouch", 0.009) > 0.06:
+        raise ValueError("crouch must be at most 0.06")
+    return source, config
+
+
+def run(profile, backend, out):
+    source, config = load_profile(profile)
+    return run_config(source, config, backend, out)
+
+
+def run_config(source, config, backend, out):
+    """Run a validated configuration, including one prepared in memory."""
     rows = []
     with TopologyRobot(
         source,
@@ -251,8 +262,6 @@ def run(profile, backend, out):
             robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
         )
         walker.crouch = config.get("crouch", 0.009)
-        if walker.crouch > 0.06:
-            raise ValueError("crouch must be at most 0.06")
         for tick in range(12500):
             walker.step(tick)
             rows.append(observe(walker))

@@ -4,9 +4,9 @@
 [![Version](https://img.shields.io/github/v/tag/lvmtl/humanoid-pc-controller?sort=semver)](https://github.com/lvmtl/humanoid-pc-controller/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Test humanoid controllers in MuJoCo on your laptop.** Import a URDF or MJCF robot, send named joint targets and measure how virtual CAN changes tracking and balance. Run the same four-step walking controller on OP3 and Berkeley Humanoid Lite, or bring your own model with a YAML profile. All examples run without robot hardware.
+**Check a humanoid URDF or MJCF before you tune a controller.** Find the joint or foot that blocks simulation, generate a walking profile and test balance in MuJoCo. Compare direct control with virtual CAN on a laptop, without robot hardware.
 
-[Quick start](#quick-start) · [Compare robots](#compare-robots) · [Bring your own model](docs/topology.md#use-your-own-model) · [Port a walking controller](docs/portable-walk.md) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Diagnose a model](docs/inspection.md) · [Compare robots](#compare-robots) · [Port a controller](docs/portable-walk.md) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -19,10 +19,34 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install .
-python examples/compare_models.py
+hpc inspect op3 --support --walk --out runs/op3
 ```
 
+Open `runs/op3/report.md` to see the model checks, balance result and four measured steps. For machine-readable results use `report.json`.
+
+## Inspect your own model
+
+```sh
+hpc inspect ./robot.urdf --write-profile runs/robot.yaml
+# Review the inferred feet and knee bends, then run the profile.
+hpc inspect --profile runs/robot.yaml --backend virtual_can --support --walk
+```
+
+A wrong foot name produces a specific suggestion before the simulation starts.
+
+```text
+[FAIL] FOOT_UNKNOWN  Unknown foot body 'r_ank_rol_link'.
+  Fix: Did you mean r_ank_roll_link?
+[BLOCKED] WALK  Static inspection failed.
+```
+
+[Reproduce and fix this error](docs/inspection.md#fix-a-typo-and-run-again) · [Check an external G1 model](docs/inspection.md#a-real-failure-on-unitree-g1) · [Use inspection in Python](docs/inspection.md#use-in-scripts)
+
 ## Compare robots
+
+```sh
+python examples/compare_models.py
+```
 
 The example sends the same one-second joint motion to both robots, first through direct MuJoCo control and then through virtual CAN. It prints the root mean square tracking error across all joints. Change the motion in [the example](examples/compare_models.py) to test your own commands.
 
@@ -125,6 +149,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 | Task | Command | Guide |
 | --- | --- | --- |
+| Diagnose a biped and generate YAML | `hpc inspect op3 --write-profile runs/op3.yaml` | [Model inspection](docs/inspection.md) |
 | Import an open or custom URDF/MJCF | `hpc topology op3` | [Topology-independent adapter](docs/topology.md) |
 | Register and compare compatible bipeds | `hpc benchmark` | [Benchmark and adapter](docs/benchmark.md) |
 | Live control and navigation | `hpc teleop --input demo` | [Live control](docs/live.md) |

@@ -32,6 +32,8 @@ The first G1 trial with the default gains lost balance. Lowering the gains allow
 
 ## Adapt your model
 
+Start with `hpc inspect path/to/robot.xml --write-profile runs/custom.yaml`. The [inspection guide](inspection.md) covers automatic suggestions and profile repair. For manual setup, follow these steps.
+
 1. Run `hpc topology path/to/robot.xml` or use a URDF path. Check the hinge names and count. Keep meshes beside the model as required by the source file.
 2. Copy a profile. Set `model` to a path relative to that YAML file. Set `feet` to the left and right collision-bearing bodies. Use a neutral upright pose on level ground, one free root or a single fixed root, and independent hinge joints.
 3. Set `seed` to a small bend in radians for each knee. Check axis signs in your model. The seed initializes the numerical solver only. It does not change the simulated initial pose.

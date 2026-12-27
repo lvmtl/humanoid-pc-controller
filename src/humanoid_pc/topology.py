@@ -9,6 +9,7 @@ import mujoco as mj
 import numpy as np
 import yaml
 
+from .bench.damiao import Profile
 from .virtual_can import MotorManager
 
 OPEN_MODELS = Path(__file__).with_name("assets") / "open_models"
@@ -16,6 +17,107 @@ MODELS = {
     "op3": OPEN_MODELS / "op3" / "op3.xml",
     "berkeley-lite": OPEN_MODELS / "lite" / "lite.urdf",
 }
+
+
+class ModelIssue(ValueError):
+    """A model contract violation with a stable diagnostic code and remedy."""
+
+    def __init__(self, code, message, fix):
+        super().__init__(message)
+        self.code = code
+        self.fix = fix
+
+
+def _urdf_limits(root):
+    """Check the original bounds before the importer can discard a reversed pair."""
+    limits = {}
+    for joint in root.findall("joint"):
+        name = joint.get("name")
+        if joint.find("mimic") is not None:
+            raise ModelIssue(
+                "MIMIC",
+                f"{name}: mimic joints require a dedicated adapter",
+                "Use a model with independent actuated hinges.",
+            )
+        limit = joint.find("limit")
+        if joint.get("type") != "revolute" or limit is None:
+            continue
+        if "lower" in limit.attrib or "upper" in limit.attrib:
+            try:
+                lo, hi = float(limit.attrib["lower"]), float(limit.attrib["upper"])
+            except (ValueError, KeyError):
+                lo = hi = np.nan
+            if not np.isfinite([lo, hi]).all() or lo >= hi:
+                raise ModelIssue(
+                    "JOINT_RANGE",
+                    f"{name}: invalid URDF limits [{limit.get('lower')}, {limit.get('upper')}]",
+                    "Set both finite joint limits in radians with lower < upper.",
+                )
+        if "effort" in limit.attrib:
+            try:
+                limits[name] = float(limit.get("effort"))
+            except ValueError:
+                limits[name] = np.nan
+            if not np.isfinite(limits[name]) or limits[name] <= 0:
+                raise ModelIssue(
+                    "EFFORT",
+                    f"{name}: invalid effort limit",
+                    "Set a finite positive effort limit in Nm.",
+                )
+    return limits
+
+
+def transmission_ratios(limits):
+    return np.maximum(1.0, np.ceil(limits / Profile.load().t_max))
+
+
+def leg_chain(model, foot):
+    """Joint names on the root-to-foot path, excluding the floating root."""
+    chain = []
+    while foot > 0:
+        start = model.body_jntadr[foot]
+        chain.append(
+            [
+                model.joint(i).name
+                for i in range(start, start + model.body_jntnum[foot])
+                if model.jnt_type[i] == mj.mjtJoint.mjJNT_HINGE
+            ]
+        )
+        foot = model.body_parentid[foot]
+    return [name for group in reversed(chain) for name in group]
+
+
+def sole_bottom(model, data, body):
+    """Lowest point of a supported collision shape in world coordinates."""
+    bottoms = []
+    name = model.body(body).name
+    for g in np.flatnonzero(model.geom_bodyid == body):
+        # The fixture floor uses collision bit 1 in both masks.
+        if not ((model.geom_contype[g] | model.geom_conaffinity[g]) & 1):
+            continue
+        axis = data.geom_xmat[g].reshape(3, 3)[2]
+        size = model.geom_size[g]
+        kind = mj.mjtGeom(model.geom_type[g])
+        if kind == mj.mjtGeom.mjGEOM_BOX:
+            extent = abs(axis) @ size
+        elif kind == mj.mjtGeom.mjGEOM_SPHERE:
+            extent = size[0]
+        elif kind == mj.mjtGeom.mjGEOM_CYLINDER:
+            extent = size[0] * np.linalg.norm(axis[:2]) + size[1] * abs(axis[2])
+        else:
+            raise ModelIssue(
+                "SOLE_SHAPE",
+                f"{name}: unsupported {kind.name} collider",
+                "Use boxes, cylinders or spheres for sole collisions.",
+            )
+        bottoms.append(data.geom_xpos[g, 2] - extent)
+    if not bottoms:
+        raise ModelIssue(
+            "SOLE_MISSING",
+            f"{name}: no active sole collision geometry",
+            "Select the body carrying the collider or add a foot collision shape.",
+        )
+    return float(min(bottoms))
 
 
 class MotorTransmission:
@@ -58,21 +160,22 @@ class TopologyRobot:
         if root.tag not in ("robot", "mujoco"):
             raise ValueError("expected URDF or MJCF")
         self.format = "urdf" if root.tag == "robot" else "mjcf"
-        limits = {}
-        if self.format == "urdf":
-            for joint in root.findall("joint"):
-                if joint.get("type") == "revolute" and joint.find("limit") is not None:
-                    limits[joint.get("name")] = float(
-                        joint.find("limit").get("effort", torque_limit)
-                    )
-        if root.tag == "robot" and root.findall(".//mimic"):
-            raise ValueError("mimic joints require a dedicated adapter")
+        limits = _urdf_limits(root) if self.format == "urdf" else {}
+        self.effort_sources = set(limits)
         spec = mj.MjSpec.from_file(str(self.path))
         if spec.equalities or spec.tendons:
-            raise ValueError("coupled joints and tendons require a dedicated adapter")
+            raise ModelIssue(
+                "COUPLING",
+                "Coupled joints and tendons require a dedicated adapter",
+                "Export independent scalar hinges for this benchmark.",
+            )
         free_joints = [j for j in spec.joints if j.type == mj.mjtJoint.mjJNT_FREE]
         if len(free_joints) > 1:
-            raise ValueError("expected at most one free root")
+            raise ModelIssue(
+                "FREE_ROOT",
+                "Multiple free joints",
+                "Export one robot with at most one free root.",
+            )
         for key in list(spec.keys):
             spec.delete(key)
         for actuator in list(spec.actuators):
@@ -82,12 +185,29 @@ class TopologyRobot:
                 if feet is None:
                     spec.delete(joint)
             elif joint.type != mj.mjtJoint.mjJNT_HINGE or not joint.name:
-                raise ValueError(
-                    "expected named scalar hinge joints and optional free root"
+                raise ModelIssue(
+                    "JOINT_TYPE",
+                    f"{joint.name or '(unnamed)'}: expected a named scalar hinge",
+                    "Use named hinge joints and at most one free root.",
+                )
+            elif (
+                joint.limited == mj.mjtLimited.mjLIMITED_TRUE
+                or (joint.limited == mj.mjtLimited.mjLIMITED_AUTO and any(joint.range))
+            ) and (
+                not np.isfinite(joint.range).all() or joint.range[0] >= joint.range[1]
+            ):
+                raise ModelIssue(
+                    "JOINT_RANGE",
+                    f"{joint.name}: invalid hinge range {list(map(float, joint.range))}",
+                    "Set finite joint limits with lower < upper.",
                 )
         if feet is not None:
             if len(spec.worldbody.bodies) != 1:
-                raise ValueError("floating support requires one root body")
+                raise ModelIssue(
+                    "ROOT_COUNT",
+                    "Floating support requires one root body",
+                    "Export one robot without scenery or extra roots.",
+                )
             root_body = spec.worldbody.bodies[0]
             if not any(j.type == mj.mjtJoint.mjJNT_FREE for j in spec.joints):
                 root_body.add_freejoint()
@@ -101,7 +221,11 @@ class TopologyRobot:
             joint.name for joint in spec.joints if joint.type != mj.mjtJoint.mjJNT_FREE
         ]
         if not names or len(set(names)) != len(names):
-            raise ValueError("expected unique joint names")
+            raise ModelIssue(
+                "JOINT_NAMES",
+                "Expected one or more uniquely named joints",
+                "Give every hinge a unique name.",
+            )
         self.limits = np.array([limits.get(name, torque_limit) for name in names])
         if not np.isfinite(self.limits).all() or min(self.limits) <= 0:
             raise ValueError("invalid effort limits")
@@ -164,7 +288,7 @@ class TopologyRobot:
         self.reset()
         self.mass = np.zeros((m.nv, m.nv))
         if backend == "virtual_can":
-            self.ratio = np.maximum(1.0, np.ceil(self.limits / 10.0))
+            self.ratio = transmission_ratios(self.limits)
             joint_specs = {}
             mapping = {}
             for i, n in enumerate(names):
@@ -195,25 +319,7 @@ class TopologyRobot:
         mj.mj_forward(self.model, self.data)
         if self.feet:
             m, d = self.model, self.data
-            bottoms = []
-            for g in range(m.ngeom):
-                if m.geom_bodyid[g] not in self.foot_ids or not (
-                    m.geom_contype[g] or m.geom_conaffinity[g]
-                ):
-                    continue
-                axis = d.geom_xmat[g].reshape(3, 3)[2]
-                size = m.geom_size[g]
-                if m.geom_type[g] == mj.mjtGeom.mjGEOM_BOX:
-                    extent = abs(axis) @ size
-                elif m.geom_type[g] == mj.mjtGeom.mjGEOM_SPHERE:
-                    extent = size[0]
-                elif m.geom_type[g] == mj.mjtGeom.mjGEOM_CYLINDER:
-                    extent = size[0] * np.linalg.norm(axis[:2]) + size[1] * abs(axis[2])
-                else:
-                    raise ValueError("unsupported sole collision geometry")
-                bottoms.append(d.geom_xpos[g, 2] - extent)
-            if not bottoms:
-                raise ValueError("foot bodies lack sole collision geometry")
+            bottoms = [sole_bottom(m, d, body) for body in self.foot_ids]
             d.qpos[2] -= min(bottoms) - 0.001
             mj.mj_forward(m, d)
 

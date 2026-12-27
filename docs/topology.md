@@ -22,6 +22,8 @@ The two reference robots are packaged with their original licenses, link transfo
 
 ## Use your own model
 
+For automatic foot suggestions, diagnostics and profile generation, start with the [model inspection guide](inspection.md).
+
 MuJoCo resolves local files relative to the original model file. Supply a self-contained MJCF or URDF with its referenced assets. The adapter compiles the tree, reads hinge names and axes directly, and replaces the source actuation with direct bounded joint-torque actuators for the benchmark. For URDF, effort limits come from the joint description when present. For MJCF, the benchmark uses a 5 Nm per-joint default. Existing motor transmission or mimic behavior is outside this controller's contract.
 
 ```sh
