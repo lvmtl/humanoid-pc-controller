@@ -96,3 +96,15 @@ def test_reports(tmp_path):
 def test_no_hardware():
     with pytest.raises(ValueError):
         Robot(backend="hardware")
+
+
+def test_welded_accelerometer_uses_simulated_site_frame(tmp_path):
+    data = yaml.safe_load(DEFAULT_CONFIG.read_text())
+    tree = ET.parse(DEFAULT_CONFIG.parent / data["model"])
+    tree.find("option").set("gravity", "1 2 -3")
+    tree.find(".//site[@name='imu']").set("quat", "0 0 0 1")
+    tree.write(tmp_path / data["model"])
+    profile = tmp_path / "rotated.yaml"
+    profile.write_text(yaml.safe_dump(data))
+    with Robot(profile) as robot:
+        assert robot.get_state().imu.acceleration == pytest.approx([1, 2, 3])

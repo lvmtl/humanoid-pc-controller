@@ -74,6 +74,7 @@ For a model with no legs, use `hpc topology` or the [fixed-base tracking benchma
 | FOOT_UNKNOWN, FEET_PAIR, FOOT_ORDER | The selected bodies do not form the expected left/right pair | Check the suggestions and override with `--feet` |
 | SOLE_MISSING, SOLE_SHAPE | A foot lacks a supported collision shape | Check the collider on the selected body and its collision mask |
 | SEED_JOINT, SEED_RANGE | An IK seed is outside the leg chain or its limits | Use the joint names and limits in the report |
+| INITIAL_CONTACT | Two bodies overlap by more than 1 mm at startup | Review the named shapes, joint origins and initial pose |
 | IK, BASE_POSE | The neutral pose may prevent motion | Check the anchored 2 mm forward IK probe, base height and tilt |
 | ENCODER_RANGE, CAN_NAME | The simulated drive cannot represent the joint | Inspect the joint details or use direct MuJoCo |
 | SUPPORT, WALK | A requested dynamics experiment passed, failed or was blocked | Review the named failed checks and corresponding trace |
@@ -81,6 +82,10 @@ For a model with no legs, use `hpc topology` or the [fixed-base tracking benchma
 The inspector uses the same [actuation fixture](topology.md#use-your-own-model) as the controllers. The anchored fixture can merge fixed links, so its reported mass can differ from the floating model. An unlimited hinge uses ±π rad. A revolute URDF effort limit takes precedence over the default 5 Nm torque cap or the profile override. These assumptions are visible per joint in JSON. The position-only IK probe warns at residuals above 1 mm. It does not establish walking capability.
 
 The virtual DM4310 profile encodes ±12.5 rad. Required encoder travel equals the joint range relative to home, multiplied by the simulated reduction. An overflow warns in direct MuJoCo and fails when `--backend virtual_can` is requested. The inspector never shortens travel to force a pass.
+
+### Check initial contacts on Berkeley Lite
+
+`hpc inspect berkeley-lite` reports about 36 mm of overlap between the pelvis and each hip roll collider. The warning groups multiple contact points on the same pair of bodies. The unmodified shapes remain active in simulation. The profile completes the walking experiment, but the overlap makes the result sensitive to contact modeling. Review the source geometry before using it in a different experiment.
 
 ### A real failure on Unitree G1
 

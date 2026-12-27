@@ -39,6 +39,13 @@ class Walker:
         self.crouch = 0.009
         self.robot = robot
         m, d = robot.model, robot.data
+        # Convex pairs can produce a different contact manifold across MuJoCo
+        # versions. Keep collision detection on with single-point convex CCD.
+        if hasattr(mj.mjtDisableBit, "mjDSBL_MULTICCD"):
+            m.opt.disableflags |= int(mj.mjtDisableBit.mjDSBL_MULTICCD)
+        elif hasattr(mj.mjtEnableBit, "mjENBL_MULTICCD"):
+            m.opt.enableflags &= ~int(mj.mjtEnableBit.mjENBL_MULTICCD)
+        mj.mj_forward(m, d)
         self.height = d.qpos[2]
         self.feet = d.xpos[robot.foot_ids].copy()
         self.orientation = d.xquat[robot.foot_ids].copy()
@@ -269,7 +276,12 @@ def run_config(source, config, backend, out):
                 break
         report = evaluate(rows, walker.weight, walker.height)
         report.update(
-            robot.metadata(), backend=backend, profile=config, samples=len(rows)
+            robot.metadata(),
+            backend=backend,
+            profile=config,
+            samples=len(rows),
+            mujoco=mj.__version__,
+            multiccd=False,
         )
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)

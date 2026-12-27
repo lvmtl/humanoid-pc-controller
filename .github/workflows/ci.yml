@@ -6,8 +6,13 @@ jobs:
   wheel:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-15-intel]
         python: ["3.11", "3.13"]
+        include:
+          - os: ubuntu-latest
+            mujoco: "4.2.0"
+          - os: macos-15-intel
+            mujoco: "3.10.0"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -17,7 +22,7 @@ jobs:
       - run: python -m pip install build pytest ruff
       - run: ruff check src tests examples setup.py
       - run: python -m build
-      - run: python -m pip install dist/*.whl
+      - run: python -m pip install dist/*.whl "mujoco==${{ matrix.mujoco }}"
       - run: python -m pytest -q
       - run: hpc doctor && hpc demo --seconds 2
       - run: hpc can demo && hpc can calibrate --out runs/zero.json && hpc can doctor --calibration runs/zero.json

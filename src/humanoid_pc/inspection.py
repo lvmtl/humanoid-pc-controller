@@ -303,6 +303,25 @@ class Inspection:
                     f"{name}: {residual * 1000:.3f} mm residual for a 2 mm forward target.",
                 )
 
+    def initial_contacts(self, robot):
+        """Report the deepest penetration for each pair of colliding bodies."""
+        model = robot.model
+        depths = {}
+        for contact in robot.data.contact:
+            if contact.dist >= -0.001:
+                continue
+            bodies = tuple(sorted(int(model.geom_bodyid[g]) for g in contact.geom))
+            depths[bodies] = max(depths.get(bodies, 0.0), -float(contact.dist))
+        for (first, second), depth in depths.items():
+            first_name = model.body(first).name or f"body {first}"
+            second_name = model.body(second).name or f"body {second}"
+            self.record(
+                "WARN",
+                "INITIAL_CONTACT",
+                f"{first_name} and {second_name} overlap by {depth * 1000:.2f} mm in the neutral pose.",
+                "Review collision shapes, joint origins and the starting pose before relying on motion results.",
+            )
+
     def static(self, source, config):
         limit = config.get("torque_limit", 5.0)
         with TopologyRobot(source, torque_limit=limit) as robot:
@@ -324,6 +343,8 @@ class Inspection:
         with TopologyRobot(
             source, feet=config["feet"], torque_limit=limit, backend=backend
         ) as robot:
+            self.initial_contacts(robot)
+            self.report["floating_mass_kg"] = float(robot.model.body_mass.sum())
             tilt = float(np.degrees(np.arccos(np.clip(robot.data.xmat[1, 8], -1, 1))))
             if robot.data.qpos[2] <= 0 or tilt >= 5:
                 self.record(

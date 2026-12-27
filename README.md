@@ -143,7 +143,7 @@ Reference trials from v0.6–v0.8 on Apple Silicon with Python 3.13 and MuJoCo 4
 | Moving-obstacle navigation | 11 steps | 11 steps |
 | Navigation endpoint error | 3.57 mm | 3.67 mm |
 
-Reproduce individual trials with the [walking](docs/walking.md), [omnidirectional](docs/omni.md) and [live navigation](docs/live.md) guides. Automated CI builds the package and exercises the controllers on Ubuntu and macOS with Python 3.11 and 3.13.
+Reproduce individual trials with the [walking](docs/walking.md), [omnidirectional](docs/omni.md) and [live navigation](docs/live.md) guides. CI builds the package and exercises the controllers on Ubuntu with MuJoCo 4.2.0 and Intel macOS with MuJoCo 3.10.0. Both run Python 3.11 and 3.13.
 
 ## Documentation
 

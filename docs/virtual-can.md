@@ -23,7 +23,7 @@ In the replay, orange shows the target, blue shows direct MuJoCo control and gre
 1. Robot verifies all named targets and computes PD plus MuJoCo bias compensation in C++. Both paths use the same fixed-base physics model and the same controller. Bias and torso IMU come directly from the simulator.
 2. The virtual path additionally clips to the DM4310 profile's ±10 N·m encoding range. Each axis sends a standard MIT torque command with zero drive-side gains. Commands are routed by bus and CAN ID, decoded, direction-corrected and applied together in one MuJoCo step.
 3. Positions and speeds return as encoded feedback frames, in reverse order. The manager checks both IDs and status. Only complete batches become new joint snapshots. Quantization, calibration and clipping can produce different traces.
-4. The optional State.imu contains local acceleration in m/s² and angular velocity in rad/s. The fixed torso reads approximately [0, 0, 9.81] and [0, 0, 0]. Mock and models without the two sensors return None.
+4. The optional State.imu contains local acceleration in m/s² and angular velocity in rad/s. The fixed torso reads approximately [0, 0, 9.81] and [0, 0, 0]. When a welded accelerometer reports zero on MuJoCo 3.10, the adapter projects the simulated body acceleration into the sensor frame. Mock and models without the two sensors return None.
 
 ## Routes and reference pose
 

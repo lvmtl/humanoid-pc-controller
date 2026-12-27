@@ -50,6 +50,12 @@ A step requires 200 ms of continuous unloading below 1 N with the other foot car
 
 A pass requires four alternating measured steps, forward travel over 4% of base height, peak tilt below 5° and sole-only floor contact. During the final second each foot must carry over 20% of body weight and base speed must stay below 0.02 m/s.
 
+## Contact handling across MuJoCo versions
+
+The Berkeley Lite model starts with overlapping hip and pelvis colliders. Before standardizing contact handling, the same direct trial reached only two measured steps on MuJoCo 3.10.0 and four on 4.2.0. The two versions generated different numbers of contact points at startup. The walking fixture now disables multi-point convex collision detection (MultiCCD) for all models while retaining collisions, joint limits and the same acceptance thresholds. This setting is specific to the portable walk. The support benchmark keeps its original solver options.
+
+Both versions completed four measured steps on both packaged models and both backends with this setting. Inspect `mujoco` and `multiccd` in each walking summary when comparing runs. See the [initial contact warning](inspection.md#check-initial-contacts-on-berkeley-lite).
+
 ## Measured results
 
 Local MuJoCo 4.2.0, Python 3.13, Apple Silicon. Travel is the final one-second mean base X minus the first sample.

@@ -90,14 +90,21 @@ class Simulation:
         )
 
     def imu(self):
-        if self.has_imu:
-            return IMU(
-                *(
-                    tuple(map(float, self.data.sensor(n).data))
-                    for n in ("torso_acc", "torso_gyro")
-                )
-            )
-        return None
+        if not self.has_imu:
+            return None
+        m, d = self.model, self.data
+        acc = d.sensor("torso_acc").data
+        sensor = m.sensor("torso_acc")
+        # MuJoCo 3.10 can return zero for an accelerometer welded to the
+        # world. Recover the simulated specific force in the site's frame.
+        if sensor.type[0] == self.mj.mjtSensor.mjSENS_ACCELEROMETER and not acc.any():
+            site = sensor.objid[0]
+            body = m.site_bodyid[site]
+            if m.body_weldid[body] == 0:
+                acc = d.site_xmat[site].reshape(3, 3).T @ d.cacc[body, 3:]
+        return IMU(
+            tuple(map(float, acc)), tuple(map(float, d.sensor("torso_gyro").data))
+        )
 
     @property
     def q(self):

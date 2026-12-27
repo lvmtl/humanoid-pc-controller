@@ -231,3 +231,17 @@ def test_demo_entry_point(tmp_path):
     result = cli(tmp_path, "demo", "--seconds", "0.1")
     assert result.returncode == 0, result
     assert (tmp_path / "runs/finch/trace.csv").is_file()
+
+
+def test_overlap_warning_identifies_each_body_pair_once():
+    result = inspect_model("berkeley-lite")
+    contacts = [c for c in result["checks"] if c["code"] == "INITIAL_CONTACT"]
+    assert result["passed"] and len(contacts) == 2
+    for side in ("left", "right"):
+        assert any(
+            "pelvis" in c["message"]
+            and f"{side}_hip_roll" in c["message"]
+            and "mm" in c["message"]
+            and c["status"] == "WARN"
+            for c in contacts
+        )
