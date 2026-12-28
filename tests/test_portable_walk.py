@@ -1,5 +1,9 @@
 import json
+import subprocess
+import sys
+from pathlib import Path
 
+import numpy as np
 import pytest
 
 from humanoid_pc.portable_walk import run
@@ -25,8 +29,6 @@ def test_bad_gain(tmp_path):
 
 
 def test_endurance_schedule():
-    import numpy as np
-
     from humanoid_pc.portable_walk import schedule
 
     for steps in range(2, 101, 2):
@@ -70,8 +72,6 @@ def test_preserve_existing_trace(tmp_path):
 
 
 def test_scoring_boundaries():
-    import numpy as np
-
     from humanoid_pc.portable_walk import evaluate
 
     rows = np.zeros((8000, 12))
@@ -88,6 +88,16 @@ def test_scoring_boundaries():
         return evaluate(trace, 100, 1, 2)
 
     assert score(rows)["passed"]
+    from humanoid_pc.portable_walk import stop_for_tilt
+
+    assert not stop_for_tilt(15)
+    assert stop_for_tilt(np.nextafter(15, np.inf))
+    tipped = rows[:200].copy()
+    tipped[-2:, 10] = [5, 15.01]
+    assert score(tipped)["first_failure_s"] == tipped[-2, 0]
+    assert score(tipped)["stop_reason"] == "tilt"
+    with pytest.raises(ValueError):
+        score(np.vstack([tipped, rows[200]]))
     assert not score(rows[:-1])["passed"]
     assert not score(rows[:499])["checks"]["stopped"]
     for index, column, value in [
@@ -123,3 +133,72 @@ def test_bad_seed(tmp_path, seed):
     )
     with pytest.raises(ValueError, match="seed"):
         run(profile, "mujoco", tmp_path / "trial")
+
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+
+
+def test_partial_trace_on_error(tmp_path, monkeypatch):
+    from humanoid_pc.portable_walk import Walker
+
+    step = Walker.step
+
+    def fail(walker, tick):
+        if tick == 7:
+            raise RuntimeError("injected fault")
+        step(walker, tick)
+
+    monkeypatch.setattr(Walker, "step", fail)
+    with pytest.raises(RuntimeError, match="injected fault"):
+        run("op3", "mujoco", tmp_path)
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert summary["status"] == "ERROR"
+    assert summary["samples"] == 7
+    assert len((tmp_path / "trace.csv").read_text().splitlines()) == 8
+
+
+def test_invalid_profile_batch(tmp_path):
+    out = tmp_path / "batch"
+    result = subprocess.run(
+        [
+            sys.executable,
+            EXAMPLES / "endurance.py",
+            "--steps",
+            "2",
+            "--out",
+            out,
+            "--g1",
+            tmp_path / "missing.yaml",
+        ],
+        check=False,
+    )
+    assert result.returncode == 1
+    rows = json.loads((out / "matrix.json").read_text())
+    assert len(rows) == 5
+    assert rows[-1]["status"] == "INVALID"
+    assert (out / "g1-mujoco" / "summary.json").exists()
+    assert all(row["samples"] for row in rows[:-1])
+
+
+def test_audit_rejects_corruption(tmp_path):
+    import runpy
+
+    audit = runpy.run_path(str(EXAMPLES / "audit_endurance.py"))["audit"]
+    report = json.loads(json.dumps(run("op3", "mujoco", tmp_path, steps=2)))
+    trace = tmp_path / "trace.csv"
+    audit(trace, report)
+    with pytest.raises(ValueError):
+        audit(trace, {**report, "first_failure_s": 1.0})
+    lines = trace.read_text().splitlines()
+    trace.write_text("\n".join(lines[:-1]))
+    with pytest.raises(ValueError, match="Truncated"):
+        audit(trace, report)
+    trace.write_text("\n".join(lines).replace("left_N", "right_N"))
+    with pytest.raises(ValueError, match="columns"):
+        audit(trace, report)
+
+
+def test_endurance_documentation():
+    subprocess.run(
+        [sys.executable, EXAMPLES / "endurance_report.py", "--check"], check=True
+    )

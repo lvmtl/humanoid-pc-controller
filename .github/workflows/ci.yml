@@ -67,8 +67,12 @@ jobs:
         run: |
           hpc portable-walk op3 --steps 12 --out runs/endurance-op3
           hpc portable-walk op3 --steps 12 --backend virtual_can --out runs/endurance-can
-          hpc portable-walk berkeley-lite-endurance --steps 50 --out runs/lite-50
-          hpc portable-walk berkeley-lite-endurance --steps 50 --backend virtual_can --out runs/lite-50-can
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: failure-${{ matrix.os }}-${{ matrix.python }}
+          path: runs/
+          if-no-files-found: ignore
       - name: Validate packaged model registry
         run: hpc models --validate sparrow
       - name: Verify Linux SocketCAN on an isolated virtual CAN link
@@ -104,8 +108,30 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           hpc sweep --suite walk-v1 --revision "$GITHUB_SHA" --jobs 2 --out runs/matrix
-          python examples/verify_sweep.py runs/matrix
-          hpc compare-runs docs/benchmarks/walk-v1.json runs/matrix --out runs/diff
+          python examples/verify_sweep.py runs/matrix --compare runs/diff
+      - name: Audit packaged 50-step trials on both backends
+        if: runner.os == 'Linux' && github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+        run: |
+          python examples/endurance.py --out runs/endurance
+          python examples/audit_endurance.py runs/endurance > runs/audited.json
+      - name: Check out the pinned G1 model
+        if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: actions/checkout@v6
+        with:
+          repository: google-deepmind/mujoco_menagerie
+          ref: 0b8773ab17a2472e819ac366cd9f73d4df352435
+          sparse-checkout: unitree_g1
+          path: menagerie
+      - name: Repeat and audit the full endurance matrix
+        if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          cp examples/g1-walk.yaml profile.yaml
+          python examples/endurance.py --repeat 3 --g1 profile.yaml --out runs/endurance
+          python examples/audit_endurance.py runs/endurance > runs/audited.json
+          python examples/endurance.py --baseline --repeat 3 --out runs/controls || test "$?" = 1
+          python examples/audit_endurance.py runs/controls > runs/controls.json
+          python -c 'import json; assert len(json.load(open("runs/controls.json"))) == 6'
+
       - uses: actions/upload-artifact@v6
         if: always()
         with:

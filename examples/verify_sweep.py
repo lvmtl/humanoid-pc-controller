@@ -1,12 +1,13 @@
 """Audit all 28 walk-v1 traces from a local run or an unpacked release."""
 
 import argparse
+import copy
 import json
 from pathlib import Path
 
 import numpy as np
 
-from humanoid_pc.run_diff import assess
+from humanoid_pc.run_diff import assess, compare
 from humanoid_pc.walk_suite import CASES, FIELDS, TICKS, summarize
 
 
@@ -63,7 +64,35 @@ def verify(folder):
     )
 
 
+def compare_reference(folder, out):
+    reference = Path(__file__).resolve().parents[1] / "docs/benchmarks/walk-v1.json"
+    original = json.loads(reference.read_text())
+    candidate = json.loads((folder / "summary.json").read_text())
+    # v1.3 selects the 12 portable columns from the longer walk-v1 trace.
+    # Allow only this reviewed fixture change and keep the v1.2 reference intact.
+    reviewed = copy.copy(original["fixture"])
+    reviewed["humanoid_pc.walk_suite"] = (
+        "6bfc8b5219efe7e9a504127eafb3582bf4881e70fab3e4cea799a9cbb092d25a"
+    )
+    if candidate["fixture"] not in (original["fixture"], reviewed):
+        raise ValueError("Unreviewed simulation or measurement fixture")
+    diff = compare(reference, folder, out, allow_input_changes=True)
+    if any(
+        change != "Simulation or measurement code changed"
+        for change in diff["input_changes"]
+    ):
+        raise ValueError("Model or profile changed")
+    print(f"{diff['regressions']} regressions in {len(diff['comparisons'])} cases")
+    return int(diff["regressions"] > 0)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    verify(parser.parse_args().folder)
+    parser.add_argument(
+        "--compare", type=Path, help="Write the reference comparison here"
+    )
+    args = parser.parse_args()
+    verify(args.folder)
+    if args.compare:
+        raise SystemExit(compare_reference(args.folder, args.compare))
