@@ -142,7 +142,9 @@ def measure(walker, case, rows):
 
 def summarize(rows, height, weight, count, case, stop_reason=None):
     """Keep the portable walk's acceptance checks and add robustness metrics."""
-    verdict = walk.evaluate(rows, weight, height)
+    verdict = walk.evaluate(
+        np.asarray(rows)[:, : len(walk.TRACE_FIELDS)], weight, height
+    )
     if stop_reason:
         verdict["checks"]["no_trip"] = False
         verdict["passed"] = False

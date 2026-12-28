@@ -29,7 +29,7 @@ def test_endurance_schedule():
 
     from humanoid_pc.portable_walk import schedule
 
-    for steps in (2, 4, 50, 100):
+    for steps in range(2, 101, 2):
         for k in range(steps):
             shift, advance, lift = schedule(4.8 + k * 4.5, 1.0, steps=steps)
             assert shift == (-1) ** k
@@ -41,7 +41,7 @@ def test_endurance_schedule():
         np.testing.assert_allclose(lift, 0)
 
 
-@pytest.mark.parametrize("steps", [0, 3, 102])
+@pytest.mark.parametrize("steps", [0, 3, 102, True, 4.0])
 def test_invalid_horizon(tmp_path, steps):
     with pytest.raises(ValueError, match="even integer"):
         run("op3", "mujoco", tmp_path, steps=steps)
@@ -59,3 +59,67 @@ def test_endurance_profile_preserves_model_and_joint_seeds():
     tuned_source, tuned = load_profile("berkeley-lite-endurance")
     assert source == tuned_source
     assert tuned == {**baseline, "kp": 4.0, "kd": 0.25}
+
+
+def test_preserve_existing_trace(tmp_path):
+    trace = tmp_path / "trace.csv"
+    trace.write_text("previous trial")
+    with pytest.raises(FileExistsError):
+        run("op3", "mujoco", tmp_path)
+    assert trace.read_text() == "previous trial"
+
+
+def test_scoring_boundaries():
+    import numpy as np
+
+    from humanoid_pc.portable_walk import evaluate
+
+    rows = np.zeros((8000, 12))
+    rows[:, 0] = np.arange(1, 8001) / 500
+    rows[:, 7:9] = 50
+    rows[4000:, 1] = 0.1
+    for side, start in enumerate((100, 2000)):
+        rows[start : start + 100, 7 + side] = 0
+        rows[start : start + 100, 8 - side] = 100
+        rows[start + 1 : start + 100, 5 + side] = 0.02
+        rows[start + 100 :, 3 + side] = 0.01
+
+    def score(trace):
+        return evaluate(trace, 100, 1, 2)
+
+    assert score(rows)["passed"]
+    assert not score(rows[:-1])["passed"]
+    assert not score(rows[:499])["checks"]["stopped"]
+    for index, column, value in [
+        (199, 7, 1),
+        (150, 8, 80),
+        (7999, 7, 20),
+        (7999, 9, 0.02),
+        (1, 10, 5),
+        (1, 10, 15),
+        (1, 11, 1),
+    ]:
+        modified = rows.copy()
+        modified[index, column] = value
+        assert not score(modified)["passed"]
+    missing = rows.copy()
+    missing[200:1200, 7] = 0
+    assert not score(missing)["passed"]
+    repeated = rows.copy()
+    repeated[2000:, 3:9] = rows[2000:, [4, 3, 6, 5, 8, 7]]
+    assert not score(repeated)["passed"]
+    for invalid in (np.inf, np.nan):
+        modified = rows.copy()
+        modified[0, 1] = invalid
+        with pytest.raises(ValueError):
+            score(modified)
+
+
+@pytest.mark.parametrize("seed", ["l_knee: 999", "unknown: 0"])
+def test_bad_seed(tmp_path, seed):
+    profile = tmp_path / "bad.yaml"
+    profile.write_text(
+        f"model: op3\nfeet: [l_ank_roll_link, r_ank_roll_link]\nseed: {{{seed}}}\n"
+    )
+    with pytest.raises(ValueError, match="seed"):
+        run(profile, "mujoco", tmp_path / "trial")

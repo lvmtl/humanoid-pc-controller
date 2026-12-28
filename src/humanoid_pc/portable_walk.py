@@ -1,9 +1,9 @@
 """Slow, alternating walking with a shared numerical IK and support controller."""
 
 import csv
+import hashlib
 import json
 import platform
-import hashlib
 from pathlib import Path
 
 import mujoco as mj
@@ -69,13 +69,16 @@ class Walker:
             active.update(m.joint(name).dofadr[0] for name in leg_chain(m, foot))
         self.locked = sorted(set(range(m.nv)) - active)
         for name, value in seed.items():
+            if name not in robot.names:
+                raise ValueError(f"Unknown joint seed: {name}")
             joint = m.joint(name)
+            lo, hi = robot.bounds[robot.names.index(name)]
             if (
                 joint.dofadr[0] not in active
                 or type(value) not in (float, int)
-                or not np.isfinite(value)
+                or not lo <= value <= hi
             ):
-                raise ValueError("expected a finite leg joint seed")
+                raise ValueError("expected a finite leg joint seed within joint limits")
             self.ik.qpos[joint.qposadr[0]] = value
 
     def solve(self, t, advance, lateral, lift):
@@ -231,12 +234,22 @@ def observe(walker, *, include_slip=False):
     return row
 
 
+def validate_steps(steps):
+    if type(steps) is not int or steps % 2 or not 2 <= steps <= 100:
+        raise ValueError("steps must be an even integer from 2 to 100")
+
+
 def evaluate(rows, weight, height, steps=4):
+    validate_steps(steps)
     data = np.asarray(rows, dtype=float)
     if (
         data.ndim != 2
         or data.shape[1] != len(TRACE_FIELDS)
         or not len(data)
+        or len(data) > 3500 + 2250 * steps
+        or np.any(data[:, 7:11] < 0)
+        or np.any(data[:, 10] > 180)
+        or not np.isin(data[:, 11], [0, 1]).all()
         or not np.isfinite(data).all()
         or not np.isfinite([weight, height]).all()
         or min(weight, height) <= 0
@@ -333,9 +346,8 @@ def run(profile, backend, out, *, steps=4, heading_gain=0.0):
 
 def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
     """Run a validated configuration, including one prepared in memory."""
-    if type(steps) is not int or steps % 2 or not 2 <= steps <= 100:
-        raise ValueError("steps must be an even integer from 2 to 100")
-    if not 0 <= heading_gain <= 1:
+    validate_steps(steps)
+    if type(heading_gain) not in (float, int) or not 0 <= heading_gain <= 1:
         raise ValueError("heading gain must be between 0 and 1")
     rows = []
     out = Path(out)

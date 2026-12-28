@@ -47,7 +47,7 @@ def main():
                 steps=args.steps,
                 heading_gain=args.heading_gain,
             )
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 - isolate each simulation
             result = {
                 "passed": False,
                 "error": type(error).__name__,
