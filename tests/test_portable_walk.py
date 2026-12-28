@@ -19,7 +19,7 @@ def test_walking(tmp_path, model, backend):
 
 def test_bad_gain(tmp_path):
     profile = tmp_path / "bad.yaml"
-    profile.write_text("model: op3\nfeet: []\nseed: {}\nkp: -1\n")
+    profile.write_text("model: op3\nfeet: [a, b]\nseed: {}\nkp: -1\n")
     with pytest.raises(ValueError, match="gain"):
         run(profile, "mujoco", tmp_path)
 

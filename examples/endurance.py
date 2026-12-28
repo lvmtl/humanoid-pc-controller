@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from humanoid_pc.portable_walk import run
@@ -10,6 +12,9 @@ from humanoid_pc.portable_walk import run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("runs/endurance"))
+    parser.add_argument(
+        "--repeat", type=int, default=1, help="Run each batch in a fresh process"
+    )
     parser.add_argument("--steps", type=int, default=50)
     parser.add_argument(
         "--g1", type=Path, help="Path to the external G1 walking profile"
@@ -36,6 +41,29 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     if any(args.out.iterdir()):
         parser.error("output directory must be empty")
+    if args.repeat < 1:
+        parser.error("repeat must be positive")
+    if args.repeat > 1:
+        failed = False
+        for index in range(1, args.repeat + 1):
+            command = [
+                sys.executable,
+                __file__,
+                "--out",
+                str(args.out / str(index)),
+                "--steps",
+                str(args.steps),
+                "--heading-gain",
+                str(args.heading_gain),
+            ]
+            if args.baseline:
+                command.append("--baseline")
+            elif args.g1:
+                command.extend(["--g1", str(args.g1)])
+            failed |= subprocess.run(command, check=False).returncode != 0
+        return int(failed)
+    with (args.out / "matrix.json").open("x") as stream:
+        stream.write("[]")
     results = []
     for name, profile, backend in cases:
         folder = args.out / f"{name}-{backend}"
@@ -48,11 +76,24 @@ def main():
                 heading_gain=args.heading_gain,
             )
         except Exception as error:  # noqa: BLE001 - isolate each simulation
-            result = {
-                "passed": False,
-                "error": type(error).__name__,
-                "message": str(error),
-            }
+            summary = folder / "summary.json"
+            result = (
+                json.loads(summary.read_text())
+                if summary.exists()
+                else {
+                    "status": "INVALID"
+                    if isinstance(error, (ValueError, FileNotFoundError))
+                    else "ERROR",
+                    "requested_steps": args.steps,
+                    "samples": 0,
+                    "passed": False,
+                    "error": type(error).__name__,
+                    "message": str(error),
+                }
+            )
+            if not summary.exists():
+                folder.mkdir(exist_ok=True)
+                summary.write_text(json.dumps(result, indent=2) + "\n")
         results.append(
             {"model": name, "backend": backend, "profile_id": str(profile), **result}
         )

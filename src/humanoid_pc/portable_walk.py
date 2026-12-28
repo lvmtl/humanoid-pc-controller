@@ -239,6 +239,10 @@ def validate_steps(steps):
         raise ValueError("steps must be an even integer from 2 to 100")
 
 
+def stop_for_tilt(tilt_deg):
+    return tilt_deg > 15
+
+
 def evaluate(rows, weight, height, steps=4):
     validate_steps(steps)
     data = np.asarray(rows, dtype=float)
@@ -249,6 +253,7 @@ def evaluate(rows, weight, height, steps=4):
         or len(data) > 3500 + 2250 * steps
         or np.any(data[:, 7:11] < 0)
         or np.any(data[:, 10] > 180)
+        or np.any(data[:-1, 10] > 15)
         or not np.isin(data[:, 11], [0, 1]).all()
         or not np.isfinite(data).all()
         or not np.isfinite([weight, height]).all()
@@ -285,11 +290,23 @@ def evaluate(rows, weight, height, steps=4):
         "stopped": len(last) == 500
         and bool(last[:, 9].max() < 0.02 and last[:, 7:9].min() > 0.2 * weight),
     }
+    upright_failure = (
+        float(data[first_violation[0], 0]) if len(first_violation) else None
+    )
+    if checks["complete"]:
+        bad_hold = (last[:, 9] >= 0.02) | (last[:, 7:9].min(axis=1) <= 0.2 * weight)
+        if bad_hold.any():
+            first_violation = np.append(
+                first_violation, len(data) - 500 + bad_hold.argmax()
+            )
+    passed = all(checks.values())
     return {
-        "passed": all(checks.values()),
-        "first_upright_failure_s": float(data[first_violation[0], 0])
-        if len(first_violation)
-        else None,
+        "passed": passed,
+        "first_failure_s": None
+        if passed
+        else float(data[first_violation.min() if len(first_violation) else -1, 0]),
+        "stop_reason": "tilt" if stop_for_tilt(data[-1, 10]) else None,
+        "first_upright_failure_s": upright_failure,
         "checks": checks,
         "steps": events,
         "distance_m": distance,
@@ -316,12 +333,15 @@ def load_profile(profile):
         raise ValueError(f"Unknown profile fields: {sorted(map(str, extra))}")
     if (
         not isinstance(config["model"], str)
+        or not config["model"].strip()
         or not isinstance(config["feet"], list)
-        or not all(isinstance(n, str) for n in config["feet"])
+        or len(config["feet"]) != 2
+        or not all(isinstance(n, str) and n.strip() for n in config["feet"])
+        or config["feet"][0] == config["feet"][1]
         or not isinstance(config["seed"], dict)
         or not all(isinstance(name, str) for name in config["seed"])
     ):
-        raise ValueError("invalid walking profile")
+        raise ValueError("invalid walking profile: check model, feet and joint seeds")
     for field in ("kp", "kd", "torque_limit", "crouch"):
         if field in config and (
             type(config[field]) not in (float, int)
@@ -354,15 +374,52 @@ def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise FileExistsError(f"Choose an empty output directory: {out}")
-    with (
-        (out / "trace.csv").open("x", newline="") as stream,
-        TopologyRobot(
-            source,
-            backend=backend,
-            feet=config["feet"],
-            torque_limit=config.get("torque_limit", 5.0),
-        ) as robot,
-    ):
+    with (out / "trace.csv").open("x", newline="") as stream:
+        try:
+            report = _simulate(
+                stream, rows, source, config, backend, steps, heading_gain
+            )
+        except (Exception, KeyboardInterrupt) as error:
+            status = (
+                "INVALID"
+                if not rows
+                and isinstance(error, (ValueError, KeyError, FileNotFoundError))
+                else "ERROR"
+            )
+            if isinstance(error, KeyboardInterrupt):
+                status = "INTERRUPTED"
+            _save(
+                out,
+                {
+                    "status": status,
+                    "passed": False,
+                    "backend": backend,
+                    "requested_steps": steps,
+                    "samples": len(rows),
+                    "error": type(error).__name__,
+                    "message": str(error),
+                },
+            )
+            raise
+    _save(out, report)
+    return report
+
+
+def _save(out, report):
+    pending = out / "summary.tmp"
+    pending.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    pending.replace(out / "summary.json")
+
+
+def _simulate(stream, rows, source, config, backend, steps, heading_gain):
+    with TopologyRobot(
+        source,
+        backend=backend,
+        feet=config["feet"],
+        torque_limit=config.get("torque_limit", 5.0),
+    ) as robot:
+        if not robot.feet:
+            raise ValueError("expected two feet")
         walker = Walker(
             robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
         )
@@ -373,15 +430,31 @@ def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
         writer.writerow(TRACE_FIELDS)
         for tick in range(3500 + 2250 * steps):
             walker.step(tick)
-            rows.append(observe(walker))
-            writer.writerow(rows[-1])
-            if not np.isfinite(rows[-1]).all():
+            row = observe(walker)
+            if not np.isfinite(row).all():
                 raise ValueError(f"Non-finite measurement at tick {tick}")
-            if rows[-1][10] > 15:
+            writer.writerow(row)
+            rows.append(row)
+            if stop_for_tilt(rows[-1][10]):
                 break
         report = evaluate(rows, walker.weight, walker.height, steps)
         report.update(
             robot.metadata(),
+            status="PASS"
+            if report["passed"]
+            else "STOPPED"
+            if report["stop_reason"]
+            else "FAIL",
+            torque_limit=config.get("torque_limit", 5.0),
+            crouch=walker.crouch,
+            contact={
+                "solver": int(robot.model.opt.solver),
+                "cone": int(robot.model.opt.cone),
+                "iterations": robot.model.opt.iterations,
+                "disableflags": robot.model.opt.disableflags,
+                "enableflags": robot.model.opt.enableflags,
+                "floor_friction": robot.model.geom_friction[robot.floor].tolist(),
+            },
             backend=backend,
             profile=config,
             requested_steps=steps,
@@ -408,7 +481,4 @@ def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
                 if path.suffix.lower() in {".stl", ".obj", ".dae", ".ply"}
             },
         )
-    (out / "summary.json").write_text(
-        json.dumps(report, indent=2, allow_nan=False) + "\n"
-    )
     return report
