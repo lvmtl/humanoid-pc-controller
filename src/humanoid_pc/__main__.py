@@ -103,11 +103,20 @@ def main():
     inspect_cli.register(commands)
     sweep.register(commands)
     portable = commands.add_parser(
-        "portable-walk", help="Run a four-step walking trial on a biped profile"
+        "portable-walk", help="Run an alternating walking trial on a biped profile"
     )
-    portable.add_argument("profile", help="op3, berkeley-lite or a YAML profile path")
+    portable.add_argument(
+        "profile",
+        help="op3, berkeley-lite, berkeley-lite-endurance or a YAML profile path",
+    )
     portable.add_argument(
         "--backend", choices=["mujoco", "virtual_can"], default="mujoco"
+    )
+    portable.add_argument(
+        "--steps", type=int, default=4, help="Even step count from 2 to 100"
+    )
+    portable.add_argument(
+        "--heading-gain", type=float, default=0.0, help="Bounded yaw correction, 0 to 1"
     )
     portable.add_argument("--out", type=Path, default=Path("runs/portable-walk"))
     omni = commands.add_parser("omni", help="Finch 18 body-frame velocity sequence")
@@ -184,7 +193,13 @@ def main():
         if args.cmd == "portable-walk":
             from .portable_walk import run as run_walk_trial
 
-            report = run_walk_trial(args.profile, args.backend, args.out)
+            report = run_walk_trial(
+                args.profile,
+                args.backend,
+                args.out,
+                steps=args.steps,
+                heading_gain=args.heading_gain,
+            )
             print(
                 f"{len(report['steps'])} measured steps | {report['distance_m']:.4f} m | {args.out}/summary.json"
             )

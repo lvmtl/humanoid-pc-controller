@@ -2,6 +2,8 @@
 
 The same controller runs on OP3, Berkeley Humanoid Lite and an external Unitree G1. The model profile supplies foot bodies and an initial knee bend for inverse kinematics. The controller discovers the leg chains from the MuJoCo body tree. No joint index tables or robot-specific Python branches are needed.
 
+For longer trials, see the [continuous walking protocol](endurance.md). The default remains four steps.
+
 For controlled changes to step length, external force and command delay, use the [walk-v1 robustness suite](robustness.md).
 
 ## Reproduce the built-in trials

@@ -24,6 +24,10 @@ hpc inspect op3 --support --walk --out runs/op3
 
 Open `runs/op3/report.md` to see the model checks, balance result and four measured steps. For machine-readable results use `report.json`.
 
+## Walk for 50 steps
+
+Run `hpc portable-walk op3 --steps 50 --out runs/op3-50` to test continuous walking for 232 simulated seconds. The same controller completed all 50 steps on OP3 and Unitree G1 in direct MuJoCo. Berkeley Humanoid Lite lost balance after 13 measured steps. The [endurance report](docs/endurance.md) includes the failed trials, acceptance rules and reproduction commands.
+
 ## Inspect your own model
 
 ```sh

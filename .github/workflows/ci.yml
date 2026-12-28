@@ -61,6 +61,13 @@ jobs:
           hpc inspect op3 --write-profile op3.yaml --out inspect-op3
           hpc inspect --profile op3.yaml --support --walk --out inspect-trials
           hpc inspect berkeley-lite --backend virtual_can --out inspect-lite
+      - name: Check continuous walking beyond the four-step default
+        if: runner.os == 'Linux' && matrix.python == '3.13'
+        run: |
+          hpc portable-walk op3 --steps 12 --out runs/endurance-op3
+          hpc portable-walk op3 --steps 12 --backend virtual_can --out runs/endurance-can
+          hpc portable-walk berkeley-lite-endurance --steps 50 --out runs/lite-50
+          hpc portable-walk berkeley-lite-endurance --steps 50 --backend virtual_can --out runs/lite-50-can
       - name: Validate packaged model registry
         run: hpc models --validate sparrow
       - name: Verify Linux SocketCAN on an isolated virtual CAN link

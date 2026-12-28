@@ -1,7 +1,9 @@
-"""Slow, four-step walking with a shared numerical IK and support controller."""
+"""Slow, alternating walking with a shared numerical IK and support controller."""
 
 import csv
 import json
+import platform
+import hashlib
 from pathlib import Path
 
 import mujoco as mj
@@ -13,14 +15,15 @@ from .robot import UniqueLoader
 from .topology import MODELS, TopologyRobot, leg_chain
 
 PROFILES = Path(__file__).with_name("assets") / "walking"
+BUILTIN_PROFILES = (*MODELS, "berkeley-lite-endurance")
 
 
-def schedule(t, height, step_scale=1.0):
-    """Transfer load before each swing and close the stance on step four."""
+def schedule(t, height, step_scale=1.0, steps=4):
+    """Transfer load before each swing and close the stance on the final step."""
     shift = 0.0
     advance = np.zeros(2)
     lift = np.zeros(2)
-    for k in range(4):
+    for k in range(steps):
         a = t - 1 - k * 4.5
         side = k % 2
         shift += (-1) ** side * (smooth(a / 3.1) - smooth((a - 4.5) / 3.1))
@@ -31,7 +34,7 @@ def schedule(t, height, step_scale=1.0):
             0.028
             * height
             * step_scale
-            * (1 if k in (0, 3) else 2)
+            * (1 if k in (0, steps - 1) else 2)
             * smooth((a - 3.2) / 1.2)
         )
     return shift, advance, lift
@@ -40,6 +43,8 @@ def schedule(t, height, step_scale=1.0):
 class Walker:
     def __init__(self, robot, seed, kp=8.0, kd=0.35):
         self.kp, self.kd = kp, kd
+        self.steps = 4
+        self.heading_gain = 0.0
         self.crouch = 0.009
         self.robot = robot
         m, d = robot.model, robot.data
@@ -53,6 +58,7 @@ class Walker:
         self.height = d.qpos[2]
         self.feet = d.xpos[robot.foot_ids].copy()
         self.orientation = d.xquat[robot.foot_ids].copy()
+        self.initial_orientation = self.orientation.copy()
         self.com = d.subtree_com[1].copy()
         self.weight = m.body_mass.sum() * 9.81
         self.ik = mj.MjData(m)
@@ -108,9 +114,18 @@ class Walker:
         r = self.robot
         m, d = r.model, r.data
         t = tick * 0.002
-        shift, advance, lift = schedule(t, self.height, step_scale)
+        shift, advance, lift = schedule(t, self.height, step_scale, self.steps)
         lateral = (self.feet[1, 1] - self.com[1]) * shift
         if tick % 5 == 0:
+            if self.heading_gain:
+                # Counter yaw drift with bounded world-frame foot targets.
+                yaw = np.arctan2(d.xmat[1, 3], d.xmat[1, 0])
+                angle = np.clip(-self.heading_gain * yaw, -0.2, 0.2)
+                rotation = np.array([np.cos(angle / 2), 0.0, 0.0, np.sin(angle / 2)])
+                for side in range(2):
+                    mj.mju_mulQuat(
+                        self.orientation[side], rotation, self.initial_orientation[side]
+                    )
             self.error = (
                 d.subtree_com[1, 1]
                 - d.xpos[r.foot_ids, 1].mean()
@@ -216,8 +231,20 @@ def observe(walker, *, include_slip=False):
     return row
 
 
-def evaluate(rows, weight, height):
-    data = np.array(rows)
+def evaluate(rows, weight, height, steps=4):
+    data = np.asarray(rows, dtype=float)
+    if (
+        data.ndim != 2
+        or data.shape[1] != len(TRACE_FIELDS)
+        or not len(data)
+        or not np.isfinite(data).all()
+        or not np.isfinite([weight, height]).all()
+        or min(weight, height) <= 0
+        or not np.allclose(
+            data[:, 0], np.arange(1, len(data) + 1) * 0.002, rtol=0, atol=1e-7
+        )
+    ):
+        raise ValueError("Invalid or discontinuous walking trace")
     events = []
     for j in range(2):
         airborne = (data[:, 7 + j] < 1) & (data[:, 8 - j] > 0.8 * weight)
@@ -236,15 +263,20 @@ def evaluate(rows, weight, height):
     events.sort()
     last = data[-500:]
     distance = float(last[:, 1].mean() - data[0, 1])
+    first_violation = np.flatnonzero((data[:, 10] >= 5) | (data[:, 11] != 0))
     checks = {
-        "alternating_steps": [e[1] for e in events] == [0, 1, 0, 1],
-        "complete": len(data) == 12500,
-        "forward": bool(distance > 0.04 * height),
+        "alternating_steps": [e[1] for e in events] == [0, 1] * (steps // 2),
+        "complete": len(data) == 3500 + 2250 * steps,
+        "forward": bool(distance > 0.04 * height * (steps - 1) / 3),
         "upright": bool(data[:, 10].max() < 5 and not data[:, 11].any()),
-        "stopped": bool(last[:, 9].max() < 0.02 and last[:, 7:9].min() > 0.2 * weight),
+        "stopped": len(last) == 500
+        and bool(last[:, 9].max() < 0.02 and last[:, 7:9].min() > 0.2 * weight),
     }
     return {
         "passed": all(checks.values()),
+        "first_upright_failure_s": float(data[first_violation[0], 0])
+        if len(first_violation)
+        else None,
         "checks": checks,
         "steps": events,
         "distance_m": distance,
@@ -256,7 +288,9 @@ def evaluate(rows, weight, height):
 def load_profile(profile):
     """Read one walking profile with model paths relative to its YAML file."""
     path = (
-        PROFILES / (str(profile) + ".yaml") if str(profile) in MODELS else Path(profile)
+        PROFILES / (str(profile) + ".yaml")
+        if str(profile) in BUILTIN_PROFILES
+        else Path(profile)
     )
     config = yaml.load(path.read_text(), Loader=UniqueLoader)
     required = {"model", "feet", "seed"}
@@ -290,44 +324,78 @@ def load_profile(profile):
     return source, config
 
 
-def run(profile, backend, out):
+def run(profile, backend, out, *, steps=4, heading_gain=0.0):
     source, config = load_profile(profile)
-    return run_config(source, config, backend, out)
+    return run_config(
+        source, config, backend, out, steps=steps, heading_gain=heading_gain
+    )
 
 
-def run_config(source, config, backend, out):
+def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
     """Run a validated configuration, including one prepared in memory."""
+    if type(steps) is not int or steps % 2 or not 2 <= steps <= 100:
+        raise ValueError("steps must be an even integer from 2 to 100")
+    if not 0 <= heading_gain <= 1:
+        raise ValueError("heading gain must be between 0 and 1")
     rows = []
-    with TopologyRobot(
-        source,
-        backend=backend,
-        feet=config["feet"],
-        torque_limit=config.get("torque_limit", 5.0),
-    ) as robot:
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise FileExistsError(f"Choose an empty output directory: {out}")
+    with (
+        (out / "trace.csv").open("x", newline="") as stream,
+        TopologyRobot(
+            source,
+            backend=backend,
+            feet=config["feet"],
+            torque_limit=config.get("torque_limit", 5.0),
+        ) as robot,
+    ):
         walker = Walker(
             robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
         )
         walker.crouch = config.get("crouch", 0.009)
-        for tick in range(12500):
+        walker.steps = steps
+        walker.heading_gain = heading_gain
+        writer = csv.writer(stream)
+        writer.writerow(TRACE_FIELDS)
+        for tick in range(3500 + 2250 * steps):
             walker.step(tick)
             rows.append(observe(walker))
+            writer.writerow(rows[-1])
+            if not np.isfinite(rows[-1]).all():
+                raise ValueError(f"Non-finite measurement at tick {tick}")
             if rows[-1][10] > 15:
                 break
-        report = evaluate(rows, walker.weight, walker.height)
+        report = evaluate(rows, walker.weight, walker.height, steps)
         report.update(
             robot.metadata(),
             backend=backend,
             profile=config,
+            requested_steps=steps,
+            heading_gain=heading_gain,
+            simulated_s=len(rows) * 0.002,
+            final_lateral_m=float(rows[-1][2] - rows[0][2]),
+            peak_lateral_m=float(max(abs(row[2] - rows[0][2]) for row in rows)),
             samples=len(rows),
             mujoco=mj.__version__,
             multiccd=False,
+            python=platform.python_version(),
+            platform=platform.platform(),
+            numpy=np.__version__,
+            timestep_s=robot.model.opt.timestep,
+            initial_height_m=walker.height,
+            weight_N=walker.weight,
+            kp=walker.kp,
+            kd=walker.kd,
+            mesh_sha256={
+                str(path.relative_to(robot.path.parent)): hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest()
+                for path in sorted(robot.path.parent.rglob("*"))
+                if path.suffix.lower() in {".stl", ".obj", ".dae", ".ply"}
+            },
         )
-    out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    with (out / "trace.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(TRACE_FIELDS)
-        writer.writerows(rows)
     (out / "summary.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
