@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Added continuous portable walking for even step counts from 2 to 100 and a named Berkeley Lite endurance profile.
+- Added independent trace auditing, first failure and stop times, solver settings, and partial trial summaries. New runs require empty output directories.
+- Published three 50-step repetitions for OP3 and Lite on both backends and G1 in direct MuJoCo. Included six original Lite controls and automated checks for stale documentation.
+- Added packaged endurance checks on main and a scheduled full matrix with a pinned G1 checkout.
+
 ## 1.2.0
 
 - Added `hpc sweep` for 28 hardware-free walking trials on OP3 and Berkeley Humanoid Lite with direct MuJoCo and virtual CAN.

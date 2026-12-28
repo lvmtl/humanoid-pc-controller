@@ -5,22 +5,22 @@ The same controller plans up to 100 alternating steps in one simulation. It tran
 ## Results
 
 <!-- endurance:start -->
-**15/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls.
+**15/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls. Peak tilt is the maximum across the three runs. Failure and stop times show the earliest occurrence.
 
-| Profile | Backend | Steps in each run | Peak tilt (°) | Passed |
-| --- | --- | --- | ---: | ---: |
-| OP3 | mujoco | 50, 50, 50 | 0.145 | 3/3 |
-| OP3 | virtual_can | 50, 50, 50 | 0.145 | 3/3 |
-| Lite candidate | mujoco | 50, 50, 50 | 2.207 | 3/3 |
-| Lite candidate | virtual_can | 50, 50, 50 | 2.217 | 3/3 |
-| G1 | mujoco | 50, 50, 50 | 2.198 | 3/3 |
-| Lite original | mujoco | 13, 13, 13 | 15.024 | 0/3 |
-| Lite original | virtual_can | 11, 11, 11 | 15.033 | 0/3 |
+| Profile | Backend | Steps in each run | Peak tilt (°) | First failure (s) | Stop (s) | Passed |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| OP3 | mujoco | 50, 50, 50 | 0.145 | — | — | 3/3 |
+| OP3 | virtual_can | 50, 50, 50 | 0.145 | — | — | 3/3 |
+| Lite candidate | mujoco | 50, 50, 50 | 2.207 | — | — | 3/3 |
+| Lite candidate | virtual_can | 50, 50, 50 | 2.217 | — | — | 3/3 |
+| G1 | mujoco | 50, 50, 50 | 2.198 | — | — | 3/3 |
+| Lite original | mujoco | 13, 13, 13 | 15.024 | 63.498 | 64.174 | 0/3 |
+| Lite original | virtual_can | 11, 11, 11 | 15.033 | 55.394 | 56.054 | 0/3 |
 <!-- endurance:end -->
 
 The [audited manifest](benchmarks/endurance-v13.json) records all 21 trials, their source revision, model and mesh hashes, gains, measured events, checks and trace digests. The five nominal combinations use zero heading feedback. Each successful run recorded 116,000 samples. Repetitions check reproducibility under fixed conditions. The [28-case disturbance suite](robustness.md) uses the original gains.
 
-The simulation ran at commit `8f1e228`. The independent CSV audit and the updated scorer at `248756e` reproduced all 21 verdicts and measured sequences. The original Lite runs stopped above 15° at 64.174 s in direct MuJoCo and 56.054 s on virtual CAN. All three repetitions on each backend reproduced the earlier step counts.
+The simulation ran at commit `95e0bc8` with a clean working tree. The independent CSV audit at `00687a0` reproduced all 21 verdicts and measured sequences. The original Lite runs stopped above 15° at 64.174 s in direct MuJoCo and 56.054 s on virtual CAN. All three repetitions on each backend reproduced the earlier step counts. Each of the seven combinations produced identical CSV hashes across its three repetitions. The original Lite profile remains the default for the four-step benchmark.
 
 The 28-case regression comparison matched the v1.2.0 reference with 22 passes and six early stops. The comparison allowed the revised simulation and measurement code after review and found zero regressions. The six stops occurred on Lite under the left push and both torque delays on each backend.
 
@@ -35,12 +35,14 @@ for i in 1 2 3; do
   python examples/endurance.py --g1 runs/g1-input/profile.yaml --out runs/endurance/$i
 done
 for i in 4 5 6; do
-  python examples/endurance.py --baseline --out runs/endurance/$i
+  python examples/endurance.py --baseline --out runs/endurance/$i || test "$?" = 1
 done
 python examples/audit_endurance.py runs/endurance > runs/audited.json
 ```
 
-The matrix runs both packaged robots through direct MuJoCo and virtual CAN. G1 uses direct MuJoCo. Omit `--g1` to run just the packaged models. Each directory contains a 500 Hz trace and a summary. The matrix also writes `matrix.json` and exits with status 1 if any trial fails. Use a fresh directory for each comparison. The original Lite controls use only the two Lite backends and return status 1 on failure. The audit reads the CSV files independently and checks the event sequence, verdict and sample count against each summary.
+The matrix runs both packaged robots through direct MuJoCo and virtual CAN. G1 uses direct MuJoCo. Omit `--g1` to run just the packaged models. Each directory contains a 500 Hz trace and a summary. The matrix also writes `matrix.json` and exits with status 1 if any trial fails. Use a fresh directory for each comparison. The original Lite controls use only the two Lite backends and return status 1 on failure. The audit reads the CSV files independently and checks the event sequence, travel, timing, verdict and sample count against each summary. To verify the exact published traces, add `--check docs/benchmarks/endurance-v13.json` to the audit command. Use a fresh root for `--repeat 3` to run three batches in separate processes.
+
+Each summary records the resolved gains, simulator and dependency versions, model and mesh hashes, solver settings and requested step count. A trial that crosses 15° records `STOPPED`. A completed trial that misses a check records `FAIL`. Invalid inputs and runtime exceptions are recorded as `INVALID` and `ERROR`. The batch continues with independent cases and preserves any partial trace. A keyboard interrupt records `INTERRUPTED` before exiting.
 
 ## Reading the results
 

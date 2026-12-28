@@ -27,17 +27,17 @@ Open `runs/op3/report.md` to see the model checks, balance result and four measu
 ## Walk for 50 steps
 
 <!-- endurance:start -->
-**15/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls.
+**15/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls. Peak tilt is the maximum across the three runs. Failure and stop times show the earliest occurrence.
 
-| Profile | Backend | Steps in each run | Peak tilt (°) | Passed |
-| --- | --- | --- | ---: | ---: |
-| OP3 | mujoco | 50, 50, 50 | 0.145 | 3/3 |
-| OP3 | virtual_can | 50, 50, 50 | 0.145 | 3/3 |
-| Lite candidate | mujoco | 50, 50, 50 | 2.207 | 3/3 |
-| Lite candidate | virtual_can | 50, 50, 50 | 2.217 | 3/3 |
-| G1 | mujoco | 50, 50, 50 | 2.198 | 3/3 |
-| Lite original | mujoco | 13, 13, 13 | 15.024 | 0/3 |
-| Lite original | virtual_can | 11, 11, 11 | 15.033 | 0/3 |
+| Profile | Backend | Steps in each run | Peak tilt (°) | First failure (s) | Stop (s) | Passed |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| OP3 | mujoco | 50, 50, 50 | 0.145 | — | — | 3/3 |
+| OP3 | virtual_can | 50, 50, 50 | 0.145 | — | — | 3/3 |
+| Lite candidate | mujoco | 50, 50, 50 | 2.207 | — | — | 3/3 |
+| Lite candidate | virtual_can | 50, 50, 50 | 2.217 | — | — | 3/3 |
+| G1 | mujoco | 50, 50, 50 | 2.198 | — | — | 3/3 |
+| Lite original | mujoco | 13, 13, 13 | 15.024 | 63.498 | 64.174 | 0/3 |
+| Lite original | virtual_can | 11, 11, 11 | 15.033 | 55.394 | 56.054 | 0/3 |
 <!-- endurance:end -->
 
 Run `hpc portable-walk berkeley-lite-endurance --steps 50 --out runs/lite-50` to reproduce the candidate trial. The [endurance report](docs/endurance.md) includes the failed trials, acceptance rules and reproduction commands.
@@ -83,7 +83,7 @@ hpc sweep --jobs 2 --out runs/candidate
 hpc compare-runs runs/baseline runs/candidate --out runs/diff
 ```
 
-Open `runs/diff/report.md` for the differences. [Read the protocol and thresholds](docs/robustness.md) · [Download the traces](https://github.com/lvmtl/humanoid-pc-controller/releases/tag/v1.2.0)
+Open `runs/diff/report.md` for the differences. [Read the protocol and thresholds](docs/robustness.md) · [Reference manifest](docs/benchmarks/walk-v1.json)
 
 ## Compare robots
 

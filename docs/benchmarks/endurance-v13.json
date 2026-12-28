@@ -1,6 +1,6 @@
 {
-  "simulation_revision": "8f1e2282ef7e5216e3d3dd024bd1b9a965059a2f",
-  "audit_revision": "248756e413364b5ac559032bc9e8417678645fd6",
+  "simulation_revision": "95e0bc82addc85b27a057d56e53f06336fe0a3f8",
+  "audit_revision": "00687a0dc79633d9a7c3e604f8f93d9477a6982d",
   "g1_revision": "0b8773ab17a2472e819ac366cd9f73d4df352435",
   "trials": [
     {
@@ -8,6 +8,8 @@
       "backend": "mujoco",
       "profile_id": "op3",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -299,6 +301,21 @@
       "mass_kg": 3.1474699999999998,
       "bodies": 21,
       "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "op3",
         "feet": [
@@ -363,6 +380,8 @@
       "backend": "virtual_can",
       "profile_id": "op3",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -654,6 +673,21 @@
       "mass_kg": 3.1474699999999998,
       "bodies": 21,
       "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "op3",
         "feet": [
@@ -718,6 +752,8 @@
       "backend": "mujoco",
       "profile_id": "berkeley-lite-endurance",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -1021,6 +1057,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -1059,6 +1110,8 @@
       "backend": "virtual_can",
       "profile_id": "berkeley-lite-endurance",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -1362,6 +1415,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -1400,6 +1468,8 @@
       "backend": "mujoco",
       "profile_id": "runs/g1-input/profile.yaml",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -1700,6 +1770,21 @@
       "mass_kg": 33.341142000000005,
       "bodies": 30,
       "source_sha256": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+      "status": "PASS",
+      "torque_limit": 60,
+      "crouch": 0.025,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "menagerie/unitree_g1/g1.xml",
         "feet": [
@@ -1792,6 +1877,8 @@
       "backend": "mujoco",
       "profile_id": "op3",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -2083,6 +2170,21 @@
       "mass_kg": 3.1474699999999998,
       "bodies": 21,
       "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "op3",
         "feet": [
@@ -2147,6 +2249,8 @@
       "backend": "virtual_can",
       "profile_id": "op3",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -2438,6 +2542,21 @@
       "mass_kg": 3.1474699999999998,
       "bodies": 21,
       "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "op3",
         "feet": [
@@ -2502,6 +2621,8 @@
       "backend": "mujoco",
       "profile_id": "berkeley-lite-endurance",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -2805,6 +2926,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -2843,6 +2979,8 @@
       "backend": "virtual_can",
       "profile_id": "berkeley-lite-endurance",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -3146,6 +3284,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -3184,6 +3337,8 @@
       "backend": "mujoco",
       "profile_id": "runs/g1-input/profile.yaml",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -3484,6 +3639,21 @@
       "mass_kg": 33.341142000000005,
       "bodies": 30,
       "source_sha256": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+      "status": "PASS",
+      "torque_limit": 60,
+      "crouch": 0.025,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "menagerie/unitree_g1/g1.xml",
         "feet": [
@@ -3576,6 +3746,8 @@
       "backend": "mujoco",
       "profile_id": "op3",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -3867,6 +4039,21 @@
       "mass_kg": 3.1474699999999998,
       "bodies": 21,
       "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "op3",
         "feet": [
@@ -3931,6 +4118,8 @@
       "backend": "virtual_can",
       "profile_id": "op3",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -4222,6 +4411,21 @@
       "mass_kg": 3.1474699999999998,
       "bodies": 21,
       "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "op3",
         "feet": [
@@ -4286,6 +4490,8 @@
       "backend": "mujoco",
       "profile_id": "berkeley-lite-endurance",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -4589,6 +4795,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -4627,6 +4848,8 @@
       "backend": "virtual_can",
       "profile_id": "berkeley-lite-endurance",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -4930,6 +5153,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "PASS",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -4968,6 +5206,8 @@
       "backend": "mujoco",
       "profile_id": "runs/g1-input/profile.yaml",
       "passed": true,
+      "first_failure_s": null,
+      "stop_reason": null,
       "first_upright_failure_s": null,
       "checks": {
         "alternating_steps": true,
@@ -5268,6 +5508,21 @@
       "mass_kg": 33.341142000000005,
       "bodies": 30,
       "source_sha256": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+      "status": "PASS",
+      "torque_limit": 60,
+      "crouch": 0.025,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "menagerie/unitree_g1/g1.xml",
         "feet": [
@@ -5360,6 +5615,8 @@
       "backend": "mujoco",
       "profile_id": "berkeley-lite",
       "passed": false,
+      "first_failure_s": 63.49800000003164,
+      "stop_reason": "tilt",
       "first_upright_failure_s": 63.49800000003164,
       "checks": {
         "alternating_steps": false,
@@ -5478,6 +5735,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "STOPPED",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -5514,6 +5786,8 @@
       "backend": "virtual_can",
       "profile_id": "berkeley-lite",
       "passed": false,
+      "first_failure_s": 55.394000000021734,
+      "stop_reason": "tilt",
       "first_upright_failure_s": 55.394000000021734,
       "checks": {
         "alternating_steps": false,
@@ -5622,6 +5896,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "STOPPED",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -5658,6 +5947,8 @@
       "backend": "mujoco",
       "profile_id": "berkeley-lite",
       "passed": false,
+      "first_failure_s": 63.49800000003164,
+      "stop_reason": "tilt",
       "first_upright_failure_s": 63.49800000003164,
       "checks": {
         "alternating_steps": false,
@@ -5776,6 +6067,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "STOPPED",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -5812,6 +6118,8 @@
       "backend": "virtual_can",
       "profile_id": "berkeley-lite",
       "passed": false,
+      "first_failure_s": 55.394000000021734,
+      "stop_reason": "tilt",
       "first_upright_failure_s": 55.394000000021734,
       "checks": {
         "alternating_steps": false,
@@ -5920,6 +6228,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "STOPPED",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -5956,6 +6279,8 @@
       "backend": "mujoco",
       "profile_id": "berkeley-lite",
       "passed": false,
+      "first_failure_s": 63.49800000003164,
+      "stop_reason": "tilt",
       "first_upright_failure_s": 63.49800000003164,
       "checks": {
         "alternating_steps": false,
@@ -6074,6 +6399,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "STOPPED",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -6110,6 +6450,8 @@
       "backend": "virtual_can",
       "profile_id": "berkeley-lite",
       "passed": false,
+      "first_failure_s": 55.394000000021734,
+      "stop_reason": "tilt",
       "first_upright_failure_s": 55.394000000021734,
       "checks": {
         "alternating_steps": false,
@@ -6218,6 +6560,21 @@
       "mass_kg": 27.764592003,
       "bodies": 33,
       "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "status": "STOPPED",
+      "torque_limit": 5.0,
+      "crouch": 0.009,
+      "contact": {
+        "solver": 2,
+        "cone": 0,
+        "iterations": 100,
+        "disableflags": 524288,
+        "enableflags": 0,
+        "floor_friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
       "profile": {
         "model": "berkeley-lite",
         "feet": [
@@ -6249,5 +6606,6 @@
       "batch": "6",
       "trace_sha256": "911428b2f05d59a3c7421aea9379f7414f3d89664d7c8dddb623ccd52681639e"
     }
-  ]
+  ],
+  "working_tree": "clean"
 }

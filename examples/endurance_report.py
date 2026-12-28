@@ -20,8 +20,8 @@ CASES = [
 def render(data):
     trials = data["trials"]
     table = [
-        "| Profile | Backend | Steps in each run | Peak tilt (°) | Passed |",
-        "| --- | --- | --- | ---: | ---: |",
+        "| Profile | Backend | Steps in each run | Peak tilt (°) | First failure (s) | Stop (s) | Passed |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     passed = 0
     for label, profile, backend in CASES:
@@ -37,15 +37,36 @@ def render(data):
             row["requested_steps"] != 50 or row["heading_gain"] != 0 for row in rows
         ):
             raise ValueError("Expected 50 steps and zero heading gain")
+        for row in rows:
+            if (
+                row["passed"] != all(row["checks"].values())
+                or row["checks"]["complete"] != (row["samples"] == 116000)
+                or (row["passed"] and len(row["steps"]) != 50)
+            ):
+                raise ValueError(f"Inconsistent verdict for {label} {backend}")
         count = sum(row["passed"] for row in rows)
         if label != "Lite original":
             passed += count
         steps = ", ".join(str(len(row["steps"])) for row in rows)
         peak = max(row["peak_tilt_deg"] for row in rows)
-        table.append(f"| {label} | {backend} | {steps} | {peak:.3f} | {count}/3 |")
+        failures = [
+            row.get("first_failure_s", row["first_upright_failure_s"])
+            for row in rows
+            if not row["passed"]
+        ]
+        stops = [
+            row["simulated_s"]
+            for row in rows
+            if row.get("stop_reason") or not row["checks"]["complete"]
+        ]
+        first = f"{min(failures):.3f}" if failures else "—"
+        stop = f"{min(stops):.3f}" if stops else "—"
+        table.append(
+            f"| {label} | {backend} | {steps} | {peak:.3f} | {first} | {stop} | {count}/3 |"
+        )
     if len(trials) != 21:
         raise ValueError("Unexpected trial count")
-    intro = f"**{passed}/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls."
+    intro = f"**{passed}/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls. Peak tilt is the maximum across the three runs. Failure and stop times show the earliest occurrence."
     return intro + "\n\n" + "\n".join(table)
 
 

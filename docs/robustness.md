@@ -4,7 +4,7 @@ How much does a controller change affect the same robot under the same condition
 
 ## Run the reference experiment
 
-Follow the [installation guide](../README.md#quick-start). The [reference manifest](benchmarks/walk-v1.json) uses MuJoCo 4.2.0. To reproduce the published version in a clean Python 3.13 environment, check out the v1.2.0 tag and run these commands from the repository root.
+Follow the [installation guide](../README.md#quick-start). The [reference manifest](benchmarks/walk-v1.json) uses MuJoCo 4.2.0. To reproduce the published version in a clean Python 3.13 environment, check out revision `6ef259e` on the `release/v1.2.0` branch and run these commands from the repository root.
 
 ```sh
 python -m pip install . "mujoco==4.2.0" "numpy==2.5.5"
@@ -12,6 +12,8 @@ hpc sweep --suite walk-v1 --revision v1.2.0 --jobs 2 --out runs/reference
 python examples/verify_sweep.py runs/reference
 hpc compare-runs docs/benchmarks/walk-v1.json runs/reference --out runs/reproduction
 ```
+
+On v1.3, use `python examples/verify_sweep.py runs/reference --compare runs/reproduction` in place of the last two commands. This comparison allows the reviewed change that selects the portable trace columns for scoring and checks the original fixture, model and profile fingerprints.
 
 The two workers own independent MuJoCo sessions. The default is one process. Output order is stable. Use a new or empty directory for each command. To try one short experiment from any directory, run
 
@@ -43,7 +45,7 @@ A FIFO holds clipped joint torques before gearbox conversion or CAN quantization
 
 ## Reference observations
 
-Local Apple Silicon, Python 3.13.15, NumPy 2.5.5 and MuJoCo 4.2.0. The [release download](https://github.com/lvmtl/humanoid-pc-controller/releases/tag/v1.2.0) includes the traces. Both backends gave the same pass/fail pattern.
+Local Apple Silicon, Python 3.13.15, NumPy 2.5.5 and MuJoCo 4.2.0. Use the commands above to regenerate the traces. Both backends gave the same pass/fail pattern.
 
 | Case | OP3 direct | OP3 virtual CAN | Berkeley Lite direct | Berkeley Lite virtual CAN |
 | --- | --- | --- | --- | --- |
