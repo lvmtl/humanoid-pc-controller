@@ -192,7 +192,7 @@ def test_audit_rejects_corruption(tmp_path):
     lines = trace.read_text().splitlines()
     trace.write_text("\n".join(lines[:-1]))
     with pytest.raises(ValueError, match="Truncated"):
-        audit(trace, report)
+        audit(trace, {**report, "samples": 7999, "simulated_s": 7999 * 0.002})
     trace.write_text("\n".join(lines).replace("left_N", "right_N"))
     with pytest.raises(ValueError, match="columns"):
         audit(trace, report)

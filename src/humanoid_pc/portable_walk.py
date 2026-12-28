@@ -335,9 +335,7 @@ def load_profile(profile):
         not isinstance(config["model"], str)
         or not config["model"].strip()
         or not isinstance(config["feet"], list)
-        or len(config["feet"]) != 2
         or not all(isinstance(n, str) and n.strip() for n in config["feet"])
-        or config["feet"][0] == config["feet"][1]
         or not isinstance(config["seed"], dict)
         or not all(isinstance(name, str) for name in config["seed"])
     ):
@@ -412,14 +410,15 @@ def _save(out, report):
 
 
 def _simulate(stream, rows, source, config, backend, steps, heading_gain):
+    feet = config["feet"]
+    if len(feet) != 2 or feet[0] == feet[1]:
+        raise ValueError("expected two different feet")
     with TopologyRobot(
         source,
         backend=backend,
         feet=config["feet"],
         torque_limit=config.get("torque_limit", 5.0),
     ) as robot:
-        if not robot.feet:
-            raise ValueError("expected two feet")
         walker = Walker(
             robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
         )
