@@ -26,7 +26,21 @@ Open `runs/op3/report.md` to see the model checks, balance result and four measu
 
 ## Walk for 50 steps
 
-Run `hpc portable-walk op3 --steps 50 --out runs/op3-50` to test continuous walking for 232 simulated seconds. The same controller completed all 50 steps on OP3 and Unitree G1 in direct MuJoCo. Berkeley Humanoid Lite lost balance after 13 measured steps. The [endurance report](docs/endurance.md) includes the failed trials, acceptance rules and reproduction commands.
+<!-- endurance:start -->
+**15/15 nominal trials passed** in the 50-step simulation matrix. Each combination ran three times from a fresh process. Lite uses KP 4 and KD 0.25 in the candidate profile. The original gains (8, 0.35) are shown as controls.
+
+| Profile | Backend | Steps in each run | Peak tilt (°) | Passed |
+| --- | --- | --- | ---: | ---: |
+| OP3 | mujoco | 50, 50, 50 | 0.145 | 3/3 |
+| OP3 | virtual_can | 50, 50, 50 | 0.145 | 3/3 |
+| Lite candidate | mujoco | 50, 50, 50 | 2.207 | 3/3 |
+| Lite candidate | virtual_can | 50, 50, 50 | 2.217 | 3/3 |
+| G1 | mujoco | 50, 50, 50 | 2.198 | 3/3 |
+| Lite original | mujoco | 13, 13, 13 | 15.024 | 0/3 |
+| Lite original | virtual_can | 11, 11, 11 | 15.033 | 0/3 |
+<!-- endurance:end -->
+
+Run `hpc portable-walk berkeley-lite-endurance --steps 50 --out runs/lite-50` to reproduce the candidate trial. The [endurance report](docs/endurance.md) includes the failed trials, acceptance rules and reproduction commands.
 
 ## Inspect your own model
 
@@ -193,7 +207,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 ## Scope and limitations
 
-- The portable walking trial covers four slow steps on level ground. The longer walking and navigation demos use Finch. Physical locomotion requires further work.
+- Portable walking defaults to four slow steps on level ground and accepts even step counts from 2 to 100. Physical locomotion requires further work.
 - Virtual CAN models frame exchange and ideal transmissions. Physical bus timing, arbitration, electrical faults and gearbox dynamics require separate validation.
 - Live navigation uses known simulated obstacle positions and velocities. It does not include camera or lidar perception, SLAM or general global path planning. Xbox behavior is tested with simulated inputs.
 - The Linux SocketCAN bench supports single-motor feedback diagnostics and software zero calibration. Hardware operation requires independent validation. Simulation stop maintains balance torque and provides no physical emergency power cutoff.
