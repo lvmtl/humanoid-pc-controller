@@ -94,13 +94,14 @@ def run(robot, steps, out, viewer=False):
 def main():
     parser = argparse.ArgumentParser(prog="hpc")
     commands = parser.add_subparsers(dest="cmd", required=True)
-    from . import benchmark, inspect_cli, mission, topology_report
+    from . import benchmark, inspect_cli, mission, sweep, topology_report
 
     cli.register(commands)
     mission.register(commands)
     benchmark.register(commands)
     topology_report.register(commands)
     inspect_cli.register(commands)
+    sweep.register(commands)
     portable = commands.add_parser(
         "portable-walk", help="Run a four-step walking trial on a biped profile"
     )
@@ -176,6 +177,8 @@ def main():
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd in ("sweep", "compare-runs"):
+            return sweep.execute(args)
         if args.cmd == "inspect":
             return inspect_cli.execute(args)
         if args.cmd == "portable-walk":

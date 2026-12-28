@@ -16,6 +16,10 @@ from .robot import UniqueLoader
 DEFAULT_MAP = Path(__file__).with_name("assets") / "finch_can.yaml"
 
 
+class FeedbackRangeError(RuntimeError):
+    """The plant advanced but the endpoint cannot encode the observed motion."""
+
+
 class Drive(MotorEmulator):
     """A torque-mode endpoint. All rotors integrate together in MuJoCo."""
 
@@ -86,6 +90,15 @@ class Network:
                 continue
             if fault == "overcurrent":
                 drive.status = 10
+            p = drive.profile
+            for value, bound, unit in (
+                (drive.position, p.p_max, "rad"),
+                (drive.velocity, p.v_max, "rad/s"),
+            ):
+                if math.isfinite(value) and abs(value) > bound:
+                    raise FeedbackRangeError(
+                        f"{p.joint}: motor feedback {value:.4f} {unit} exceeds ±{bound:g} {unit}"
+                    )
             drive.publish()
             if fault == "duplicate":
                 drive.publish()
@@ -213,6 +226,9 @@ class MotorManager:
             self.q, self.dq = np.array([batch[n] for n in self.names]).T
             self.ticks += 1
             return commands
+        except FeedbackRangeError:
+            self.stop(fault=True)
+            raise
         except (ValueError, RuntimeError, OSError) as exc:
             self.stop(fault=True)
             raise RuntimeError(f"virtual CAN: {exc}") from exc

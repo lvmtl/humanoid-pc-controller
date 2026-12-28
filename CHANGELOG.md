@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Added `hpc sweep` for 28 hardware-free walking trials on OP3 and Berkeley Humanoid Lite with direct MuJoCo and virtual CAN.
+- Added step-length changes, timed lateral pushes and zero-initialized command delays. Reports retain partial traces and identify feedback limit trips.
+- Added `hpc compare-runs` for matched controller revisions, regression exit codes and explicit handling of incompatible inputs.
+- Published a reference manifest, trace verification and repeatability scripts, and scheduled cross-platform benchmark checks.
+
 ## 1.1.0
 
 - Added `hpc inspect` and a Python API for URDF, MJCF and walking profile diagnostics. Reports include suggested repairs, per-joint drive ranges and separate support and walking results.

@@ -4,9 +4,9 @@
 [![Version](https://img.shields.io/github/v/tag/lvmtl/humanoid-pc-controller?sort=semver)](https://github.com/lvmtl/humanoid-pc-controller/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Check a humanoid URDF or MJCF before you tune a controller.** Find the joint or foot that blocks simulation, generate a walking profile and test balance in MuJoCo. Compare direct control with virtual CAN on a laptop, without robot hardware.
+**Check a humanoid URDF or MJCF before you tune a controller.** Find the joint or foot that blocks simulation, generate a walking profile and test balance in MuJoCo. Compare controller revisions under the same step changes, pushes and delays on a laptop. No robot hardware is required.
 
-[Quick start](#quick-start) · [Diagnose a model](docs/inspection.md) · [Compare robots](#compare-robots) · [Port a controller](docs/portable-walk.md) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Diagnose a model](docs/inspection.md) · [Stress-test walking](#stress-test-a-controller) · [Compare robots](#compare-robots) · [Port a controller](docs/portable-walk.md) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -41,6 +41,31 @@ A wrong foot name produces a specific suggestion before the simulation starts.
 ```
 
 [Reproduce and fix this error](docs/inspection.md#fix-a-typo-and-run-again) · [Check an external G1 model](docs/inspection.md#a-real-failure-on-unitree-g1) · [Use inspection in Python](docs/inspection.md#use-in-scripts)
+
+## Stress-test a controller
+
+Does a controller still work when commands arrive 2 ms late? Run the same seven experiments on two robots through direct MuJoCo and virtual CAN.
+
+```sh
+hpc sweep --suite walk-v1 --jobs 2 --out runs/baseline
+python examples/verify_sweep.py runs/baseline
+```
+
+| Robot | Baseline and step length | Lateral pushes | Delayed torque | Total passed |
+| --- | ---: | ---: | ---: | ---: |
+| ROBOTIS OP3 | 6/6 | 4/4 | 4/4 | 14/14 |
+| Berkeley Humanoid Lite | 6/6 | 2/4 | 0/4 | 8/14 |
+
+All four nominal trials passed on Apple Silicon with MuJoCo 4.2.0. The six interrupted trials are included in the [reference data](docs/benchmarks/walk-v1.json). These results describe the simulated controller and drive settings.
+
+After installing a changed controller, run the same suite again. The comparison identifies lost passes and metric regressions, including cases where both versions finish the walk.
+
+```sh
+hpc sweep --jobs 2 --out runs/candidate
+hpc compare-runs runs/baseline runs/candidate --out runs/diff
+```
+
+Open `runs/diff/report.md` for the differences. [Read the protocol and thresholds](docs/robustness.md) · [Download the traces](https://github.com/lvmtl/humanoid-pc-controller/releases/tag/v1.2.0)
 
 ## Compare robots
 
@@ -149,6 +174,7 @@ Reproduce individual trials with the [walking](docs/walking.md), [omnidirectiona
 
 | Task | Command | Guide |
 | --- | --- | --- |
+| Measure 28 cases and compare revisions | `hpc sweep` and `hpc compare-runs` | [Robustness benchmark](docs/robustness.md) |
 | Diagnose a biped and generate YAML | `hpc inspect op3 --write-profile runs/op3.yaml` | [Model inspection](docs/inspection.md) |
 | Import an open or custom URDF/MJCF | `hpc topology op3` | [Topology-independent adapter](docs/topology.md) |
 | Register and compare compatible bipeds | `hpc benchmark` | [Benchmark and adapter](docs/benchmark.md) |

@@ -1,0 +1,2255 @@
+{
+  "protocol": {
+    "name": "walk-v1",
+    "acceptance": "portable-walk-v1",
+    "multiccd": false,
+    "stop_tilt_deg": 15.0,
+    "load_threshold_bw": 0.2,
+    "dt_s": 0.002,
+    "ticks": 12500,
+    "push_start_tick": 2300,
+    "push_ticks": 50,
+    "push_axis": "world_y",
+    "delay_fill": "zero_torque",
+    "cases": {
+      "nominal": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "short": {
+        "step_scale": 0.75,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "long": {
+        "step_scale": 1.25,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "push-left": {
+        "step_scale": 1.0,
+        "push_bw": 0.025,
+        "delay_ticks": 0
+      },
+      "push-right": {
+        "step_scale": 1.0,
+        "push_bw": -0.025,
+        "delay_ticks": 0
+      },
+      "delay-2ms": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 1
+      },
+      "delay-6ms": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 3
+      }
+    }
+  },
+  "selection": {
+    "model": [
+      "op3",
+      "berkeley-lite"
+    ],
+    "backend": [
+      "mujoco",
+      "virtual_can"
+    ],
+    "case": [
+      "nominal",
+      "short",
+      "long",
+      "push-left",
+      "push-right",
+      "delay-2ms",
+      "delay-6ms"
+    ]
+  },
+  "environment": {
+    "python": "3.13.15",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "package": "1.2.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "controller": {
+    "revision": "v1.2.0",
+    "sha256": "fc19971297c7cbf13793d822ec2fffc0a4bc031dfc81d46b838217aa7255232e",
+    "kp_scale": 1.0
+  },
+  "fixture": {
+    "humanoid_pc.walk_suite": "d7c27f2673bf44499e858afe2098649b2dfb20dd42d7192dd20e7d2a9fdcb01c",
+    "humanoid_pc.topology": "4735858429814a0a430086d6e3ec710cd7e70073696454b8d855f937d4d157b3",
+    "humanoid_pc.virtual_can": "a18699767ac09b719bfb7c2eea4a56d9ea0d5e342df05fb2bb891dc1a478be6a",
+    "humanoid_pc.bench.damiao": "933a3cdb61bd0842b956d2470d1b3a61d6213fe57c5a176d8acbce53b48f8509",
+    "humanoid_pc.gait": "5be11494f4736257e46586d07bc9ed863901a7c177eb868b9d57a1506f8002fc"
+  },
+  "trials": [
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "nominal",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/nominal/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.347999999999743,
+          0,
+          0.0074655852677440356
+        ],
+        [
+          8.367999999999464,
+          1,
+          0.015614383779660037
+        ],
+        [
+          12.866000000000966,
+          0,
+          0.01575110144039345
+        ],
+        [
+          17.35400000000126,
+          1,
+          0.008016534012271741
+        ]
+      ],
+      "distance_m": 0.022412609743211537,
+      "peak_tilt_deg": 0.14515415616426441,
+      "final_speed_m_s": 1.2170917550035703e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.08000217648835102,
+      "travel_ratio": 0.9524068629565597,
+      "tracking_rmse_rad": 0.008983536342472263,
+      "support_drift_m": 0.0007356236348504143,
+      "foot_slip_m": 0.0008071724978997215,
+      "saturation_fraction": 0.00018,
+      "min_margin_rad": 2.578959923817173,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 9.273186457983684
+    },
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "short",
+      "settings": {
+        "step_scale": 0.75,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/short/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.349999999999743,
+          0,
+          0.0055120608397957495
+        ],
+        [
+          8.375999999999467,
+          1,
+          0.011728146430379883
+        ],
+        [
+          12.866000000000966,
+          0,
+          0.011873859962679222
+        ],
+        [
+          17.35600000000126,
+          1,
+          0.006065388858597176
+        ]
+      ],
+      "distance_m": 0.01657136370640599,
+      "peak_tilt_deg": 0.14487303473863777,
+      "final_speed_m_s": 1.2173292922481337e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.01764945,
+      "travel_in_heights": 0.05915175336928785,
+      "travel_ratio": 0.9389167201474262,
+      "tracking_rmse_rad": 0.009019951780422636,
+      "support_drift_m": 0.0007512615552537355,
+      "foot_slip_m": 0.0008225845962779518,
+      "saturation_fraction": 0.0002,
+      "min_margin_rad": 2.5789406491626004,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 9.550179083948024
+    },
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "long",
+      "settings": {
+        "step_scale": 1.25,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/long/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.347999999999743,
+          0,
+          0.00942326400859518
+        ],
+        [
+          8.365999999999463,
+          1,
+          0.01950265012674924
+        ],
+        [
+          12.864000000000965,
+          0,
+          0.01962643792489774
+        ],
+        [
+          17.346000000001265,
+          1,
+          0.009959962091014886
+        ]
+      ],
+      "distance_m": 0.028257972169889765,
+      "peak_tilt_deg": 0.14566469223066905,
+      "final_speed_m_s": 1.2173524315131549e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.02941575,
+      "travel_in_heights": 0.10086729312828757,
+      "travel_ratio": 0.9606408869360721,
+      "tracking_rmse_rad": 0.008957936476489169,
+      "support_drift_m": 0.0007315864757830517,
+      "foot_slip_m": 0.0008156822626275446,
+      "saturation_fraction": 0.000168,
+      "min_margin_rad": 2.5789800132753773,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 9.472057583974674
+    },
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "push-left",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/push-left/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.347999999999743,
+          0,
+          0.007670154751861672
+        ],
+        [
+          8.365999999999463,
+          1,
+          0.01563595367383467
+        ],
+        [
+          12.866000000000966,
+          0,
+          0.01575093630501943
+        ],
+        [
+          17.35400000000126,
+          1,
+          0.008016511657912818
+        ]
+      ],
+      "distance_m": 0.022446351512290026,
+      "peak_tilt_deg": 0.189787374312616,
+      "final_speed_m_s": 1.217483840624077e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.08012261828409789,
+      "travel_ratio": 0.9538406938583083,
+      "tracking_rmse_rad": 0.008983383022945095,
+      "support_drift_m": 0.0007402537500245301,
+      "foot_slip_m": 0.0008097895857936699,
+      "saturation_fraction": 0.00018,
+      "min_margin_rad": 2.578966966602941,
+      "push": {
+        "force_n": 0.7719170175,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9988595528510944
+        ]
+      },
+      "samples": 12500,
+      "elapsed_s": 9.199749416962732
+    },
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "push-right",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": -0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/push-right/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.347999999999743,
+          0,
+          0.007461812601518073
+        ],
+        [
+          8.367999999999464,
+          1,
+          0.015613613221511235
+        ],
+        [
+          12.866000000000966,
+          0,
+          0.015751053497213393
+        ],
+        [
+          17.35400000000126,
+          1,
+          0.00801657450094622
+        ]
+      ],
+      "distance_m": 0.022410180038380027,
+      "peak_tilt_deg": 0.20321891912112483,
+      "final_speed_m_s": 1.2171440915580423e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.07999350361727656,
+      "travel_ratio": 0.9523036144913876,
+      "tracking_rmse_rad": 0.008984238928113552,
+      "support_drift_m": 0.0007447101656613917,
+      "foot_slip_m": 0.0008143955824092055,
+      "saturation_fraction": 0.00018,
+      "min_margin_rad": 2.5782099728235495,
+      "push": {
+        "force_n": -0.7719170175,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9988595528510944
+        ]
+      },
+      "samples": 12500,
+      "elapsed_s": 10.078178958967328
+    },
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "delay-2ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 1
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/delay-2ms/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.355999999999742,
+          0,
+          0.007498897790077629
+        ],
+        [
+          8.367999999999464,
+          1,
+          0.015600603228427296
+        ],
+        [
+          12.866000000000966,
+          0,
+          0.01573446963788686
+        ],
+        [
+          17.35600000000126,
+          1,
+          0.00800342940083499
+        ]
+      ],
+      "distance_m": 0.0223694843021772,
+      "peak_tilt_deg": 0.16623946637459147,
+      "final_speed_m_s": 1.2100502507907548e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.07984823952231732,
+      "travel_ratio": 0.9505742800275871,
+      "tracking_rmse_rad": 0.009067035166228157,
+      "support_drift_m": 0.0007313061114103945,
+      "foot_slip_m": 0.000817706394178682,
+      "saturation_fraction": 0.000224,
+      "min_margin_rad": 2.578901792049005,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 10.097999874968082
+    },
+    {
+      "model": "op3",
+      "backend": "mujoco",
+      "case": "delay-6ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 3
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/mujoco/delay-6ms/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.363999999999741,
+          0,
+          0.007489429906808873
+        ],
+        [
+          8.371999999999465,
+          1,
+          0.015589641607324185
+        ],
+        [
+          12.872000000000968,
+          0,
+          0.015702273201105718
+        ],
+        [
+          17.362000000001256,
+          1,
+          0.007980714743363346
+        ]
+      ],
+      "distance_m": 0.022282363932722215,
+      "peak_tilt_deg": 0.2400794819813307,
+      "final_speed_m_s": 1.1555858200620449e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.07953726194082532,
+      "travel_ratio": 0.9468721659622062,
+      "tracking_rmse_rad": 0.009260780172910332,
+      "support_drift_m": 0.0007441158017634417,
+      "foot_slip_m": 0.0008543575971704521,
+      "saturation_fraction": 0.000332,
+      "min_margin_rad": 2.578784071095933,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 10.371194333012681
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "nominal",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/nominal/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.349999999999743,
+          0,
+          0.007447872266215481
+        ],
+        [
+          8.395999999999473,
+          1,
+          0.015871256111935236
+        ],
+        [
+          12.890000000000974,
+          0,
+          0.0157733120022601
+        ],
+        [
+          17.39000000000124,
+          1,
+          0.008172381614475636
+        ]
+      ],
+      "distance_m": 0.022472578389273263,
+      "peak_tilt_deg": 0.14341520800830398,
+      "final_speed_m_s": 3.075515077617122e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.08021623554978854,
+      "travel_ratio": 0.9549551851165303,
+      "tracking_rmse_rad": 0.00898745072654029,
+      "support_drift_m": 0.0007880602631820937,
+      "foot_slip_m": 0.0008602795182716231,
+      "saturation_fraction": 0.000176,
+      "min_margin_rad": 2.5786066378955477,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 20.182269541954156
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "short",
+      "settings": {
+        "step_scale": 0.75,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/short/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.349999999999743,
+          0,
+          0.0054590344490029336
+        ],
+        [
+          8.815999999999613,
+          1,
+          0.011904417527441749
+        ],
+        [
+          12.990000000001007,
+          0,
+          0.011847528176209248
+        ],
+        [
+          17.396000000001237,
+          1,
+          0.006177999144343051
+        ]
+      ],
+      "distance_m": 0.016564839885337235,
+      "peak_tilt_deg": 0.1453141104950579,
+      "final_speed_m_s": 3.067585374404043e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.01764945,
+      "travel_in_heights": 0.05912846648344542,
+      "travel_ratio": 0.9385470870388162,
+      "tracking_rmse_rad": 0.009024680098992521,
+      "support_drift_m": 0.000793518959410458,
+      "foot_slip_m": 0.0008564022698111576,
+      "saturation_fraction": 0.000208,
+      "min_margin_rad": 2.5785837839490213,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 19.578740500030108
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "long",
+      "settings": {
+        "step_scale": 1.25,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/long/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.349999999999743,
+          0,
+          0.009410656487239735
+        ],
+        [
+          8.393999999999473,
+          1,
+          0.01975158123377791
+        ],
+        [
+          12.890000000000974,
+          0,
+          0.019595651740767564
+        ],
+        [
+          17.39400000000124,
+          1,
+          0.01008416631078378
+        ]
+      ],
+      "distance_m": 0.028269498701392518,
+      "peak_tilt_deg": 0.14256142016693873,
+      "final_speed_m_s": 3.031083914943291e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.02941575,
+      "travel_in_heights": 0.1009084372707211,
+      "travel_ratio": 0.9610327359116295,
+      "tracking_rmse_rad": 0.00896160556859202,
+      "support_drift_m": 0.0007700685044345458,
+      "foot_slip_m": 0.0008425159178938261,
+      "saturation_fraction": 0.000164,
+      "min_margin_rad": 2.5786269058894953,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 19.5542710829759
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "push-left",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/push-left/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.349999999999743,
+          0,
+          0.00762527768714992
+        ],
+        [
+          8.395999999999473,
+          1,
+          0.01586989836647686
+        ],
+        [
+          12.890000000000974,
+          0,
+          0.015770789586444504
+        ],
+        [
+          17.39000000000124,
+          1,
+          0.008163911526802348
+        ]
+      ],
+      "distance_m": 0.02247922996892354,
+      "peak_tilt_deg": 0.1828133419018133,
+      "final_speed_m_s": 3.116061417664061e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.08023997847197407,
+      "travel_ratio": 0.9552378389520724,
+      "tracking_rmse_rad": 0.008987482443726236,
+      "support_drift_m": 0.0007988014402740272,
+      "foot_slip_m": 0.0008674845712358105,
+      "saturation_fraction": 0.000176,
+      "min_margin_rad": 2.57862696357797,
+      "push": {
+        "force_n": 0.7719170175,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9988681157281194
+        ]
+      },
+      "samples": 12500,
+      "elapsed_s": 19.69061887502903
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "push-right",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": -0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/push-right/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.349999999999743,
+          0,
+          0.007445627606614366
+        ],
+        [
+          8.395999999999473,
+          1,
+          0.01586404969099565
+        ],
+        [
+          12.890000000000974,
+          0,
+          0.015759035829851546
+        ],
+        [
+          17.39400000000124,
+          1,
+          0.008172782590751167
+        ]
+      ],
+      "distance_m": 0.02246659624512649,
+      "peak_tilt_deg": 0.20370715029235434,
+      "final_speed_m_s": 3.151330270465156e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.08019488218856502,
+      "travel_ratio": 0.9547009784352978,
+      "tracking_rmse_rad": 0.008988286738919847,
+      "support_drift_m": 0.0007923839444550214,
+      "foot_slip_m": 0.0008604406627789178,
+      "saturation_fraction": 0.000176,
+      "min_margin_rad": 2.5779595577734087,
+      "push": {
+        "force_n": -0.7719170175,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9988681157281194
+        ]
+      },
+      "samples": 12500,
+      "elapsed_s": 24.779814667010214
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "delay-2ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 1
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/delay-2ms/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.355999999999742,
+          0,
+          0.007429748250945091
+        ],
+        [
+          8.401999999999475,
+          1,
+          0.0158851605843221
+        ],
+        [
+          12.976000000001003,
+          0,
+          0.015750120760110238
+        ],
+        [
+          17.396000000001237,
+          1,
+          0.008177859723733687
+        ]
+      ],
+      "distance_m": 0.022434014506095903,
+      "peak_tilt_deg": 0.1718570310536025,
+      "final_speed_m_s": 3.8148240514015925e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.08007858113901803,
+      "travel_ratio": 0.9533164421311671,
+      "tracking_rmse_rad": 0.009073068835187454,
+      "support_drift_m": 0.000783347762475104,
+      "foot_slip_m": 0.0008648952429363122,
+      "saturation_fraction": 0.00022,
+      "min_margin_rad": 2.5785366318396186,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 26.481225374969654
+    },
+    {
+      "model": "op3",
+      "backend": "virtual_can",
+      "case": "delay-6ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 3
+      },
+      "asset_sha256": "aec3920194bbde5c071c2c38a8c1a7fb68659316ff4362f717cf1465ec9cdc47",
+      "trace": "op3/virtual_can/delay-6ms/trace.csv",
+      "profile": {
+        "model": "op3",
+        "feet": [
+          "l_ank_roll_link",
+          "r_ank_roll_link"
+        ],
+        "seed": {
+          "l_knee": -0.25,
+          "r_knee": 0.25
+        }
+      },
+      "height_m": 0.28015,
+      "weight_n": 30.876680699999998,
+      "joint_count": 20,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.361999999999742,
+          0,
+          0.0074360020244361655
+        ],
+        [
+          8.401999999999475,
+          1,
+          0.01589788443126279
+        ],
+        [
+          12.894000000000975,
+          0,
+          0.015750999327753822
+        ],
+        [
+          17.402000000001234,
+          1,
+          0.008178374492245455
+        ]
+      ],
+      "distance_m": 0.022392363489743227,
+      "peak_tilt_deg": 0.24047926229349703,
+      "final_speed_m_s": 3.816683655417296e-05,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0235326,
+      "travel_in_heights": 0.07992990715596368,
+      "travel_ratio": 0.9515465137614725,
+      "tracking_rmse_rad": 0.009261398488120921,
+      "support_drift_m": 0.0007958689444985275,
+      "foot_slip_m": 0.0008814427212522552,
+      "saturation_fraction": 0.00034,
+      "min_margin_rad": 2.578440057489528,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 26.440964750014246
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "nominal",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/nominal/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.027154366032530727
+        ],
+        [
+          8.273999999999432,
+          1,
+          0.05832950225735811
+        ],
+        [
+          12.742000000000925,
+          0,
+          0.059883797113112466
+        ],
+        [
+          17.26200000000131,
+          1,
+          0.03767361514573983
+        ]
+      ],
+      "distance_m": 0.07855714107219028,
+      "peak_tilt_deg": 2.479203489562506,
+      "final_speed_m_s": 0.00027318217892808623,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.10101133346735532,
+      "travel_ratio": 1.2025158746113729,
+      "tracking_rmse_rad": 0.005881706279563858,
+      "support_drift_m": 0.04181027588751511,
+      "foot_slip_m": 0.028986746417438695,
+      "saturation_fraction": 0.0009575,
+      "min_margin_rad": 0.024707490421046054,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 13.919915999984369
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "short",
+      "settings": {
+        "step_scale": 0.75,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/short/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.02180713478485828
+        ],
+        [
+          8.29599999999944,
+          1,
+          0.046889625648224534
+        ],
+        [
+          12.75800000000093,
+          0,
+          0.048685715164414126
+        ],
+        [
+          17.2820000000013,
+          1,
+          0.03224202643269498
+        ]
+      ],
+      "distance_m": 0.06378944610999719,
+      "peak_tilt_deg": 2.397678598332753,
+      "final_speed_m_s": 0.0002158227614878758,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.048995491076725864,
+      "travel_in_heights": 0.08202254976149892,
+      "travel_ratio": 1.3019452343095066,
+      "tracking_rmse_rad": 0.005904790083259054,
+      "support_drift_m": 0.042882877657855895,
+      "foot_slip_m": 0.02922984312193433,
+      "saturation_fraction": 0.0014975,
+      "min_margin_rad": 0.024691269333774402,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 10.573749542003497
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "long",
+      "settings": {
+        "step_scale": 1.25,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/long/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.03250425046374423
+        ],
+        [
+          8.247999999999424,
+          1,
+          0.06969019762224908
+        ],
+        [
+          12.732000000000921,
+          0,
+          0.0707299874782105
+        ],
+        [
+          17.250000000001318,
+          1,
+          0.04271882359312464
+        ]
+      ],
+      "distance_m": 0.0926046420191327,
+      "peak_tilt_deg": 2.577270334569593,
+      "final_speed_m_s": 0.0003161460330726448,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0816591517945431,
+      "travel_in_heights": 0.11907406822536588,
+      "travel_ratio": 1.1340387450034846,
+      "tracking_rmse_rad": 0.0058542405614463045,
+      "support_drift_m": 0.04004001349330053,
+      "foot_slip_m": 0.0282278020821689,
+      "saturation_fraction": 0.0002775,
+      "min_margin_rad": 0.024738823563600007,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 10.54447770799743
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "push-left",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/push-left/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false,
+        "no_trip": false
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.027377835711872266
+        ]
+      ],
+      "distance_m": 0.012188334589993242,
+      "peak_tilt_deg": 15.009885509103722,
+      "final_speed_m_s": 0.3055124421199884,
+      "status": "STOPPED",
+      "stop_reason": "Tilt exceeded 15 deg.",
+      "step_count": 1,
+      "duration_s": 9.972,
+      "first_failure_s": 9.296,
+      "first_violation": "tilt",
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.015672158035259093,
+      "travel_ratio": 0.1865733099435606,
+      "tracking_rmse_rad": 0.00876391098324458,
+      "support_drift_m": 0.02246165433870643,
+      "foot_slip_m": 0.013646570825158855,
+      "saturation_fraction": 0.006330224628961091,
+      "min_margin_rad": 0.024557556983789773,
+      "push": {
+        "force_n": 6.8092661887357515,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9874639100186521
+        ]
+      },
+      "samples": 4986,
+      "elapsed_s": 3.1926015409990214
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "push-right",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": -0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/push-right/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.022093805356009355
+        ],
+        [
+          8.315999999999447,
+          1,
+          0.05486414239053357
+        ],
+        [
+          12.764000000000932,
+          0,
+          0.059602986667044354
+        ],
+        [
+          17.24600000000132,
+          1,
+          0.03765587848227456
+        ]
+      ],
+      "distance_m": 0.07250819525221582,
+      "peak_tilt_deg": 2.4464302981464243,
+      "final_speed_m_s": 0.0005438296193429893,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.0932334016968252,
+      "travel_ratio": 1.1099214487717284,
+      "tracking_rmse_rad": 0.0057580932144931955,
+      "support_drift_m": 0.04114283440640243,
+      "foot_slip_m": 0.027803276696928995,
+      "saturation_fraction": 0.0010225,
+      "min_margin_rad": 0.02468368087415705,
+      "push": {
+        "force_n": -6.8092661887357515,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9874639100186521
+        ]
+      },
+      "samples": 12500,
+      "elapsed_s": 11.393718749983236
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "delay-2ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 1
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/delay-2ms/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false,
+        "no_trip": false
+      },
+      "steps": [],
+      "distance_m": -0.08805359567273593,
+      "peak_tilt_deg": 15.024798200249538,
+      "final_speed_m_s": 0.8018387921193854,
+      "status": "STOPPED",
+      "stop_reason": "Tilt exceeded 15 deg.",
+      "step_count": 0,
+      "duration_s": 1.844,
+      "first_failure_s": 1.194,
+      "first_violation": "tilt",
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": -0.11322218443928432,
+      "travel_ratio": -1.347883148086718,
+      "tracking_rmse_rad": 0.046044645329853265,
+      "support_drift_m": 0.3177219363292588,
+      "foot_slip_m": 0.2832989366249021,
+      "saturation_fraction": 0.2999254338394794,
+      "min_margin_rad": -0.02466834117409089,
+      "push": {},
+      "samples": 922,
+      "elapsed_s": 0.5252885000081733
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "mujoco",
+      "case": "delay-6ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 3
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/mujoco/delay-6ms/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false,
+        "no_trip": false
+      },
+      "steps": [],
+      "distance_m": 0.018893445581081664,
+      "peak_tilt_deg": 15.073380378011752,
+      "final_speed_m_s": 0.6897312192560748,
+      "status": "STOPPED",
+      "stop_reason": "Tilt exceeded 15 deg.",
+      "step_count": 0,
+      "duration_s": 0.9500000000000001,
+      "first_failure_s": 0.668,
+      "first_violation": "tilt",
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.024293808378084866,
+      "travel_ratio": 0.28921200450101026,
+      "tracking_rmse_rad": 0.07967011555148105,
+      "support_drift_m": 0.6879128688815277,
+      "foot_slip_m": 0.7495080280085302,
+      "saturation_fraction": 0.6058552631578947,
+      "min_margin_rad": -0.03722701905185038,
+      "push": {},
+      "samples": 475,
+      "elapsed_s": 0.26828470797045156
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "nominal",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/nominal/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.027137081608237624
+        ],
+        [
+          8.26799999999943,
+          1,
+          0.05835444540602287
+        ],
+        [
+          12.746000000000926,
+          0,
+          0.05983642791063156
+        ],
+        [
+          17.260000000001313,
+          1,
+          0.037534891224142906
+        ]
+      ],
+      "distance_m": 0.07835572378733396,
+      "peak_tilt_deg": 2.4873307605744355,
+      "final_speed_m_s": 0.00048494017226834076,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.10075234455496589,
+      "travel_ratio": 1.1994326732734033,
+      "tracking_rmse_rad": 0.0058780657980501035,
+      "support_drift_m": 0.04174762756661773,
+      "foot_slip_m": 0.028943150995988286,
+      "saturation_fraction": 0.000975,
+      "min_margin_rad": 0.02456452349438017,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 27.55727108300198
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "short",
+      "settings": {
+        "step_scale": 0.75,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/short/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.021795737456849137
+        ],
+        [
+          8.29399999999944,
+          1,
+          0.04688935339954685
+        ],
+        [
+          12.76000000000093,
+          0,
+          0.048665572854060354
+        ],
+        [
+          17.278000000001303,
+          1,
+          0.03225273443393512
+        ]
+      ],
+      "distance_m": 0.06371925056256043,
+      "peak_tilt_deg": 2.40854914278339,
+      "final_speed_m_s": 0.00043328804045020253,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.048995491076725864,
+      "travel_in_heights": 0.08193229003777067,
+      "travel_ratio": 1.3005125402820739,
+      "tracking_rmse_rad": 0.005904737953108688,
+      "support_drift_m": 0.042895340558116994,
+      "foot_slip_m": 0.02925715544016371,
+      "saturation_fraction": 0.001515,
+      "min_margin_rad": 0.024515136014440286,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 27.34293079195777
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "long",
+      "settings": {
+        "step_scale": 1.25,
+        "push_bw": 0.0,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/long/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.032483938957115766
+        ],
+        [
+          8.241999999999422,
+          1,
+          0.06971971390640401
+        ],
+        [
+          12.73000000000092,
+          0,
+          0.07080663770425336
+        ],
+        [
+          17.242000000001322,
+          1,
+          0.042568308290521856
+        ]
+      ],
+      "distance_m": 0.09245472509924627,
+      "peak_tilt_deg": 2.593360444602148,
+      "final_speed_m_s": 0.0006031585198225333,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.0816591517945431,
+      "travel_in_heights": 0.11888130016150354,
+      "travel_ratio": 1.132202858680986,
+      "tracking_rmse_rad": 0.005849954857519792,
+      "support_drift_m": 0.039744726432391714,
+      "foot_slip_m": 0.02800711689017049,
+      "saturation_fraction": 0.00034,
+      "min_margin_rad": 0.024589915826784593,
+      "push": {},
+      "samples": 12500,
+      "elapsed_s": 27.456563666986767
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "push-left",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/push-left/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false,
+        "no_trip": false
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.02733299254280078
+        ]
+      ],
+      "distance_m": 0.012136230152346803,
+      "peak_tilt_deg": 15.002055659908503,
+      "final_speed_m_s": 0.3052843294097867,
+      "status": "STOPPED",
+      "stop_reason": "Tilt exceeded 15 deg.",
+      "step_count": 1,
+      "duration_s": 9.994,
+      "first_failure_s": 9.316,
+      "first_violation": "tilt",
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.015605160450387756,
+      "travel_ratio": 0.18577571964747328,
+      "tracking_rmse_rad": 0.008739250989473289,
+      "support_drift_m": 0.022302286657598053,
+      "foot_slip_m": 0.013812478772825702,
+      "saturation_fraction": 0.006278767260356213,
+      "min_margin_rad": 0.024472844258794948,
+      "push": {
+        "force_n": 6.8092661887357515,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9799251326806029
+        ]
+      },
+      "samples": 4997,
+      "elapsed_s": 10.580711958988104
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "push-right",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": -0.025,
+        "delay_ticks": 0
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/push-right/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "steps": [
+        [
+          4.205999999999759,
+          0,
+          0.022281570530385104
+        ],
+        [
+          8.313999999999446,
+          1,
+          0.054867688301884626
+        ],
+        [
+          12.770000000000934,
+          0,
+          0.0595057755008416
+        ],
+        [
+          17.242000000001322,
+          1,
+          0.03765352357430849
+        ]
+      ],
+      "distance_m": 0.07242790557588057,
+      "peak_tilt_deg": 2.456403479049083,
+      "final_speed_m_s": 0.0008377832665785724,
+      "status": "PASS",
+      "stop_reason": null,
+      "step_count": 4,
+      "duration_s": 25.0,
+      "first_failure_s": null,
+      "first_violation": null,
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": 0.09313016261302462,
+      "travel_ratio": 1.1086924120598167,
+      "tracking_rmse_rad": 0.005754710131430658,
+      "support_drift_m": 0.041153017920627824,
+      "foot_slip_m": 0.02779684203008016,
+      "saturation_fraction": 0.0010225,
+      "min_margin_rad": 0.024518617047846362,
+      "push": {
+        "force_n": -6.8092661887357515,
+        "applied_ticks": 50,
+        "pre_push_load_bw": [
+          0.0,
+          0.9799251326806029
+        ]
+      },
+      "samples": 12500,
+      "elapsed_s": 16.24192583299009
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "delay-2ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 1
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/delay-2ms/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false,
+        "no_trip": false
+      },
+      "steps": [],
+      "distance_m": -0.09386599636853256,
+      "peak_tilt_deg": 15.01546077187367,
+      "final_speed_m_s": 0.8395961013888602,
+      "status": "STOPPED",
+      "stop_reason": "Tilt exceeded 15 deg.",
+      "step_count": 0,
+      "duration_s": 1.786,
+      "first_failure_s": 1.144,
+      "first_violation": "tilt",
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": -0.120695958776228,
+      "travel_ratio": -1.4368566520979524,
+      "tracking_rmse_rad": 0.0480515053880212,
+      "support_drift_m": 0.3070720437546248,
+      "foot_slip_m": 0.2768912263698472,
+      "saturation_fraction": 0.30494120940649494,
+      "min_margin_rad": -0.042787010470572207,
+      "push": {},
+      "samples": 893,
+      "elapsed_s": 1.3198362499824725
+    },
+    {
+      "model": "berkeley-lite",
+      "backend": "virtual_can",
+      "case": "delay-6ms",
+      "settings": {
+        "step_scale": 1.0,
+        "push_bw": 0.0,
+        "delay_ticks": 3
+      },
+      "asset_sha256": "e85cc3a0201893db6b49b46dbee93bd81c9bec65acf5f660488827cd925ca694",
+      "trace": "berkeley-lite/virtual_can/delay-6ms/trace.csv",
+      "profile": {
+        "model": "berkeley-lite",
+        "feet": [
+          "left_foot",
+          "right_foot"
+        ],
+        "seed": {
+          "left_knee_pitch": 0.25,
+          "right_knee_pitch": 0.25
+        }
+      },
+      "height_m": 0.7777062075670771,
+      "weight_n": 272.37064754943003,
+      "joint_count": 32,
+      "kp": 8.0,
+      "kd": 0.35,
+      "crouch": 0.009,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": true,
+        "stopped": false,
+        "no_trip": false
+      },
+      "steps": [],
+      "distance_m": -0.00035029217612551834,
+      "peak_tilt_deg": 0.13898649916505398,
+      "final_speed_m_s": 0.2528732316397954,
+      "status": "STOPPED",
+      "stop_reason": "left_knee_pitch: motor feedback 36.9083 rad/s exceeds \u00b130 rad/s",
+      "step_count": 0,
+      "duration_s": 0.014,
+      "first_failure_s": 0.014,
+      "first_violation": "drive_trip",
+      "planned_m": 0.06532732143563448,
+      "travel_in_heights": -0.00045041710187880384,
+      "travel_ratio": -0.005362108355700046,
+      "tracking_rmse_rad": 0.035045926355056725,
+      "support_drift_m": 0.0,
+      "foot_slip_m": 0.0,
+      "saturation_fraction": 0.0625,
+      "min_margin_rad": 0.024952977906326914,
+      "push": {},
+      "samples": 7,
+      "elapsed_s": 0.06747137499041855
+    }
+  ],
+  "passed": false,
+  "gate_passed": true
+}

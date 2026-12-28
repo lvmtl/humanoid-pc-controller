@@ -15,7 +15,7 @@ from .topology import MODELS, TopologyRobot, leg_chain
 PROFILES = Path(__file__).with_name("assets") / "walking"
 
 
-def schedule(t, height):
+def schedule(t, height, step_scale=1.0):
     """Transfer load before each swing and close the stance on step four."""
     shift = 0.0
     advance = np.zeros(2)
@@ -28,7 +28,11 @@ def schedule(t, height):
             0.035 * height * (smooth((a - 3.1) / 0.7) - smooth((a - 3.8) / 0.7))
         )
         advance[side] += (
-            0.028 * height * (1 if k in (0, 3) else 2) * smooth((a - 3.2) / 1.2)
+            0.028
+            * height
+            * step_scale
+            * (1 if k in (0, 3) else 2)
+            * smooth((a - 3.2) / 1.2)
         )
     return shift, advance, lift
 
@@ -99,11 +103,12 @@ class Walker:
             d.qpos[r.qids] = np.clip(d.qpos[r.qids], *r.bounds.T)
         return d.qpos[r.qids].copy()
 
-    def step(self, tick):
+    def command(self, tick, step_scale=1.0):
+        """Compute the unclipped joint command from current feedback."""
         r = self.robot
         m, d = r.model, r.data
         t = tick * 0.002
-        shift, advance, lift = schedule(t, self.height)
+        shift, advance, lift = schedule(t, self.height, step_scale)
         lateral = (self.feet[1, 1] - self.com[1]) * shift
         if tick % 5 == 0:
             self.error = (
@@ -139,20 +144,46 @@ class Walker:
         if r.manager and r.manager.ticks:
             position = r.home + r.manager.q / r.ratio
             velocity = r.manager.dq / r.ratio
-        torque = force[r.vids] + r.limits * (
+        return force[r.vids] + r.limits * (
             self.kp * (self.target - position) - self.kd * velocity
         )
-        torque = np.clip(torque, -r.limits, r.limits)
+
+    def apply(self, torque):
+        """Dispatch a bounded joint-space torque through the selected backend."""
+        r = self.robot
         if r.manager:
             r.manager.advance(torque / r.ratio)
         else:
             r.advance(torque)
 
+    def step(self, tick):
+        limits = self.robot.limits
+        self.apply(np.clip(self.command(tick), -limits, limits))
 
-def observe(walker):
+
+TRACE_FIELDS = [
+    "time_s",
+    "base_x_m",
+    "base_y_m",
+    "left_x_m",
+    "right_x_m",
+    "left_z_m",
+    "right_z_m",
+    "left_N",
+    "right_N",
+    "speed_m_s",
+    "tilt_deg",
+    "other_contact",
+]
+
+
+def observe(walker, *, include_slip=False):
     r = walker.robot
     m, d = r.model, r.data
     loads = np.zeros(2)
+    if include_slip:
+        slip = np.zeros(2)
+        jac = np.empty((3, m.nv))
     other = False
     for i, contact in enumerate(d.contact):
         if r.floor not in contact.geom:
@@ -164,8 +195,13 @@ def observe(walker):
         else:
             wrench = np.zeros(6)
             mj.mj_contactForce(m, d, i, wrench)
-            loads[r.foot_ids.index(body)] += wrench[0]
-    return [
+            side = r.foot_ids.index(body)
+            loads[side] += wrench[0]
+            if include_slip:
+                # World XY is tangent to the stationary horizontal floor.
+                mj.mj_jac(m, d, jac, None, contact.pos, body)
+                slip[side] += wrench[0] * np.linalg.norm(jac[:2] @ d.qvel)
+    row = [
         d.time,
         *d.qpos[:2],
         *d.xpos[r.foot_ids, 0],
@@ -175,6 +211,9 @@ def observe(walker):
         np.degrees(np.arccos(np.clip(d.xmat[1, 8], -1, 1))),
         int(other),
     ]
+    if include_slip:
+        row.extend(slip / np.maximum(loads, 1e-12))
+    return row
 
 
 def evaluate(rows, weight, height):
@@ -287,22 +326,7 @@ def run_config(source, config, backend, out):
     out.mkdir(parents=True, exist_ok=True)
     with (out / "trace.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(
-            [
-                "time_s",
-                "base_x_m",
-                "base_y_m",
-                "left_x_m",
-                "right_x_m",
-                "left_z_m",
-                "right_z_m",
-                "left_N",
-                "right_N",
-                "speed_m_s",
-                "tilt_deg",
-                "other_contact",
-            ]
-        )
+        writer.writerow(TRACE_FIELDS)
         writer.writerows(rows)
     (out / "summary.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
