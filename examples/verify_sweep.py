@@ -74,7 +74,13 @@ def compare_reference(folder, out):
     reviewed["humanoid_pc.walk_suite"] = (
         "6bfc8b5219efe7e9a504127eafb3582bf4881e70fab3e4cea799a9cbb092d25a"
     )
-    if candidate["fixture"] not in (original["fixture"], reviewed):
+    # v1.4 adds an optional telemetry recorder and opt-in queue initialization.
+    # The walk-v1 entry point still uses the original zero-filled queue.
+    instrumented = {
+        **reviewed,
+        "humanoid_pc.walk_suite": "bcc8a405cf98ae5357104855d9a65c8863ad3bfbfb417c5622235274930938d5",
+    }
+    if candidate["fixture"] not in (original["fixture"], reviewed, instrumented):
         raise ValueError("Unreviewed simulation or measurement fixture")
     diff = compare(reference, folder, out, allow_input_changes=True)
     if any(

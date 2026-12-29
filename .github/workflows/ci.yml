@@ -27,6 +27,7 @@ jobs:
       - run: python -m pip install build pytest ruff
       - run: ruff check src tests examples setup.py
       - run: python examples/endurance_report.py --check
+      - run: python examples/lite_report.py --check
       - run: python -m build
       - run: python -m pip install dist/*.whl "mujoco==${{ matrix.mujoco }}"
       - run: python -m pytest -q
@@ -132,6 +133,14 @@ jobs:
           python examples/audit_endurance.py runs/controls > runs/controls.json
           python -c 'import json; assert len(json.load(open("runs/controls.json"))) == 6'
 
+      - name: Reproduce Lite gain and delay experiments
+        if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          python examples/lite_gains.py short --jobs 2 --out runs/lite/short
+          python examples/lite_gains.py endurance --jobs 2 --out runs/lite/endurance
+          python examples/lite_gains.py prefill --jobs 2 --out runs/lite/prefill
+          python examples/lite_delay.py --jobs 2 --out runs/lite/predictive
+          python examples/audit_lite.py runs/lite
       - uses: actions/upload-artifact@v6
         if: always()
         with:

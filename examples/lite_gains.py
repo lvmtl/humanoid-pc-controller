@@ -8,19 +8,24 @@ from pathlib import Path
 
 from humanoid_pc import portable_walk as walk
 from humanoid_pc import walk_suite as suite
-from humanoid_pc.sweep import environment, prepare
+from humanoid_pc.sweep import digest, environment, prepare
 from humanoid_pc.topology import TopologyRobot
 from humanoid_pc.walk_diagnostics import Diagnostics
 
 GAINS = {"A": (8.0, 0.35), "B": (4.0, 0.35), "C": (8.0, 0.25), "D": (4.0, 0.25)}
 
 
-def short_trial(source, profile, backend, name, folder, prefill):
+def short_trial(source, profile, backend, name, folder, prefill, *, predictor=None):
     case = suite.CASES[name]
     rows = []
     folder.mkdir(parents=True, exist_ok=False)
     with TopologyRobot(source, backend=backend, feet=profile["feet"]) as robot:
-        walker = walk.Walker(robot, profile["seed"], profile["kp"], profile["kd"])
+        if predictor:
+            walker = predictor(
+                robot, profile["seed"], profile["kp"], profile["kd"], case.delay_ticks
+            )
+        else:
+            walker = walk.Walker(robot, profile["seed"], profile["kp"], profile["kd"])
         with Diagnostics(walker, folder) as recorder:
             try:
                 stop = suite.measure(
@@ -86,6 +91,8 @@ def main():
     ]
     manifest = {
         "environment": environment(),
+        "controller_sha256": digest(walk),
+        "fixture_sha256": digest(suite),
         "protocol": args.protocol,
         "gains": GAINS,
         "asset_sha256": suite.signature("berkeley-lite"),
