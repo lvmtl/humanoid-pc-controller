@@ -1,0 +1,153 @@
+"""Run matched, seeded recovery trials in separate MuJoCo sessions."""
+
+import argparse
+import json
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+import numpy as np
+
+from humanoid_pc import portable_walk, recovery, topology, virtual_can, walk_suite
+from humanoid_pc.sweep import digest, environment, prepare
+
+LITE = [("berkeley-lite-endurance", backend) for backend in walk_suite.BACKENDS]
+OTHER = [("op3", backend) for backend in walk_suite.BACKENDS] + [("g1", "mujoco")]
+SEEDS = {"development": 150031, "evaluation": 150071}
+NOMINAL = LITE + OTHER
+
+
+def scenarios(split):
+    rng = np.random.default_rng(SEEDS[split])
+    count = 12 if split == "development" else 30
+    # Balance directions and sample all three phases on both early strides.
+    sides = rng.permutation([-1, 1] * (count // 2))
+    phases = rng.permutation([0, 1, 2] * (count // 3))
+    delays = rng.permutation(
+        [0] * (count // 2) + [1] * (count // 3) + [3] * (count // 6)
+    )
+    for i in range(count):
+        seed = int(rng.integers(2**32))
+        sampler = np.random.default_rng(seed)
+        start, end = [(1150, 1550), (1550, 1900), (1900, 2200)][phases[i]]
+        tick = 500 + 2250 * int(sampler.integers(2)) + int(sampler.integers(start, end))
+        yield recovery.Scenario(
+            seed,
+            tick,
+            float(sides[i] * sampler.uniform(0.015, 0.075)),
+            float(sampler.uniform(0.65, 1.25)),
+            int(delays[i]),
+        )
+
+
+def settings(split, models):
+    return {
+        "protocol": "recovery-v1",
+        "split": split,
+        "seed": SEEDS[split],
+        "models": models,
+        "scenarios": [s.describe() for s in scenarios(split)],
+        "deadline_ticks": recovery.DEADLINE,
+        "dt_s": recovery.DT,
+        "budget_ticks": recovery.BUDGET,
+        "support_bw": recovery.SUPPORT,
+        "pulse_ticks": recovery.PULSE,
+        "environment": environment(),
+        "sources": {
+            m.__name__: digest(m)
+            for m in (recovery, portable_walk, walk_suite, topology, virtual_can)
+        },
+    }
+
+
+def pair(task):
+    root, name, profile, backend, index, scenario = task
+    folder = root / name / backend / f"{index:02}"
+    result = {"model": name, "backend": backend, "index": index}
+    for arm in ("baseline", "gate"):
+        result[arm] = recovery.trial(
+            profile, backend, scenario, arm == "gate", folder / arm
+        )
+    print(
+        name,
+        backend,
+        index,
+        result["baseline"]["status"],
+        result["gate"]["status"],
+        result["gate"]["waited_ticks"],
+        flush=True,
+    )
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("split", choices=[*SEEDS, "nominal"])
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument(
+        "--other", action="store_true", help="Run OP3 and G1 after the Lite screen"
+    )
+    parser.add_argument("--g1", type=Path)
+    args = parser.parse_args()
+    if args.jobs < 1 or ((args.other or args.split == "nominal") and not args.g1):
+        parser.error("Expected positive jobs and a G1 profile for the external model")
+    if args.split == "nominal":
+        root = prepare(args.out)
+        with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+            futures = [
+                pool.submit(
+                    recovery.trial,
+                    args.g1 if model == "g1" else model,
+                    backend,
+                    None,
+                    True,
+                    root / model / backend,
+                    steps=50,
+                )
+                for model, backend in NOMINAL
+            ]
+            cases = [
+                dict(f.result(), model=name)
+                for (name, _), f in zip(NOMINAL, futures, strict=True)
+            ]
+        walk_suite.write_json(root / "nominal.json", cases)
+        return int(not all(row["passed"] for row in cases))
+    models = OTHER if args.other else LITE
+    root = prepare(args.out)
+    data = settings(args.split, models)
+    if args.split == "evaluation":
+        frozen = json.loads(
+            (
+                Path(__file__).resolve().parents[1] / "docs/benchmarks/recovery-v1.json"
+            ).read_text()
+        )
+        if any(
+            data[k] != frozen[k]
+            for k in (
+                "sources",
+                "scenarios",
+                "support_bw",
+                "budget_ticks",
+                "deadline_ticks",
+                "pulse_ticks",
+                "dt_s",
+            )
+        ):
+            raise ValueError("Evaluation differs from the frozen protocol")
+    walk_suite.write_json(root / "protocol.json", data)
+    tasks = [
+        (root, name, args.g1 if name == "g1" else name, backend, index, scenario)
+        for name, backend in models
+        for index, scenario in enumerate(scenarios(args.split))
+    ]
+    results = []
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        futures = [pool.submit(pair, task) for task in tasks]
+        for future in as_completed(futures):
+            results.append(future.result())
+            results.sort(key=lambda r: (r["model"], r["backend"], r["index"]))
+            walk_suite.write_json(root / "pairs.json", results)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

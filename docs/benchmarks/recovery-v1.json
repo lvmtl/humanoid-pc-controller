@@ -1,0 +1,641 @@
+{
+  "protocol": "recovery-v1",
+  "split": "evaluation",
+  "seed": 150071,
+  "models": [
+    [
+      "berkeley-lite-endurance",
+      "mujoco"
+    ],
+    [
+      "berkeley-lite-endurance",
+      "virtual_can"
+    ],
+    [
+      "op3",
+      "mujoco"
+    ],
+    [
+      "op3",
+      "virtual_can"
+    ],
+    [
+      "g1",
+      "mujoco"
+    ]
+  ],
+  "scenarios": [
+    {
+      "seed": 739252947,
+      "tick": 2327,
+      "push_bw": 0.0472584593866837,
+      "friction": 0.7296454806895639,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.654,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 2397153139,
+      "tick": 4348,
+      "push_bw": 0.02761257106020293,
+      "friction": 1.148440284535933,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 8.696,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 1586470638,
+      "tick": 4948,
+      "push_bw": -0.03698781560636494,
+      "friction": 0.7338740033494955,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.896,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 1292499042,
+      "tick": 3904,
+      "push_bw": -0.04668437343615531,
+      "friction": 0.894658479847147,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 7.808,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 1283141865,
+      "tick": 1997,
+      "push_bw": 0.016107531292098434,
+      "friction": 0.7425156565861276,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.994,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 1041410657,
+      "tick": 2218,
+      "push_bw": -0.04695769814435453,
+      "friction": 1.0298143753373612,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.436,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 1119105303,
+      "tick": 4772,
+      "push_bw": -0.023588778442150286,
+      "friction": 1.0660969904763449,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.544,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 560236677,
+      "tick": 4899,
+      "push_bw": -0.022571837228040702,
+      "friction": 1.1946495716031746,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.798,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 2888387002,
+      "tick": 4090,
+      "push_bw": 0.016275162902829418,
+      "friction": 0.6628402221456363,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 8.18,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 44425848,
+      "tick": 2682,
+      "push_bw": 0.059640131375119074,
+      "friction": 1.2102504736370805,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 5.364,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 2302227277,
+      "tick": 1826,
+      "push_bw": -0.03031434323466888,
+      "friction": 0.9427610799329595,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.652,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 2952170757,
+      "tick": 2097,
+      "push_bw": 0.0606197521631594,
+      "friction": 0.995668512992045,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.194,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 1640686430,
+      "tick": 4220,
+      "push_bw": 0.04452347173076239,
+      "friction": 0.8926241779998678,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 8.44,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 3606426252,
+      "tick": 2285,
+      "push_bw": 0.04429831038820606,
+      "friction": 0.7260270610936564,
+      "delay_ticks": 3,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.57,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 2851080268,
+      "tick": 4569,
+      "push_bw": 0.041636875557345174,
+      "friction": 0.7539259216190349,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 9.138,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 2355641722,
+      "tick": 4902,
+      "push_bw": -0.04527465396481794,
+      "friction": 1.0401545635092246,
+      "delay_ticks": 3,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.804,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 825397741,
+      "tick": 2636,
+      "push_bw": 0.03758910553634458,
+      "friction": 0.7207384864605975,
+      "delay_ticks": 3,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 5.272,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 2917488286,
+      "tick": 2120,
+      "push_bw": 0.032652023780634955,
+      "friction": 0.7211833301378048,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.24,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 4236873560,
+      "tick": 3927,
+      "push_bw": -0.06391361287963053,
+      "friction": 0.9214222546609746,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 7.854,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 1798454604,
+      "tick": 2029,
+      "push_bw": -0.039147980785276745,
+      "friction": 1.0178994840186277,
+      "delay_ticks": 3,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 4.058,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 1333338443,
+      "tick": 2192,
+      "push_bw": -0.03681255760102157,
+      "friction": 1.1086417453500836,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.384,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 2650147338,
+      "tick": 3967,
+      "push_bw": 0.05798625014397519,
+      "friction": 0.9296490996738184,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 7.934,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 2798524434,
+      "tick": 2430,
+      "push_bw": -0.02499155824668682,
+      "friction": 0.8974806020642476,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 4.86,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 975204355,
+      "tick": 2230,
+      "push_bw": 0.038061515735775396,
+      "friction": 1.1906276476090853,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.46,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 109266165,
+      "tick": 3933,
+      "push_bw": -0.0168439425900433,
+      "friction": 1.1489694228548435,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 7.8660000000000005,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 2966226525,
+      "tick": 2671,
+      "push_bw": 0.01749488855160871,
+      "friction": 1.1729929705716458,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 5.3420000000000005,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 3085116070,
+      "tick": 1746,
+      "push_bw": -0.016278720560464307,
+      "friction": 1.1840739300084586,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.492,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 3378582612,
+      "tick": 2493,
+      "push_bw": 0.05835902280404233,
+      "friction": 1.0728873664541858,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 4.986,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 1917978540,
+      "tick": 4683,
+      "push_bw": -0.06390410362047652,
+      "friction": 0.8267169963887306,
+      "delay_ticks": 3,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.366,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 3620480413,
+      "tick": 4304,
+      "push_bw": -0.045909333541853246,
+      "friction": 0.713851711577687,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 8.608,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  ],
+  "deadline_ticks": 12500,
+  "dt_s": 0.002,
+  "budget_ticks": 125,
+  "support_bw": 0.8,
+  "pulse_ticks": 50,
+  "environment": {
+    "python": "3.13.15",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "package": "1.5.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "sources": {
+    "humanoid_pc.recovery": "716c226d596d3f697beea194e193b00c2e9c4a77c0709d96d3217e2abe52c796",
+    "humanoid_pc.portable_walk": "f3bb21da19f8a06f1558b5ec921acd4da70f58beaba4f50445e63ce3c5911432",
+    "humanoid_pc.walk_suite": "bcc8a405cf98ae5357104855d9a65c8863ad3bfbfb417c5622235274930938d5",
+    "humanoid_pc.topology": "4735858429814a0a430086d6e3ec710cd7e70073696454b8d855f937d4d157b3",
+    "humanoid_pc.virtual_can": "a18699767ac09b719bfb7c2eea4a56d9ea0d5e342df05fb2bb891dc1a478be6a"
+  },
+  "ranges": {
+    "push_bw_abs": [
+      0.015,
+      0.075
+    ],
+    "friction": [
+      0.65,
+      1.25
+    ],
+    "delay_ticks": [
+      0,
+      1,
+      3
+    ],
+    "offset_ticks": [
+      [
+        1150,
+        1550
+      ],
+      [
+        1550,
+        1900
+      ],
+      [
+        1900,
+        2200
+      ]
+    ],
+    "step": [
+      1,
+      2
+    ]
+  },
+  "g1_revision": "0b8773ab17a2472e819ac366cd9f73d4df352435",
+  "bootstrap": {
+    "seed": 150091,
+    "resamples": 20000,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "extension_rule": "Continue if either Lite backend shows a net recovery gain or converts at least one tilt stop into a controlled stop without losing any recovered walk. Report controlled stops separately.",
+  "development_seed": 150031,
+  "development_scenarios": [
+    {
+      "seed": 2361568991,
+      "tick": 4947,
+      "push_bw": -0.019860983069323837,
+      "friction": 1.0721657949049916,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.894,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 4120026402,
+      "tick": 2389,
+      "push_bw": 0.037747755384268215,
+      "friction": 0.7397855415737018,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.7780000000000005,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 169791616,
+      "tick": 1706,
+      "push_bw": -0.027242729636646305,
+      "friction": 1.0599495171240956,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.412,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 1816605892,
+      "tick": 4696,
+      "push_bw": -0.061677543959886144,
+      "friction": 0.92605252747046,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.392,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 1812664474,
+      "tick": 4698,
+      "push_bw": -0.03248059100836083,
+      "friction": 0.7962273214919984,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.396,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 2343080916,
+      "tick": 4469,
+      "push_bw": -0.06610136959966445,
+      "friction": 0.9259946418140014,
+      "delay_ticks": 1,
+      "side": "right",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 8.938,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    },
+    {
+      "seed": 1794838201,
+      "tick": 1749,
+      "push_bw": 0.017000810683831316,
+      "friction": 0.7456722805859115,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.498,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 3544327911,
+      "tick": 1912,
+      "push_bw": 0.06842549736302303,
+      "friction": 0.7086712904156063,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.8240000000000003,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 2649897204,
+      "tick": 1795,
+      "push_bw": 0.04871978208075313,
+      "friction": 0.9920764411448352,
+      "delay_ticks": 3,
+      "side": "left",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.59,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 3040092695,
+      "tick": 4313,
+      "push_bw": 0.028499250686089078,
+      "friction": 0.6870738739190103,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 8.626,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    },
+    {
+      "seed": 818281129,
+      "tick": 4855,
+      "push_bw": -0.04357921119634628,
+      "friction": 0.9101762948418154,
+      "delay_ticks": 3,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.71,
+      "duration_s": 0.1,
+      "delay_s": 0.006
+    },
+    {
+      "seed": 2105241578,
+      "tick": 4319,
+      "push_bw": 0.07018448344303956,
+      "friction": 0.8166232840064938,
+      "delay_ticks": 1,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 8.638,
+      "duration_s": 0.1,
+      "delay_s": 0.002
+    }
+  ]
+}
