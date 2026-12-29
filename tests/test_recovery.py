@@ -67,13 +67,23 @@ def test_controlled_stop_and_unapplied_push_are_not_recoveries():
 def test_frozen_scenarios(monkeypatch):
     root = Path(__file__).resolve().parents[1]
     monkeypatch.syspath_prepend(str(root / "examples"))
-    from recovery_pairs import scenarios
+    from recovery_pairs import sample_scenarios, scenarios
 
     manifest = json.loads((root / "docs/benchmarks/recovery-v1.json").read_text())
     evaluation = [s.describe() for s in scenarios("evaluation")]
     development = [s.describe() for s in scenarios("development")]
     assert evaluation == manifest["scenarios"]
     assert development == manifest["development_scenarios"]
+    # Fused multiply-add can shift the sampled continuous parameters by one
+    # representable float. Replay is exact, only the generator is ULP-checked.
+    for split, frozen in (("evaluation", evaluation), ("development", development)):
+        for sampled, row in zip(sample_scenarios(split), frozen, strict=True):
+            actual = sampled.describe()
+            for key in ("push_bw", "friction"):
+                np.testing.assert_array_max_ulp(actual.pop(key), row[key], maxulp=1)
+            assert actual == {
+                k: v for k, v in row.items() if k not in ("push_bw", "friction")
+            }
     assert len({s["seed"] for s in evaluation + development}) == 42
     assert {s["phase"] for s in evaluation} == {"transfer", "lift", "lower"}
     assert {s["side"] for s in evaluation} == {"left", "right"}
@@ -144,3 +154,15 @@ def test_success_needs_both_following_steps_and_final_hold():
     rows[-1, 7] = 20
     assert not recovery.summarize(rows, scenario, 100, 1, 10, None)["recovered"]
     assert not recovery.summarize(rows[:-1], scenario, 100, 1, 10, None)["recovered"]
+
+
+def test_replay_is_independent_of_prng(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "examples"))
+    import recovery_pairs
+
+    def fail(*args):
+        raise AssertionError("Replay must use the frozen values")
+
+    monkeypatch.setattr(np.random, "default_rng", fail)
+    assert list(recovery_pairs.scenarios("evaluation"))[3].friction == 0.894658479847147
+    assert len(list(recovery_pairs.scenarios("development"))) == 12

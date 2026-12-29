@@ -8,13 +8,20 @@ import json
 from pathlib import Path
 
 import numpy as np
-from recovery_pairs import LITE, NOMINAL, OTHER, matches_sources, scenarios, settings
+from recovery_pairs import (
+    LITE,
+    NOMINAL,
+    OTHER,
+    frozen_protocol,
+    matches_sources,
+    scenarios,
+    settings,
+)
 
 from humanoid_pc import portable_walk as walk
 from humanoid_pc import recovery, walk_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-FROZEN = ROOT / "docs/benchmarks/recovery-v1.json"
 
 
 def read(path):
@@ -162,7 +169,7 @@ def audit_batch(root, split, models):
         )
     if split == "evaluation":
         require(
-            matches_sources(protocol["sources"], read(FROZEN)),
+            matches_sources(protocol["sources"], frozen_protocol()),
             "Controller changed",
         )
     pairs = read(root / "pairs.json")
@@ -227,7 +234,7 @@ def stats(pairs, bootstrap):
     return result
 
 
-def nominal(root):
+def nominal(root, *, cross_platform=False):
     rows = read(root / "nominal.json")
     require(
         [(r["model"], r["backend"]) for r in rows] == NOMINAL,
@@ -254,30 +261,56 @@ def nominal(root):
             and row["profile"] == reference["profile"],
             "Model changed",
         )
-        require(
-            json.loads(json.dumps(verdict["steps"])) == reference["steps"],
-            "Nominal event regression",
-        )
+        if cross_platform:
+            require(len(verdict["steps"]) == 50, "Missing nominal steps")
+            require(
+                verdict["peak_tilt_deg"] <= reference["peak_tilt_deg"] + 0.25,
+                "Peak tilt regression",
+            )
+            require(
+                verdict["final_speed_m_s"] <= reference["final_speed_m_s"] + 0.005,
+                "Final speed regression",
+            )
+        else:
+            require(
+                json.loads(json.dumps(verdict["steps"])) == reference["steps"],
+                "Nominal event regression",
+            )
         with (folder / "trace.csv").open() as stream:
             original = hashlib.sha256()
             for values in csv.reader(stream):
                 original.update((",".join(values[:12]) + "\r\n").encode())
         row["original_trace_sha256"] = original.hexdigest()
-        require(
-            row["original_trace_sha256"] == reference["trace_sha256"],
-            "Nominal trace regression",
+        row["matches_reference"] = (
+            row["original_trace_sha256"] == reference["trace_sha256"]
         )
+        if not cross_platform:
+            require(row["matches_reference"], "Nominal trace regression")
     return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--screen", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--screen", action="store_true")
+    modes.add_argument("--development-only", action="store_true")
+    parser.add_argument(
+        "--cross-platform",
+        action="store_true",
+        help="Use nominal verdicts and metric tolerances across platforms",
+    )
     args = parser.parse_args()
     root = args.root
-    protocol = read(FROZEN)
+    protocol = frozen_protocol()
     development = audit_batch(root / "development", "development", LITE)
+    if args.development_only:
+        walk_suite.write_json(
+            root / "development-audited.json",
+            {"protocol": protocol, "development": development},
+        )
+        print(f"Audited {len(development)} development pairs")
+        return
     rows = audit_batch(root / "lite", "evaluation", LITE)
     if not args.screen:
         rows += audit_batch(root / "other", "evaluation", OTHER)
@@ -295,7 +328,9 @@ def main():
         "counts": counts,
     }
     if not args.screen:
-        report["nominal"] = nominal(root / "nominal")
+        report["nominal"] = nominal(
+            root / "nominal", cross_platform=args.cross_platform
+        )
     report["batch_sources"] = {
         name: read(root / name / "protocol.json")["sources"]
         for name in ("development", "lite", "other")

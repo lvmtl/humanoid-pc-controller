@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- Replay frozen disturbance parameters directly across platforms and check the random generator separately.
+- Added scheduled platform comparisons, exploratory 100-step traces, development recovery audits and a manual release evaluation.
+
 ## 1.5.0
 
 - Added a simulation-only support gate with a shared pause budget, explicit deadline and controlled stop.

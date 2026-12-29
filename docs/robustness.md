@@ -13,7 +13,7 @@ python examples/verify_sweep.py runs/reference
 hpc compare-runs docs/benchmarks/walk-v1.json runs/reference --out runs/reproduction
 ```
 
-On v1.3 and v1.4, use `python examples/verify_sweep.py runs/reference --compare runs/reproduction` in place of the last two commands. This comparison allows the reviewed change that selects the portable trace columns for scoring and checks the original fixture, model and profile fingerprints.
+On v1.3 and later, use `python examples/verify_sweep.py runs/reference --compare runs/reproduction` in place of the last two commands. This comparison allows the reviewed change that selects the portable trace columns for scoring and checks the original fixture, model and profile fingerprints.
 
 The [Lite gain study](lite-gains.md) uses the same short cases and tolerances. Its separate delay experiments test the initial queue contents and a simulator predictor.
 
@@ -126,3 +126,12 @@ When both runs stop early, compare time to stop with a 0.1 s tolerance. When bot
 - `hpc sweep` returns 1 on a failed nominal case or an execution error. The default records exploratory stress failures. Add `--strict` to return 1 on any unsuccessful trial. `passed` in JSON always describes the entire selection, while `gate_passed` describes the default exit policy.
 - `hpc compare-runs` returns 0 with no regression, 1 with a regression and 2 for invalid or incompatible reports. Both commands return 2 for invalid arguments or a nonempty destination.
 - `python examples/repeat_nominal.py --jobs 2` runs each nominal pair three times and checks variation against the same tolerances. The [CI workflow](../.github/workflows/ci.yml) runs these checks on Ubuntu and macOS, audits all 28 Ubuntu traces and compares them to the committed reference on release branches, main, tags, manual runs and a weekly schedule.
+
+
+## Verification schedule
+
+Pull requests run the wheel and boundary tests on Ubuntu and macOS. Main adds the full walk-v1 comparison and the packaged 50-step trials. Each runner retains test results and available traces.
+
+Weekly and manual runs also compare both platforms with MuJoCo 4.2.0 and NumPy 2.5.5, replay the pinned G1 and endurance sets, audit the recovery development cases, and collect exploratory 100-step traces and timing summaries. A failed walking verdict in the exploratory set remains visible in the audit. An execution error or missing trace fails the job.
+
+For a release candidate, start the CI workflow manually with `release_candidate` enabled. This adds the frozen recovery evaluation and the five nominal recovery checks from a fresh wheel installation. The [recovery protocol](recovery.md) describes the reference and cross-platform checks.

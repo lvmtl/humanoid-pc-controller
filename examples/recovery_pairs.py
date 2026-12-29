@@ -1,6 +1,7 @@
 """Run matched, seeded recovery trials in separate MuJoCo sessions."""
 
 import argparse
+import hashlib
 import json
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -16,7 +17,34 @@ SEEDS = {"development": 150031, "evaluation": 150071}
 NOMINAL = LITE + OTHER
 
 
+FROZEN = Path(__file__).resolve().parents[1] / "docs/benchmarks/recovery-v1.json"
+FROZEN_SHA256 = "1651fe2467ddd43557720fcbee88902d27bb836fef6ab1dd73bcad5200fe8441"
+
+
+def frozen_protocol():
+    content = FROZEN.read_bytes()
+    if hashlib.sha256(content).hexdigest() != FROZEN_SHA256:
+        raise ValueError("Frozen recovery protocol changed")
+    return json.loads(content)
+
+
 def scenarios(split):
+    """Replay the exact inputs used for the published trials on every platform."""
+    key = {"development": "development_scenarios", "evaluation": "scenarios"}[split]
+    for row in frozen_protocol()[key]:
+        case = recovery.Scenario(
+            **{
+                k: row[k]
+                for k in ("seed", "tick", "push_bw", "friction", "delay_ticks")
+            }
+        )
+        if case.describe() != row:
+            raise ValueError("Inconsistent frozen trial metadata")
+        yield case
+
+
+def sample_scenarios(split):
+    """Reconstruct the original draws for independent verification only."""
     rng = np.random.default_rng(SEEDS[split])
     count = 12 if split == "development" else 30
     # Balance directions and sample all three phases on both early strides.
@@ -126,11 +154,7 @@ def main():
     root = prepare(args.out)
     data = settings(args.split, models)
     if args.split == "evaluation":
-        frozen = json.loads(
-            (
-                Path(__file__).resolve().parents[1] / "docs/benchmarks/recovery-v1.json"
-            ).read_text()
-        )
+        frozen = frozen_protocol()
         if not matches_sources(data["sources"], frozen) or any(
             data[k] != frozen[k]
             for k in (

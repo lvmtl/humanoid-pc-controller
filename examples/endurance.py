@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from humanoid_pc.portable_walk import run
@@ -67,6 +68,7 @@ def main():
     results = []
     for name, profile, backend in cases:
         folder = args.out / f"{name}-{backend}"
+        start = time.perf_counter()
         try:
             result = run(
                 profile,
@@ -94,6 +96,9 @@ def main():
             if not summary.exists():
                 folder.mkdir(exist_ok=True)
                 summary.write_text(json.dumps(result, indent=2) + "\n")
+        (folder / "timing.json").write_text(
+            json.dumps({"elapsed_s": time.perf_counter() - start}) + "\n"
+        )
         results.append(
             {"model": name, "backend": backend, "profile_id": str(profile), **result}
         )
