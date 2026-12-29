@@ -28,6 +28,7 @@ jobs:
       - run: ruff check src tests examples setup.py
       - run: python examples/endurance_report.py --check
       - run: python examples/lite_report.py --check
+      - run: python examples/recovery_report.py --check
       - run: python -m build
       - run: python -m pip install dist/*.whl "mujoco==${{ matrix.mujoco }}"
       - run: python -m pytest -q

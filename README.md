@@ -64,6 +64,10 @@ A wrong foot name produces a specific suggestion before the simulation starts.
 
 Run a portable trial with `--diagnostics` to record per-joint torque, tracking error, foot slip and support changes. The [Lite gain study](docs/lite-gains.md) compares 56 short trials and eight 50-step walks. Lowering KP recovered both left-push cases but increased tracking error. An experimental simulator predictor completed all eight delayed trials using a known command queue.
 
+## Test recovery under disturbances
+
+The [recovery study](docs/recovery.md) compares a bounded support pause with the original controller across 150 pairs of randomized trials. Each trial records the push, foot loads, delay, gate decisions and final outcome. The experimental gate can stop a simulation when support fails to return within 250 ms.
+
 ## Stress-test a controller
 
 Does a controller still work when commands arrive 2 ms late? Run the same seven experiments on two robots through direct MuJoCo and virtual CAN.

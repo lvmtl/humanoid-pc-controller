@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- Added a simulation-only support gate with a shared pause budget, explicit deadline and controlled stop.
+- Published [paired recovery results](docs/recovery.md) for 30 held-out scenarios on each of five model and backend combinations.
+- Added reproducible development and evaluation batches, raw-trace checks, recovery timelines and paired bootstrap intervals.
+- Preserved the default walking controller and the walk-v1 scoring protocol.
+
 ## 1.4.0
 
 - Added optional `hpc portable-walk --diagnostics` traces and a failure report with the two preceding steps and the last five seconds.

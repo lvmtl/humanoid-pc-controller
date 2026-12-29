@@ -233,10 +233,12 @@ def trial(profile, backend, scenario, enabled, out, *, steps=4):
         walker.crouch = config.get("crouch", 0.009)
         walker.steps = steps
         # MuJoCo combines friction from both geometries. Set both contact parties.
-        model = robot.model
-        friction = scenario.friction if scenario else 1.0
-        model.geom_friction[model.geom_bodyid == 0, 0] = friction
-        model.geom_friction[np.isin(model.geom_bodyid, robot.foot_ids), 0] = friction
+        if scenario is not None:
+            model = robot.model
+            model.geom_friction[model.geom_bodyid == 0, 0] = scenario.friction
+            model.geom_friction[np.isin(model.geom_bodyid, robot.foot_ids), 0] = (
+                scenario.friction
+            )
         try:
             stop = measure(walker, scenario, gate, rows)
         finally:
