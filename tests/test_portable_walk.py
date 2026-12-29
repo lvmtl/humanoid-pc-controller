@@ -146,7 +146,7 @@ def test_partial_trace_on_error(tmp_path, monkeypatch):
     def fail(walker, tick):
         if tick == 7:
             raise RuntimeError("injected fault")
-        step(walker, tick)
+        return step(walker, tick)
 
     monkeypatch.setattr(Walker, "step", fail)
     with pytest.raises(RuntimeError, match="injected fault"):

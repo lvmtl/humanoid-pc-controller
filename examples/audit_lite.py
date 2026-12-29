@@ -13,6 +13,7 @@ from lite_gains import GAINS
 from humanoid_pc import portable_walk as walk
 from humanoid_pc import walk_suite as suite
 from humanoid_pc.run_diff import _pair
+from humanoid_pc.sweep import digest
 from humanoid_pc.topology import TopologyRobot
 
 
@@ -103,8 +104,18 @@ def verify(root):
         ("predictive", ["A", "D"], ["delay-2ms", "delay-6ms"]),
     ]:
         batch = json.loads((root / protocol / "matrix.json").read_text())
-        if batch["environment"] != result.get("short", batch)["environment"]:
+        # Editable installs may retain old distribution metadata. Preserve it
+        # and check actual simulator versions, model and loaded source separately.
+        environment = batch["environment"]
+        reference = result.get("short", batch)["environment"]
+        if any(
+            environment[key] != reference[key]
+            for key in ("python", "system", "architecture", "mujoco", "numpy")
+        ):
             raise ValueError("Mismatched environments")
+        for field, module in (("controller_sha256", walk), ("fixture_sha256", suite)):
+            if field in batch and batch[field] != digest(module):
+                raise ValueError(f"Unexpected source for {field}")
         if batch.get(
             "asset_sha256", suite.signature("berkeley-lite")
         ) != suite.signature("berkeley-lite"):
@@ -127,14 +138,14 @@ def verify(root):
             if protocol == "endurance":
                 if row["requested_steps"] != 50 or row["heading_gain"] != 0:
                     raise ValueError("Unexpected endurance settings")
-                digest = audit(folder / "trace.csv", row)
+                trace_hash = audit(folder / "trace.csv", row)
             else:
                 fill = "first_command" if protocol == "prefill" else "zero_torque"
                 if row["delay_fill"] != fill:
                     raise ValueError("Unexpected delay setup")
-                digest = verify_short(folder / "trace.csv", row)
+                trace_hash = verify_short(folder / "trace.csv", row)
             verify_telemetry(folder, row, limits)
-            entry["trace_sha256"] = digest
+            entry["trace_sha256"] = trace_hash
             print(protocol, *key, "verified", flush=True)
         result[protocol] = batch
     baseline = {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+
+- Added optional `hpc portable-walk --diagnostics` traces and a failure report with the two preceding steps and the last five seconds.
+- Published the [Lite gain study](docs/lite-gains.md) with 56 short trials, eight continuous walks and 16 delay experiments.
+- Retained the original default gains and the separate endurance profile after checking the tracking error tolerances.
+- Added an experimental simulation predictor for known torque delays, an audit of joint commands and scheduled reproduction in CI.
+
 ## 1.3.0
 
 - Added continuous portable walking for even step counts from 2 to 100 and a named Berkeley Lite endurance profile.

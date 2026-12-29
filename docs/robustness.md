@@ -13,7 +13,9 @@ python examples/verify_sweep.py runs/reference
 hpc compare-runs docs/benchmarks/walk-v1.json runs/reference --out runs/reproduction
 ```
 
-On v1.3, use `python examples/verify_sweep.py runs/reference --compare runs/reproduction` in place of the last two commands. This comparison allows the reviewed change that selects the portable trace columns for scoring and checks the original fixture, model and profile fingerprints.
+On v1.3 and v1.4, use `python examples/verify_sweep.py runs/reference --compare runs/reproduction` in place of the last two commands. This comparison allows the reviewed change that selects the portable trace columns for scoring and checks the original fixture, model and profile fingerprints.
+
+The [Lite gain study](lite-gains.md) uses the same short cases and tolerances. Its separate delay experiments test the initial queue contents and a simulator predictor.
 
 The two workers own independent MuJoCo sessions. The default is one process. Output order is stable. Use a new or empty directory for each command. To try one short experiment from any directory, run
 
