@@ -34,6 +34,10 @@ hpc portable-walk runs/g1-input/profile.yaml --out runs/g1
 
 The first G1 trial with the default gains lost balance. Lowering the gains allowed one step, but the knees approached full extension during the first transfer. Increasing the crouch from 0.9% to 2.5% of initial base height kept the legs bent enough for the four-step trial. G1 uses spherical foot contacts, which the adapter now handles alongside boxes and cylinders. The G1 result covers direct MuJoCo only.
 
+## Port Booster T1
+
+The [T1 integration log](booster-t1.md) covers a fourth model with a separate profile and a direct MuJoCo check.
+
 ## Adapt your model
 
 Start with `hpc inspect path/to/robot.xml --write-profile runs/custom.yaml`. The [inspection guide](inspection.md) covers automatic suggestions and profile repair. For manual setup, follow these steps.

@@ -1,0 +1,7 @@
+model: menagerie/booster_t1/t1.xml
+feet: [left_foot_link, right_foot_link]
+seed: {Left_Knee_Pitch: 0.25, Right_Knee_Pitch: 0.25}
+kp: 0.7
+kd: 0.08
+crouch: 0.04
+torque_limit: 50

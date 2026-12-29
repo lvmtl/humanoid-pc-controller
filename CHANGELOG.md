@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+
+- Added a configuration-only Booster T1 example and recorded the import, support and walking checks.
+- Added an offline Lite comparison with aligned plots, a time cursor and the first failure marker.
+- Improved foot inference when a lower collider uses an unsupported shape.
+- Cached completed stride offsets and added planner equivalence checks and performance measurements.
+
 ## 1.5.1
 
 - Replay frozen disturbance parameters directly across platforms and check the random generator separately.

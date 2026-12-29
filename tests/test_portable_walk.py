@@ -202,3 +202,37 @@ def test_endurance_documentation():
     subprocess.run(
         [sys.executable, EXAMPLES / "endurance_report.py", "--check"], check=True
     )
+
+
+def test_cached_stride_boundaries(monkeypatch):
+    from humanoid_pc.portable_walk import schedule
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "examples"))
+    from profile_walk import reference
+
+    for steps in (2, 4, 50, 100):
+        for k in range(steps):
+            for offset in (0, 3.1, 3.2, 3.8, 4.4, 4.5, 7.6):
+                t = 1 + k * 4.5 + offset
+                for instant in (t - 0.002, t, t + 0.002):
+                    a = reference(instant, 0.777, 1.25, steps)
+                    b = schedule(instant, 0.777, 1.25, steps)
+                    for expected, actual in zip(a, b, strict=True):
+                        np.testing.assert_array_equal(actual, expected)
+
+
+def test_published_comparison_matches_lite_manifest():
+    root = EXAMPLES.parent
+    page = (root / "docs/reports/lite.html").read_text()
+    trials = json.loads(page.split("const trials=", 1)[1].split(", colors=", 1)[0])
+    reference = json.loads((root / "docs/benchmarks/lite-v14.json").read_text())
+    rows = [
+        r
+        for r in reference["endurance"]["trials"]
+        if r["group"] in ("A", "D") and r["backend"] == "mujoco"
+    ]
+    for trial, row in zip(trials, rows, strict=True):
+        assert trial["digest"] == row["trace_sha256"]
+        assert trial["failure"] == row["first_failure_s"]
+        assert trial["steps"] == [round(event[0], 3) for event in row["steps"]]
+        assert trial["samples"][-1][0] == row["simulated_s"]

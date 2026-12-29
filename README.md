@@ -24,6 +24,19 @@ hpc inspect op3 --support --walk --out runs/op3
 
 Open `runs/op3/report.md` to see the model checks, balance result and four measured steps. For machine-readable results use `report.json`.
 
+## Model compatibility
+
+| Profile | Source | Direct MuJoCo | Virtual CAN |
+| --- | --- | --- | --- |
+| ROBOTIS OP3 | Packaged | 4 and 50 steps | 4 and 50 steps |
+| Berkeley Humanoid Lite | Packaged | 4 steps, 50 with endurance gains | 4 steps, 50 with endurance gains |
+| Unitree G1 | External | 4 and 50 steps | Encoder range exceeded |
+| Booster T1 | External | 4 and 50 steps | Shoulder encoder range exceeded |
+
+The [T1 integration log](docs/booster-t1.md) shows the generated profile, gain trials and limitations. For a failed walk, download the [offline Lite comparison](docs/reports/lite.html) and open it locally. It aligns the original 13-step failure and the 50-step candidate by simulation time.
+
+The [planner benchmark](docs/performance.md) reports the timing and exact trace comparisons at 4, 50 and 100 steps.
+
 ## Walk for 50 steps
 
 <!-- endurance:start -->

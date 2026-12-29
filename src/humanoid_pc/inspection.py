@@ -69,8 +69,23 @@ def _candidate_feet(robot):
             continue
         try:
             heights[i] = sole_bottom(m, d, i)
-        except ModelIssue:
-            continue
+        except ModelIssue as error:
+            if error.code != "SOLE_SHAPE":
+                continue
+            # Include unsupported low colliders in the search. Otherwise an
+            # ankle capsule can be skipped in favor of an upper leg cylinder.
+            for geom in np.flatnonzero(m.geom_bodyid == i):
+                if not ((m.geom_contype[geom] | m.geom_conaffinity[geom]) & 1):
+                    continue
+                if m.geom_type[geom] != mj.mjtGeom.mjGEOM_CAPSULE:
+                    continue
+                radius, half_length = m.geom_size[geom, :2]
+                bottom = (
+                    d.geom_xpos[geom, 2]
+                    - radius
+                    - half_length * abs(d.geom_xmat[geom, 8])
+                )
+                heights[i] = min(heights.get(i, np.inf), bottom)
     if not heights:
         return []
     cutoff = min(heights.values()) + 0.005
@@ -401,6 +416,13 @@ class Inspection:
                     )
                     detail = f"{len(result['steps'])} measured steps, {result['distance_m'] * 1000:.1f} mm"
                     fix = "Review knee seeds, crouch and tracking gains against the trace."
+                    if not result["checks"]["upright"]:
+                        fix = (
+                            "Check support and clipping in --diagnostics. Try a lower kp "
+                            "with a matched kd on a separate profile and repeat the walk."
+                        )
+                    elif not result["checks"]["forward"]:
+                        fix = "Compare foot travel and slip before changing gains or crouch."
                 detail += f", peak tilt {result['peak_tilt_deg']:.3f} deg."
                 failed = [k for k, v in result["checks"].items() if not v]
                 if failed:

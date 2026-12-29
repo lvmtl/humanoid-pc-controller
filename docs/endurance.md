@@ -52,6 +52,18 @@ A step needs at least 200 ms of unloading below 1 N while the other foot support
 
 The base must remain below 5° tilt with only the feet touching the floor. The first violation is recorded separately from the early termination threshold of 15°. A pass also requires both feet loaded above 20% of body weight and base speed below 0.02 m/s throughout the final second. The reported forward distance uses mean base position over the last observed second. In a truncated run this window includes the loss of balance.
 
+## Compare two recorded walks
+
+Run the following commands from the repository root with fresh output directories. The original profile returns a failed walking verdict and preserves its trace. Run the second and third commands after that result.
+
+```sh
+hpc portable-walk berkeley-lite --steps 50 --diagnostics --out runs/original
+hpc portable-walk berkeley-lite-endurance --steps 50 --diagnostics --out runs/candidate
+python examples/compare_walk.py runs/original runs/candidate --out runs/comparison.html
+```
+
+Open the HTML file locally. The plot uses the same simulation time for both trials and marks the first failed check. It samples the 500 Hz traces at 50 Hz for display and keeps the measured event times. The [sample](reports/lite.html) uses the archived Lite trials. The only profile changes are KP from 8 to 4 and KD from 0.35 to 0.25.
+
 ## Heading feedback
 
 Use `--heading-gain 0.8` to test yaw correction. The controller rotates both foot orientation targets against measured base yaw, capped at 0.2 radians. The default gain is zero. Compare lateral displacement and measured steps before enabling correction on a new model. Peak lateral excursion includes normal side-to-side weight transfer.

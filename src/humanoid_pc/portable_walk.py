@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import platform
+from functools import lru_cache
 from pathlib import Path
 
 import mujoco as mj
@@ -18,12 +19,26 @@ PROFILES = Path(__file__).with_name("assets") / "walking"
 BUILTIN_PROFILES = (*MODELS, "berkeley-lite-endurance")
 
 
+@lru_cache(maxsize=32)
+def _completed_strides(height, step_scale, steps):
+    # Accumulate in the same order as the original loop to preserve rounding.
+    advance = [0.0, 0.0]
+    offsets = [tuple(advance)]
+    for k in range(steps):
+        advance[k % 2] += 0.028 * height * step_scale * (1 if k in (0, steps - 1) else 2)
+        offsets.append(tuple(advance))
+    return offsets
+
+
 def schedule(t, height, step_scale=1.0, steps=4):
     """Transfer load before each swing and close the stance on the final step."""
     shift = 0.0
-    advance = np.zeros(2)
+    # The preceding transfer can overlap the active step for up to 3.1 s.
+    active = max(0, min(steps, int((t - 1) // 4.5)))
+    start = max(0, active - 1)
+    advance = np.array(_completed_strides(height, step_scale, steps)[start], dtype=float)
     lift = np.zeros(2)
-    for k in range(steps):
+    for k in range(start, min(steps, active + 1)):
         a = t - 1 - k * 4.5
         side = k % 2
         shift += (-1) ** side * (smooth(a / 3.1) - smooth((a - 4.5) / 3.1))

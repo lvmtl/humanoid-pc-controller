@@ -1,5 +1,5 @@
 include CONTRIBUTING.md CHANGELOG.md
-recursive-include docs *.md *.gif *.json
+recursive-include docs *.md *.gif *.json *.html
 recursive-include examples *.py *.yaml
 recursive-include src/humanoid_pc/assets/walking *.yaml
 recursive-include src/humanoid_pc/assets/open_models *.xml *.urdf *.stl LICENSE

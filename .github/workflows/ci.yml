@@ -134,8 +134,16 @@ jobs:
         with:
           repository: google-deepmind/mujoco_menagerie
           ref: 0b8773ab17a2472e819ac366cd9f73d4df352435
-          sparse-checkout: unitree_g1
+          sparse-checkout: |
+            unitree_g1
+            booster_t1
           path: menagerie
+      - name: Verify the external Booster T1 profile
+        if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          cp examples/t1-walk.yaml t1.yaml
+          hpc inspect --profile t1.yaml --support --walk --out runs/t1
+          hpc portable-walk t1.yaml --steps 50 --out runs/t1-50
       - name: Repeat and audit the full endurance matrix
         if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
@@ -165,6 +173,7 @@ jobs:
           python examples/lite_gains.py prefill --jobs 2 --out runs/lite/prefill
           python examples/lite_delay.py --jobs 2 --out runs/lite/predictive
           python examples/audit_lite.py runs/lite
+          python examples/compare_walk.py runs/lite/endurance/A/mujoco/endurance runs/lite/endurance/D/mujoco/endurance --out runs/lite-comparison.html
       - uses: actions/upload-artifact@v6
         if: always()
         with:

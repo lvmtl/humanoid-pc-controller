@@ -1,0 +1,750 @@
+{
+  "revision": "0b8773ab17a2472e819ac366cd9f73d4df352435",
+  "license": "Apache-2.0",
+  "source_sha256": "10fb8b71033e485504c6a5006c3dbab4657a162554e4c0579b762037dd8f6c37",
+  "mesh_sha256": {
+    "assets/AL1.stl": "43f5d268152b3c169d34731545ddfa2a510a7e16f209a2a80f8ba9ae0e1a40aa",
+    "assets/AL2.stl": "4bca60adb29c73f701350abd23e8a8d660dc61e87c5163a80157650dd3ad88c3",
+    "assets/AL3.stl": "bfdf5611dfe90f8e02b07b037c36a244f4ce7184b45113371ef46e624fb30854",
+    "assets/AR1.stl": "6dbbd3dab4486600747be9d0e7f8523d67bf00d24d0dc9c23db1766c4d808fcf",
+    "assets/AR2.stl": "0499136785fe1bc0289d9e503e1e0ea48f5a63420a2e45b0fcd9e6b3bcf8f999",
+    "assets/AR3.stl": "92330bd8286fe420fb76949ee4c5d5bdec2e6bb30426acdc4d6fae9257464631",
+    "assets/Ankle_Cross_Left.stl": "e6ec38741838475834c147f2ad18196c0254741e602c2b676f888fd12b5d7981",
+    "assets/Ankle_Cross_Right.stl": "b15d91f0f2470fc4d5634db906a3d7efaf1f700302e6671824494da8faf50308",
+    "assets/H1.stl": "527a2e426db4e3d476a195754764b7f9565a950b809a34e47618f177b139c3f2",
+    "assets/H2.stl": "9cbf4fe83a721c809de65b1f0d0a379314f4523f7e2f8af7f0edc27c2ce385aa",
+    "assets/Hip_Pitch_Left.stl": "7bcb8be569aeb5379cb75a0827d682bc1d73a52a7f515d3aeffece43842c33c9",
+    "assets/Hip_Pitch_Right.stl": "054d579c3c6ccc1f97aaf1461d802dec748ce1bf26c6fdd289283a2d0dbb2032",
+    "assets/Hip_Roll_Left.stl": "72dbd65bdb4e87444c8e538474f631d63bf8c0960922517456b8cf2be9e1d0f0",
+    "assets/Hip_Roll_Right.stl": "d715a7649ea4bf20d7ee17b3a57bae31732e467b9da1053fee2242c90f50980f",
+    "assets/Hip_Yaw_Left.stl": "d588e0467094811e74ae1962fcb0eb669f9b50b74022e96a738bdc8e807e03a7",
+    "assets/Hip_Yaw_Right.stl": "5135f2fd5707364583d283e2fb21845054f3548c224f48e1f0a3d78ed3453497",
+    "assets/Shank_Left.stl": "6ae8dd7f88cb70a4a3cb3972cad4035a76f1604fd73ea66e285da553b3703c40",
+    "assets/Shank_Right.stl": "dc66a8a0e2e31e413884a053e427d9b5007bef4508986587916a638a8a448599",
+    "assets/Trunk.stl": "39d9610b23ef8ac7ea4343231a499f9c485903bede62df9729a2cd1254fede8f",
+    "assets/Waist.stl": "2fe0a9ccfc284beca402e554db38e83022592192afa00f02db13cb374ffe9fbc",
+    "assets/left_foot_link.stl": "82d653e30c0ae2e588c3c539266c9a1fee20e711448e13598f25384c7dc562ca",
+    "assets/left_hand_link.stl": "34df992aed438446481cfa20e78327810cd5cc5ecbb4a6f32ba2bf625462f53d",
+    "assets/right_foot_link.stl": "78440aa4bab7c397b8e507431b44b814e4cb89db0d03455f83ae54e3157cf15b",
+    "assets/right_hand_link.stl": "c5a73e493e17db7611a81785f80c01167f51018271b4042f72fa8d2351d8b0eb"
+  },
+  "auto_profile": {
+    "feet": [
+      "left_foot_link",
+      "right_foot_link"
+    ],
+    "seed": {
+      "Left_Knee_Pitch": 0.25,
+      "Right_Knee_Pitch": 0.25
+    }
+  },
+  "auto_walk": {
+    "kp": 8.0,
+    "kd": 0.35,
+    "crouch": 0.009,
+    "torque_limit": 5.0,
+    "passed": false,
+    "checks": {
+      "alternating_steps": false,
+      "complete": false,
+      "forward": false,
+      "upright": false,
+      "stopped": false
+    },
+    "samples": 713,
+    "peak_tilt_deg": 15.036134220615466,
+    "distance_m": -0.026250489503345017,
+    "first_failure_s": 1.2480000000000009,
+    "simulated_s": 1.426,
+    "steps": 0,
+    "trace_sha256": "c6e273fe8036dd8e486f5f023e258bac3a7d3c90aefb578be01c77bdaf25e75d"
+  },
+  "trials": [
+    {
+      "kp": 0.5,
+      "kd": 0.05,
+      "crouch": 0.035,
+      "torque_limit": 100,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.7919964761442735,
+      "distance_m": 0.028521938928695905,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "864195f2e36f015a98800cd5e76525039f030661ddc29466965441afb57f14b8"
+    },
+    {
+      "kp": 0.65,
+      "kd": 0.07,
+      "crouch": 0.04,
+      "torque_limit": 50,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 3.8600621844325413,
+      "distance_m": 0.034206574928475626,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "d32448375afac93320840fc03acce02c97f8c47b6e521505d29708e1abcea2a6"
+    },
+    {
+      "kp": 0.7,
+      "kd": 0.08,
+      "crouch": 0.035,
+      "torque_limit": 100,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.2054563983964846,
+      "distance_m": 0.02107429293584231,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "c7482ebce790a56f7f4bc18d1451febc58a0780e8f98c3269d26e48e884084d5"
+    },
+    {
+      "kp": 0.7,
+      "kd": 0.08,
+      "crouch": 0.04,
+      "torque_limit": 50,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 3.5824960629455536,
+      "distance_m": 0.03135475938867265,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "0ceb45e4adb143f89e8e882e9eff7f89034c73e5aea3f806db1922983cfbe8bc"
+    },
+    {
+      "kp": 0.7,
+      "kd": 0.08,
+      "crouch": 0.04,
+      "torque_limit": 80,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.4774131725076103,
+      "distance_m": 0.023917410054938314,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "f1a2a8e5b1e00ad661558c14e8fe4205e961cfd832c4c67b16be925c45a63b96"
+    },
+    {
+      "kp": 0.75,
+      "kd": 0.08,
+      "crouch": 0.035,
+      "torque_limit": 45,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 3.7836240173957183,
+      "distance_m": 0.03567373825775685,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "260b498f2378d087b90081fd3194a39ae064636d05792edb21718f17083777de"
+    },
+    {
+      "kp": 0.8,
+      "kd": 0.09,
+      "crouch": 0.04,
+      "torque_limit": 45,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 3.510438934215779,
+      "distance_m": 0.03112821781180158,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "cc2954bea224fa2cf8e6b156c298929e86c0c0fecf0beb19c3a074980324036f"
+    },
+    {
+      "kp": 0.8,
+      "kd": 0.09,
+      "crouch": 0.04,
+      "torque_limit": 55,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.9603624535538926,
+      "distance_m": 0.027570808770085196,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "c094d39c8bfd2560b9d63d0e795453015376f6c43408f811253478fcef99318f"
+    },
+    {
+      "kp": 0.8,
+      "kd": 0.1,
+      "crouch": 0.04,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.710368595112623,
+      "distance_m": 0.024613678362732167,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "93fde5f3ea6d6eab57965389126f7a2ed6e316eed001292313f35ef833856030"
+    },
+    {
+      "kp": 0.85,
+      "kd": 0.09,
+      "crouch": 0.035,
+      "torque_limit": 90,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.118376433920327,
+      "distance_m": 0.02001601006367014,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "105b1bd274a2a45c84b9b6a8ca4fd57caa3b3ddbe645840217f2f3a953251ba7"
+    },
+    {
+      "kp": 0.9,
+      "kd": 0.1,
+      "crouch": 0.04,
+      "torque_limit": 50,
+      "passed": true,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": true,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.907236763822377,
+      "distance_m": 0.02738788412143178,
+      "first_failure_s": null,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "a1d039090c35fcb3c52431170ef19ae96a4503659df58bd14e56d0572752fc4d"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.01,
+      "torque_limit": 30,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": false,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 7.349200804568968,
+      "distance_m": 0.002590870317625681,
+      "first_failure_s": 4.935999999999678,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "73e1f9c389b6dd386eb3e9e61a9ec105a75995704950011eaedc70e60c828c44"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.025,
+      "torque_limit": 5,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false
+      },
+      "samples": 932,
+      "peak_tilt_deg": 15.046594907456734,
+      "distance_m": -0.08284025999604527,
+      "first_failure_s": 1.2220000000000009,
+      "simulated_s": 1.864,
+      "steps": 0,
+      "trace_sha256": "b327b0d33e4de2d1a05574793d825c98a4f782c36f68c800682833ee83e4fa5c"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.025,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 1.6669125355527954,
+      "distance_m": 0.0019009509372801324,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "7fa38560fe9cdb559de2660196b23d22dd7bf6eafbf8a32fb2103ee7d9780be1"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.04,
+      "torque_limit": 100,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false
+      },
+      "samples": 703,
+      "peak_tilt_deg": 15.036927542265348,
+      "distance_m": -0.03469407555433876,
+      "first_failure_s": 0.8960000000000007,
+      "simulated_s": 1.4060000000000001,
+      "steps": 0,
+      "trace_sha256": "c3fc91b29427c81199b426e934f84abdaf00f10f51f1ba5309aa5d46c3f45830"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.04,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.4398651453670013,
+      "distance_m": 0.024073997635931498,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "3bd8e21472ef74f9348d4ee72a124055da0cecb1111471e8230cfc5ea5279331"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.04,
+      "torque_limit": 80,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 1.9952474554331234,
+      "distance_m": 0.019024705577997646,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "99b32f523bfd4db3a4859a75b0a509941ebd7f8a51c89c82b8d7b29d6784e9e0"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.045,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.4729861601943717,
+      "distance_m": 0.022633663222884803,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "eb1e574519017085fce794b7323db9aa622ac47f8971ad1ed37f209b7ec5e5d9"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.05,
+      "torque_limit": 50,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.9537158300715936,
+      "distance_m": 0.02399427859792438,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "c8318f02a2bd4da4c035ca212b5e63dcd863872953b0221a5f976aba92e707fd"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.05,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.5441142443829214,
+      "distance_m": 0.021344491184276046,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "b43bdeebb5e7af60fd646a049b0a4144f39c71a130d5c2849d656cc16083f95b"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.05,
+      "torque_limit": 70,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.254863070193009,
+      "distance_m": 0.018986299079678637,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "95b05a93c97a2653900f0f078ccffb545f81e0a719f5ee30fca69cf24099cb6a"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.05,
+      "torque_limit": 80,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.0424227099972203,
+      "distance_m": 0.0172953058859768,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "45153dc32e220bbb4c107dc6bf3e5edc0bb8f40ddf6d703624f18d071f50a10f"
+    },
+    {
+      "kp": 1,
+      "kd": 0.1,
+      "crouch": 0.06,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.7352939958679525,
+      "distance_m": 0.01876742275211168,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "8ac015145c97783e1603e71ff38673a5ffcfb4a001e75a9c2dfb4083529fe917"
+    },
+    {
+      "kp": 1,
+      "kd": 0.12,
+      "crouch": 0.05,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 2.459144297569966,
+      "distance_m": 0.019411432066345182,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "7ae9bdf1d382e1fc5aa117038b4df09f30c456c6f05e4bdac71f3238a9e182d5"
+    },
+    {
+      "kp": 2,
+      "kd": 0.15,
+      "crouch": 0.015,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false
+      },
+      "samples": 3253,
+      "peak_tilt_deg": 15.042479719525714,
+      "distance_m": -0.00887752038851943,
+      "first_failure_s": 6.46599999999951,
+      "simulated_s": 6.506,
+      "steps": 1,
+      "trace_sha256": "f87432a528667778c6515f6bdace888106c318fb51de3a46d38d114e9401d3d6"
+    },
+    {
+      "kp": 2,
+      "kd": 0.15,
+      "crouch": 0.025,
+      "torque_limit": 40,
+      "passed": false,
+      "checks": {
+        "alternating_steps": true,
+        "complete": true,
+        "forward": false,
+        "upright": true,
+        "stopped": true
+      },
+      "samples": 12500,
+      "peak_tilt_deg": 1.57696364148501,
+      "distance_m": 0.007737505833323521,
+      "first_failure_s": 24.999999999997023,
+      "simulated_s": 25.0,
+      "steps": 4,
+      "trace_sha256": "c9ac49ae5725cb9ac3548f12a559ac9fc8bdfd9455cfd7b7fca44f78cebd7f2b"
+    },
+    {
+      "kp": 4,
+      "kd": 0.25,
+      "crouch": 0.009,
+      "torque_limit": 5,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false
+      },
+      "samples": 890,
+      "peak_tilt_deg": 15.095829446389835,
+      "distance_m": -0.027197983277861243,
+      "first_failure_s": 1.5980000000000012,
+      "simulated_s": 1.78,
+      "steps": 0,
+      "trace_sha256": "58ad9c8fcbf5f5eec97a2fd104eed33285282cb5733c67ae213c73beaa0944d7"
+    },
+    {
+      "kp": 4,
+      "kd": 0.25,
+      "crouch": 0.025,
+      "torque_limit": 60,
+      "passed": false,
+      "checks": {
+        "alternating_steps": false,
+        "complete": false,
+        "forward": false,
+        "upright": false,
+        "stopped": false
+      },
+      "samples": 650,
+      "peak_tilt_deg": 15.040311522098001,
+      "distance_m": -0.056167052571066745,
+      "first_failure_s": 0.8520000000000006,
+      "simulated_s": 1.3,
+      "steps": 0,
+      "trace_sha256": "458019f006544a83c98e2c76dd70bc1f10f72b147e7052d46768e5c029720b99"
+    }
+  ],
+  "verified_walk": {
+    "kp": 0.7,
+    "kd": 0.08,
+    "crouch": 0.04,
+    "torque_limit": 50,
+    "passed": true,
+    "checks": {
+      "alternating_steps": true,
+      "complete": true,
+      "forward": true,
+      "upright": true,
+      "stopped": true
+    },
+    "samples": 12500,
+    "peak_tilt_deg": 3.5824960629455536,
+    "distance_m": 0.03135475938867265,
+    "first_failure_s": null,
+    "simulated_s": 25.0,
+    "steps": 4,
+    "trace_sha256": "0ceb45e4adb143f89e8e882e9eff7f89034c73e5aea3f806db1922983cfbe8bc"
+  },
+  "long_walk": {
+    "kp": 0.7,
+    "kd": 0.08,
+    "crouch": 0.04,
+    "torque_limit": 50,
+    "passed": true,
+    "checks": {
+      "alternating_steps": true,
+      "complete": true,
+      "forward": true,
+      "upright": true,
+      "stopped": true
+    },
+    "samples": 116000,
+    "peak_tilt_deg": 3.89654262530867,
+    "distance_m": 1.035710200007236,
+    "first_failure_s": null,
+    "simulated_s": 232.0,
+    "steps": 50,
+    "trace_sha256": "1006cb0f6ac1527066c53ce391fc1f573d772a46a3ad8cd8674ba770a5f96fc0"
+  },
+  "inspection": [
+    {
+      "status": "PASS",
+      "code": "MODEL",
+      "message": "MJCF, 23 hinges, 31.614 kg in the anchored fixture.",
+      "fix": ""
+    },
+    {
+      "status": "WARN",
+      "code": "ENCODER_RANGE",
+      "message": "Left_Shoulder_Pitch: home 0.000 rad, ratio 5, needs [-16.550, 6.100] rad, DM4310 allows \u00b112.5 rad.",
+      "fix": "Use direct MuJoCo or review effort limits and transmission. Do not clip joint travel."
+    },
+    {
+      "status": "WARN",
+      "code": "ENCODER_RANGE",
+      "message": "Right_Shoulder_Pitch: home 0.000 rad, ratio 5, needs [-16.550, 6.100] rad, DM4310 allows \u00b112.5 rad.",
+      "fix": "Use direct MuJoCo or review effort limits and transmission. Do not clip joint travel."
+    },
+    {
+      "status": "PASS",
+      "code": "FEET",
+      "message": "Active sole colliders on left_foot_link and right_foot_link.",
+      "fix": ""
+    },
+    {
+      "status": "PASS",
+      "code": "IK",
+      "message": "left_foot_link: 0.003 mm residual for a 2 mm forward target.",
+      "fix": ""
+    },
+    {
+      "status": "PASS",
+      "code": "IK",
+      "message": "right_foot_link: 0.003 mm residual for a 2 mm forward target.",
+      "fix": ""
+    },
+    {
+      "status": "PASS",
+      "code": "BASE_POSE",
+      "message": "Floating base at 0.677 m, tilt 0.00 deg.",
+      "fix": ""
+    },
+    {
+      "status": "PASS",
+      "code": "SUPPORT",
+      "message": "Six-second support, peak tilt 0.305 deg.",
+      "fix": ""
+    },
+    {
+      "status": "PASS",
+      "code": "WALK",
+      "message": "4 measured steps, 31.4 mm, peak tilt 3.582 deg.",
+      "fix": ""
+    }
+  ]
+}

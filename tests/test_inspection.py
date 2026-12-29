@@ -245,3 +245,25 @@ def test_overlap_warning_identifies_each_body_pair_once():
             and c["status"] == "WARN"
             for c in contacts
         )
+
+
+def test_unsupported_lower_feet_do_not_select_upper_legs(tmp_path):
+    path = tmp_path / "capsules.xml"
+    source = SMALL
+    for side in ("left", "right"):
+        upper = f'<joint name="{side}_knee"'
+        start = source.index("<geom", source.index(upper))
+        end = source.index("/>", start) + 2
+        source = (
+            source[:end]
+            + f"""
+        <body name="{side}_ankle" pos="0 0 -.2">
+          <joint name="{side}_ankle_joint" type="hinge"/>
+          <geom type="capsule" size=".03 .06"/>
+        </body>"""
+            + source[end:]
+        )
+    path.write_text(source)
+    report = inspect_model(path)
+    assert report["foot_candidates"] == ["left_ankle", "right_ankle"]
+    finding(report, "SOLE_SHAPE")
