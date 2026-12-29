@@ -132,6 +132,6 @@ When both runs stop early, compare time to stop with a 0.1 s tolerance. When bot
 
 Pull requests run the wheel and boundary tests on Ubuntu and macOS. Main adds the full walk-v1 comparison and the packaged 50-step trials. Each runner retains test results and available traces.
 
-Weekly and manual runs also compare both platforms with MuJoCo 4.2.0 and NumPy 2.5.5, replay the pinned G1 and endurance sets, audit the recovery development cases, and collect exploratory 100-step traces and timing summaries. A failed walking verdict in the exploratory set remains visible in the audit. An execution error or missing trace fails the job.
+Weekly and manual runs also compare Ubuntu and macOS on Apple Silicon with MuJoCo 4.2.0 and NumPy 2.5.5, replay the pinned G1 and endurance sets, audit the recovery development cases, and collect exploratory 100-step traces and timing summaries. A failed walking verdict in the exploratory set remains visible in the audit. An execution error or missing trace fails the job.
 
 For a release candidate, start the CI workflow manually with `release_candidate` enabled. This adds the frozen recovery evaluation and the five nominal recovery checks from a fresh wheel installation. The [recovery protocol](recovery.md) describes the reference and cross-platform checks.
