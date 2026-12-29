@@ -177,14 +177,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest, macos-26-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: python -m pip install --only-binary=mujoco-core,mujoco-studio . "mujoco==4.2.0" "numpy==2.5.5"
+      - run: python -m pip install . "mujoco==3.10.0" "numpy==2.5.5"
       - run: hpc sweep --suite walk-v1 --revision "$GITHUB_SHA" --jobs 2 --out runs/platform
       - run: python examples/verify_sweep.py runs/platform
       - uses: actions/upload-artifact@v6
@@ -203,14 +203,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: python -m pip install . "mujoco==4.2.0" "numpy==2.5.5"
+      - run: python -m pip install . "mujoco==3.10.0" "numpy==2.5.5"
       - uses: actions/download-artifact@v8
         with:
           pattern: platform-*
           path: runs
       - name: Compare identical simulator versions across platforms
         run: |
-          python -c 'from humanoid_pc.run_diff import compare; compare("runs/platform-ubuntu-latest", "runs/platform-macos-15", "runs/diff")'
+          python -c 'from humanoid_pc.run_diff import compare; compare("runs/platform-ubuntu-latest", "runs/platform-macos-26-intel", "runs/diff")'
       - uses: actions/upload-artifact@v6
         with:
           name: platform-diff
