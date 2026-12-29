@@ -101,7 +101,7 @@ def write_json(path, data):
     )
 
 
-def measure(walker, case, rows):
+def measure(walker, case, rows, *, recorder=None, prefill=False):
     robot = walker.robot
     delay = TorqueDelay(case.delay_ticks, len(robot.names))
     if robot.model.opt.timestep != DT:
@@ -111,6 +111,8 @@ def measure(walker, case, rows):
         robot.data.xfrc_applied[1, 1] = force
         raw = walker.command(tick, case.step_scale)
         clipped = np.clip(raw, -robot.limits, robot.limits)
+        if prefill and tick == 0:
+            delay.queue = deque(clipped.copy() for _ in range(case.delay_ticks))
         dispatched = delay.dispatch(clipped)
         trip = None
         try:
@@ -133,6 +135,8 @@ def measure(walker, case, rows):
         if not np.isfinite(row).all():
             raise RuntimeError("non-finite observation")
         rows.append(row)
+        if recorder is not None:
+            recorder.record(tick, row, raw, clipped, dispatched, trip)
         if trip:
             return trip
         if row[10] > PROTOCOL["stop_tilt_deg"]:

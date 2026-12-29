@@ -118,6 +118,11 @@ def main():
     portable.add_argument(
         "--heading-gain", type=float, default=0.0, help="Bounded yaw correction, 0 to 1"
     )
+    portable.add_argument(
+        "--diagnostics",
+        action="store_true",
+        help="Record joint torques, support and failure timing",
+    )
     portable.add_argument("--out", type=Path, default=Path("runs/portable-walk"))
     omni = commands.add_parser("omni", help="Finch 18 body-frame velocity sequence")
     omni.add_argument(
@@ -199,6 +204,7 @@ def main():
                 args.out,
                 steps=args.steps,
                 heading_gain=args.heading_gain,
+                diagnostics=args.diagnostics,
             )
             print(
                 f"{len(report['steps'])} measured steps | {report['distance_m']:.4f} m | {args.out}/summary.json"

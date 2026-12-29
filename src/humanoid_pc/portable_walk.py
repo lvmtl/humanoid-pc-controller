@@ -119,6 +119,7 @@ class Walker:
         t = tick * 0.002
         shift, advance, lift = schedule(t, self.height, step_scale, self.steps)
         lateral = (self.feet[1, 1] - self.com[1]) * shift
+        self.shift = shift
         if tick % 5 == 0:
             if self.heading_gain:
                 # Counter yaw drift with bounded world-frame foot targets.
@@ -176,7 +177,10 @@ class Walker:
 
     def step(self, tick):
         limits = self.robot.limits
-        self.apply(np.clip(self.command(tick), -limits, limits))
+        raw = self.command(tick)
+        clipped = np.clip(raw, -limits, limits)
+        self.apply(clipped)
+        return raw, clipped
 
 
 TRACE_FIELDS = [
@@ -355,14 +359,22 @@ def load_profile(profile):
     return source, config
 
 
-def run(profile, backend, out, *, steps=4, heading_gain=0.0):
+def run(profile, backend, out, *, steps=4, heading_gain=0.0, diagnostics=False):
     source, config = load_profile(profile)
     return run_config(
-        source, config, backend, out, steps=steps, heading_gain=heading_gain
+        source,
+        config,
+        backend,
+        out,
+        steps=steps,
+        heading_gain=heading_gain,
+        diagnostics=diagnostics,
     )
 
 
-def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
+def run_config(
+    source, config, backend, out, *, steps=4, heading_gain=0.0, diagnostics=False
+):
     """Run a validated configuration, including one prepared in memory."""
     validate_steps(steps)
     if type(heading_gain) not in (float, int) or not 0 <= heading_gain <= 1:
@@ -375,7 +387,7 @@ def run_config(source, config, backend, out, *, steps=4, heading_gain=0.0):
     with (out / "trace.csv").open("x", newline="") as stream:
         try:
             report = _simulate(
-                stream, rows, source, config, backend, steps, heading_gain
+                stream, rows, source, config, backend, steps, heading_gain, diagnostics
             )
         except (Exception, KeyboardInterrupt) as error:
             status = (
@@ -409,34 +421,50 @@ def _save(out, report):
     pending.replace(out / "summary.json")
 
 
-def _simulate(stream, rows, source, config, backend, steps, heading_gain):
+def _simulate(stream, rows, source, config, backend, steps, heading_gain, diagnostics):
     feet = config["feet"]
     if len(feet) != 2 or feet[0] == feet[1]:
         raise ValueError("expected two different feet")
-    with TopologyRobot(
-        source,
-        backend=backend,
-        feet=config["feet"],
-        torque_limit=config.get("torque_limit", 5.0),
-    ) as robot:
+    from contextlib import ExitStack
+
+    with ExitStack() as stack:
+        robot = stack.enter_context(
+            TopologyRobot(
+                source,
+                backend=backend,
+                feet=config["feet"],
+                torque_limit=config.get("torque_limit", 5.0),
+            )
+        )
         walker = Walker(
             robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
         )
         walker.crouch = config.get("crouch", 0.009)
         walker.steps = steps
         walker.heading_gain = heading_gain
+        if diagnostics:
+            from .walk_diagnostics import Diagnostics
+
+            recorder = stack.enter_context(
+                Diagnostics(walker, Path(stream.name).parent)
+            )
         writer = csv.writer(stream)
         writer.writerow(TRACE_FIELDS)
         for tick in range(3500 + 2250 * steps):
-            walker.step(tick)
-            row = observe(walker)
+            raw, clipped = walker.step(tick)
+            row = observe(walker, include_slip=diagnostics)
             if not np.isfinite(row).all():
                 raise ValueError(f"Non-finite measurement at tick {tick}")
+            if diagnostics:
+                recorder.record(tick, row, raw, clipped, clipped)
+                row = row[: len(TRACE_FIELDS)]
             writer.writerow(row)
             rows.append(row)
             if stop_for_tilt(rows[-1][10]):
                 break
         report = evaluate(rows, walker.weight, walker.height, steps)
+        if diagnostics:
+            report["diagnostics"] = recorder.finish(report)
         report.update(
             robot.metadata(),
             status="PASS"
