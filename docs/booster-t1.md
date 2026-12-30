@@ -33,3 +33,12 @@ The first inspection writes a suggested profile. Add `--support --walk` to repro
 ## Other models checked
 
 ToddlerBot 2XC uses equality constraints and tendons, which block import under the independent-hinge contract. Unitree H1 uses capsule soles. Its inspection exposed a foot inference error that selected hip colliders instead of the unsupported ankles. The corrected inspector now identifies the ankle bodies and reports `SOLE_SHAPE` before simulation.
+
+## Virtual CAN profile
+
+The original 50 Nm profile exceeds the shoulder encoder range. The [virtual CAN profile](../examples/t1-can.yaml) uses a 30 Nm cap, KP 1.3 and KD 0.14. This reduces the simulated transmission ratio from five to three and fits the encoder. The [six trials](benchmarks/t1-can.json) include the 5.44° tilt failure at KP 0.7 and the insufficient travel at KP 1.5. The selected profile passed four steps at 3.30° and 50 steps at 3.71° with 0.995 m travel. A second profile (KP 1.1, KD 0.12) also passed both horizons.
+
+```sh
+cp examples/t1-can.yaml runs/g1-input/t1-can.yaml
+hpc portable-walk runs/g1-input/t1-can.yaml --backend virtual_can --steps 50 --out runs/t1-can
+```

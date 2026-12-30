@@ -98,3 +98,18 @@ python examples/audit_recovery.py runs/recovery
 The audit checks every raw trace against its summary, the sampled pulse, queued torque norms, support decisions, pause budget and deadline. The nominal check compares the first 12 trace columns against the v1.3 SHA-256 digests for all five 50-step combinations. Those exact hashes require the reference environment. For a different platform, use `--cross-platform` to retain both hashes and check the complete walk, 50 alternating steps, peak tilt and final speed against the published tolerances. The original [walk-v1 suite](robustness.md) remains a separate regression check.
 
 To inspect one paired run, open the `baseline` and `gate` subdirectories under a model, backend and zero-based scenario index. The two `summary.json` files contain the events and outcomes. The corresponding `trace.csv` files contain the load, tilt, slip and torque measurements.
+
+## Known-delay feedback prediction
+
+For a separate Lite confirmation, the controller predicts the state at command arrival by stepping a copy of the simulator through the pending torque queue. The live state stays untouched. The predictor uses the current measured state and applied force, with no advance knowledge of the pulse schedule. It assumes a known fixed delay and a matching simulation model. The zero-delay path uses the original controller.
+
+The [30 frozen scenarios](benchmarks/predictive-scenarios.json) use a fresh seed (160091). The [120 audited traces](benchmarks/predictive-results.json) cover the same 30 disturbances on each backend, with and without prediction. Each recovery requires the full pulse, the next two alternating steps, a stable final hold and every original acceptance check.
+
+| Backend | Baseline | Prediction | Wins | Losses |
+| --- | ---: | ---: | ---: | ---: |
+| MuJoCo | 13/30 | 25/30 | 12 | 0 |
+| Virtual CAN | 13/30 | 25/30 | 12 | 0 |
+
+Both backends produced the same outcomes. The increase was 40 percentage points, with a 95% paired bootstrap interval of 23.3 to 56.7 points (10,000 resamples, seed 160091, resampling the 30 scenarios). Eight extra recoveries occurred at 2 ms and four at 6 ms. Two zero-delay failures and three delayed failures remained on each backend. This experiment measures compensation for known latency in Lite simulation. The support gate remains experimental.
+
+Run `python examples/predictive_pairs.py --jobs 2 --out runs/predictive` to reproduce the comparison. The script audits the pulse, command FIFO, clock, trace hashes and recovery score before saving results.

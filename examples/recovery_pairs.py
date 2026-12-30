@@ -28,24 +28,25 @@ def frozen_protocol():
     return json.loads(content)
 
 
-def scenarios(split):
-    """Replay the exact inputs used for the published trials on every platform."""
-    key = {"development": "development_scenarios", "evaluation": "scenarios"}[split]
-    for row in frozen_protocol()[key]:
+def recorded_scenarios(rows):
+    for row in rows:
         case = recovery.Scenario(
-            **{
-                k: row[k]
-                for k in ("seed", "tick", "push_bw", "friction", "delay_ticks")
-            }
+            **{k: row[k] for k in ("seed", "tick", "push_bw", "friction", "delay_ticks")}
         )
         if case.describe() != row:
             raise ValueError("Inconsistent frozen trial metadata")
         yield case
 
 
-def sample_scenarios(split):
+def scenarios(split):
+    """Replay the exact inputs used for the published trials on every platform."""
+    key = {"development": "development_scenarios", "evaluation": "scenarios"}[split]
+    yield from recorded_scenarios(frozen_protocol()[key])
+
+
+def sample_scenarios(split, *, seed=None):
     """Reconstruct the original draws for independent verification only."""
-    rng = np.random.default_rng(SEEDS[split])
+    rng = np.random.default_rng(SEEDS[split] if seed is None else seed)
     count = 12 if split == "development" else 30
     # Balance directions and sample all three phases on both early strides.
     sides = rng.permutation([-1, 1] * (count // 2))
@@ -100,7 +101,14 @@ def matches_sources(sources, frozen):
         **reviewed,
         "humanoid_pc.portable_walk": "95fcc3918beb283466951a0cdd33ecc4af3b4b850ac0ba6294b0ff20ed42173f",
     }
-    return sources in (frozen["sources"], reviewed, cached)
+    # IK uses the position stages only. Prediction is opt-in and the
+    # original gate and baseline still use the same feedback path.
+    position_only = {
+        **cached,
+        "humanoid_pc.recovery": "005f0a145f412a2311f5bd579832c13e8daab6bbbe4592ef56bb2cfeef17dd1a",
+        "humanoid_pc.portable_walk": "7e98cfedc6326b4afab0595b0dc69ab3906b31a029c3fb66ef6e2528bc66a428",
+    }
+    return sources in (frozen["sources"], reviewed, cached, position_only)
 
 
 def pair(task):

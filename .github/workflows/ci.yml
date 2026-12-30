@@ -144,6 +144,8 @@ jobs:
           cp examples/t1-walk.yaml t1.yaml
           hpc inspect --profile t1.yaml --support --walk --out runs/t1
           hpc portable-walk t1.yaml --steps 50 --out runs/t1-50
+          cp examples/t1-can.yaml t1-can.yaml
+          hpc portable-walk t1-can.yaml --backend virtual_can --steps 50 --out runs/t1-can
       - name: Repeat and audit the full endurance matrix
         if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
@@ -159,6 +161,9 @@ jobs:
         run: |
           python examples/recovery_pairs.py development --out runs/recovery/development --jobs 2
           python examples/audit_recovery.py runs/recovery --development-only
+      - name: Audit predictive feedback on fresh Lite scenarios
+        if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python examples/predictive_pairs.py --jobs 2 --out runs/predictive
       - name: Screen exploratory 100-step walks
         if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |

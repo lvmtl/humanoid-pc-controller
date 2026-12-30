@@ -2,9 +2,12 @@
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import resource
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from time import perf_counter
 
@@ -75,17 +78,47 @@ def benchmark(folder, steps, planner):
     }
 
 
+def original_controller():
+    """Use the released IK with the original uncached stride planner."""
+    source = subprocess.check_output(
+        ["git", "show", "v1.6.0:src/humanoid_pc/portable_walk.py"],
+        cwd=Path(__file__).resolve().parents[1],
+    )
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "original_walk.py"
+        path.write_bytes(source)
+        spec = importlib.util.spec_from_file_location("humanoid_pc.original_walk", path)
+        original = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(original)
+    original.PROFILES = walk.PROFILES
+    return original
+
+
 def main():
+    global walk
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--repeat", type=int, default=5)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--full-controller", action="store_true")
+    modes.add_argument("--against-v16", action="store_true")
+    parser.add_argument("--steps", type=int, nargs="+", default=[4, 50, 100])
     args = parser.parse_args()
+    candidate = walk
+    baseline = (
+        original_controller() if args.full_controller or args.against_v16 else candidate
+    )
+    reference_planner = baseline.schedule if args.against_v16 else reference
     root = prepare(args.out)
     rows = []
     for index in range(args.repeat):
-        for steps in (4, 50, 100):
-            variants = [("reference", reference), ("candidate", walk.schedule)]
-            for name, planner in variants[::-1] if index % 2 else variants:
+        for steps in args.steps:
+            variants = [
+                ("reference", baseline, reference_planner),
+                ("candidate", candidate, candidate.schedule),
+            ]
+            for name, controller, planner in variants[::-1] if index % 2 else variants:
+                walk = controller
                 row = benchmark(root / f"{index}-{steps}-{name}", steps, planner)
                 rows.append(dict(row, planner=name, repeat=index))
                 (root / "timings.json").write_text(
@@ -99,7 +132,10 @@ def main():
                     row["passed"],
                     flush=True,
                 )
-            if rows[-2]["sha256"] != rows[-1]["sha256"]:
+            if (
+                not all(row["passed"] for row in rows[-2:])
+                or rows[-2]["sha256"] != rows[-1]["sha256"]
+            ):
                 raise ValueError("Trace regression")
 
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added audited Lite recovery trials for known torque delays and a separate virtual CAN profile for Booster T1.
+- Added synchronized 3D skeleton playback to walking comparisons with recorded diagnostics.
+- Reduced inverse kinematics work and stored long walking traces in a fixed-size numeric buffer.
+
 ## 1.6.0
 
 - Added a configuration-only Booster T1 example and recorded the import, support and walking checks.

@@ -122,3 +122,15 @@ python examples/diagnose_walk.py runs/original
 The extra CSV records yaw relative to the initial pose, lateral CoM error, load-weighted foot slip, stance, planned phase, joint error, raw commands, dispatched torques, clipping and drive events at 500 Hz. Dispatched torque is the joint-space request after clipping and delay, before gearing and CAN quantization. Stance uses the 20% body-weight threshold. The summary identifies the first violation and the stop separately. The diagnosis prints the two preceding measured steps and the final five seconds at quarter-second intervals, including the exact endpoints. For early stops it uses the available interval.
 
 The audit checks all 80 trials, including the per-joint clipping and delay sequence, raw trace scores, gain identity and diagnostic hashes. The original 28-case suite remains available through `hpc sweep --suite walk-v1`. Its reference and acceptance thresholds are unchanged.
+
+## Synchronized 3D replay
+
+Record both profiles with diagnostics. The original walk exits with a failure status after the tilt limit is exceeded. Run the remaining commands even after that expected failure.
+
+```sh
+hpc portable-walk berkeley-lite --steps 50 --diagnostics --out runs/original-3d
+hpc portable-walk berkeley-lite-endurance --steps 50 --diagnostics --out runs/candidate-3d
+python examples/compare_walk.py runs/original-3d runs/candidate-3d --out runs/lite-3d.html
+```
+
+Open the HTML locally. The view angle rotates both skeletons around the vertical axis. Each frame uses recorded body origins and parent links at 50 Hz. The shared cursor aligns the skeletons with the measurements and stops displaying each walk at its final sample. The comparison verifies pose hashes and timestamps. Older recordings retain the plots.

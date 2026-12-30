@@ -10,6 +10,7 @@ import numpy as np
 
 from . import portable_walk as walk
 from . import walk_suite as suite
+from .prediction import PredictiveWalker
 from .topology import TopologyRobot
 from .virtual_can import FeedbackRangeError
 
@@ -212,7 +213,7 @@ def summarize(rows, scenario, weight, height, joints, stop):
     }
 
 
-def trial(profile, backend, scenario, enabled, out, *, steps=4):
+def trial(profile, backend, scenario, enabled, out, *, steps=4, predict=False):
     walk.validate_steps(steps)
     if scenario is not None and steps != 4:
         raise ValueError("recovery-v1 requires four steps")
@@ -227,9 +228,11 @@ def trial(profile, backend, scenario, enabled, out, *, steps=4):
         feet=config["feet"],
         torque_limit=config.get("torque_limit", 5.0),
     ) as robot:
-        walker = walk.Walker(
-            robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
-        )
+        gains = (config["seed"], config.get("kp", 8.0), config.get("kd", 0.35))
+        if predict and scenario and scenario.delay_ticks:
+            walker = PredictiveWalker(robot, *gains, scenario.delay_ticks)
+        else:
+            walker = walk.Walker(robot, *gains)
         walker.crouch = config.get("crouch", 0.009)
         walker.steps = steps
         # MuJoCo combines friction from both geometries. Set both contact parties.
@@ -263,7 +266,7 @@ def trial(profile, backend, scenario, enabled, out, *, steps=4):
             profile=config,
             backend=backend,
             scenario=scenario.describe() if scenario else None,
-            controller="gate" if enabled else "baseline",
+            controller="predictive" if predict else "gate" if enabled else "baseline",
             events=gate.events,
             waited_ticks=gate.waited,
             weight_N=walker.weight,

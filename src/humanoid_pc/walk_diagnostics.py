@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import json
 from collections import deque
 
 import numpy as np
@@ -29,6 +30,8 @@ class Diagnostics:
         self.path = directory / "diagnostics.csv"
         robot = walker.robot
         self.names = robot.names
+        self.poses = []
+        self.parents = robot.model.body_parentid.tolist()
         self.knees = [i for i, name in enumerate(self.names) if "knee" in name.lower()]
         self.initial_yaw = self.yaw()
         self.history = deque(maxlen=5000)
@@ -78,6 +81,8 @@ class Diagnostics:
         walker = self.walker
         robot = walker.robot
         time = row[0]
+        if tick % 10 == 0:
+            self.poses.append([round(time, 5), robot.data.xpos.round(5).tolist()])
         step, stage = phase(tick, walker.steps)
         loaded = [v >= 0.2 * walker.weight for v in row[7:9]]
         stance = ("none", "left", "right", "both")[loaded[0] + 2 * loaded[1]]
@@ -173,7 +178,15 @@ class Diagnostics:
             window = {"start_s": start, "end_s": failure}
         else:
             window = None
+        poses = self.path.with_name("poses.json")
+        with poses.open("x") as stream:
+            json.dump(
+                {"parents": self.parents, "frames": self.poses},
+                stream,
+                separators=(",", ":"),
+            )
         return {
+            "poses_sha256": hashlib.sha256(poses.read_bytes()).hexdigest(),
             "trace": self.path.name,
             "sha256": hashlib.sha256(self.path.read_bytes()).hexdigest(),
             "peak_abs_yaw_rad": self.peak_yaw,

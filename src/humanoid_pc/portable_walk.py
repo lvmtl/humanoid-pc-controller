@@ -25,7 +25,9 @@ def _completed_strides(height, step_scale, steps):
     advance = [0.0, 0.0]
     offsets = [tuple(advance)]
     for k in range(steps):
-        advance[k % 2] += 0.028 * height * step_scale * (1 if k in (0, steps - 1) else 2)
+        advance[k % 2] += (
+            0.028 * height * step_scale * (1 if k in (0, steps - 1) else 2)
+        )
         offsets.append(tuple(advance))
     return offsets
 
@@ -36,7 +38,9 @@ def schedule(t, height, step_scale=1.0, steps=4):
     # The preceding transfer can overlap the active step for up to 3.1 s.
     active = max(0, min(steps, int((t - 1) // 4.5)))
     start = max(0, active - 1)
-    advance = np.array(_completed_strides(height, step_scale, steps)[start], dtype=float)
+    advance = np.array(
+        _completed_strides(height, step_scale, steps)[start], dtype=float
+    )
     lift = np.zeros(2)
     for k in range(start, min(steps, active + 1)):
         a = t - 1 - k * 4.5
@@ -78,6 +82,11 @@ class Walker:
         self.weight = m.body_mass.sum() * 9.81
         self.ik = mj.MjData(m)
         self.ik.qpos[:] = d.qpos
+        self.jacobian = np.zeros((15, m.nv))
+        self.jacobian[14, 2] = 1
+        self.com_jacobian = np.empty((3, m.nv))
+        self.regularizer = 1e-4 * np.eye(15)
+        self.errors = np.empty(15)
         # Discover leg chains by ancestry, independent of joint names and order.
         active = set(range(3))
         for foot in robot.foot_ids:
@@ -99,30 +108,33 @@ class Walker:
     def solve(self, t, advance, lateral, lift):
         r = self.robot
         m, d = r.model, self.ik
+        A, errors = self.jacobian, self.errors
+        targets = self.feet.copy()
+        targets[:, 0] += advance
+        targets[:, 2] += lift
+        center = self.com[:2] + [advance.mean(), lateral]
+        height = self.height * (1 - self.crouch * smooth(t))
         for _ in range(12):
-            mj.mj_forward(m, d)
-            matrices, errors = [], []
+            # IK needs only body transforms, subtree COM and motion axes.
+            mj.mj_kinematics(m, d)
+            mj.mj_comPos(m, d)
             for j, foot in enumerate(r.foot_ids):
-                jac = np.zeros((6, m.nv))
-                mj.mj_jacBody(m, d, jac[:3], jac[3:], foot)
-                angle = np.zeros(3)
-                mj.mju_subQuat(angle, self.orientation[j], d.xquat[foot])
-                matrices.extend(jac)
-                errors.extend(self.feet[j] + [advance[j], 0, lift[j]] - d.xpos[foot])
-                errors.extend(angle)
-            jac = np.zeros((3, m.nv))
-            mj.mj_jacSubtreeCom(m, d, jac, 1)
-            matrices.extend(jac[:2])
-            errors.extend(
-                self.com[:2] + [advance.mean(), lateral] - d.subtree_com[1, :2]
-            )
-            matrices.append(np.eye(m.nv)[2])
-            errors.append(self.height * (1 - self.crouch * smooth(t)) - d.qpos[2])
+                start = 6 * j
+                mj.mj_jacBody(
+                    m, d, A[start : start + 3], A[start + 3 : start + 6], foot
+                )
+                errors[start : start + 3] = targets[j] - d.xpos[foot]
+                mj.mju_subQuat(
+                    errors[start + 3 : start + 6], self.orientation[j], d.xquat[foot]
+                )
+            mj.mj_jacSubtreeCom(m, d, self.com_jacobian, 1)
+            A[12:14] = self.com_jacobian[:2]
+            errors[12:14] = center - d.subtree_com[1, :2]
+            errors[14] = height - d.qpos[2]
             if np.linalg.norm(errors) < 1e-5:
                 break
-            A = np.array(matrices)
             A[:, self.locked] = 0
-            update = A.T @ np.linalg.solve(A @ A.T + 1e-4 * np.eye(len(errors)), errors)
+            update = A.T @ np.linalg.solve(A @ A.T + self.regularizer, errors)
             mj.mj_integratePos(m, d.qpos, update, 1)
             d.qpos[r.qids] = np.clip(d.qpos[r.qids], *r.bounds.T)
         return d.qpos[r.qids].copy()
@@ -394,7 +406,7 @@ def run_config(
     validate_steps(steps)
     if type(heading_gain) not in (float, int) or not 0 <= heading_gain <= 1:
         raise ValueError("heading gain must be between 0 and 1")
-    rows = []
+    progress = {"samples": 0}
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -402,12 +414,19 @@ def run_config(
     with (out / "trace.csv").open("x", newline="") as stream:
         try:
             report = _simulate(
-                stream, rows, source, config, backend, steps, heading_gain, diagnostics
+                stream,
+                progress,
+                source,
+                config,
+                backend,
+                steps,
+                heading_gain,
+                diagnostics,
             )
         except (Exception, KeyboardInterrupt) as error:
             status = (
                 "INVALID"
-                if not rows
+                if not progress["samples"]
                 and isinstance(error, (ValueError, KeyError, FileNotFoundError))
                 else "ERROR"
             )
@@ -420,7 +439,7 @@ def run_config(
                     "passed": False,
                     "backend": backend,
                     "requested_steps": steps,
-                    "samples": len(rows),
+                    "samples": progress["samples"],
                     "error": type(error).__name__,
                     "message": str(error),
                 },
@@ -436,7 +455,9 @@ def _save(out, report):
     pending.replace(out / "summary.json")
 
 
-def _simulate(stream, rows, source, config, backend, steps, heading_gain, diagnostics):
+def _simulate(
+    stream, progress, source, config, backend, steps, heading_gain, diagnostics
+):
     feet = config["feet"]
     if len(feet) != 2 or feet[0] == feet[1]:
         raise ValueError("expected two different feet")
@@ -465,7 +486,8 @@ def _simulate(stream, rows, source, config, backend, steps, heading_gain, diagno
             )
         writer = csv.writer(stream)
         writer.writerow(TRACE_FIELDS)
-        for tick in range(3500 + 2250 * steps):
+        measurements = np.empty((3500 + 2250 * steps, len(TRACE_FIELDS)))
+        for tick in range(len(measurements)):
             raw, clipped = walker.step(tick)
             row = observe(walker, include_slip=diagnostics)
             if not np.isfinite(row).all():
@@ -474,9 +496,11 @@ def _simulate(stream, rows, source, config, backend, steps, heading_gain, diagno
                 recorder.record(tick, row, raw, clipped, clipped)
                 row = row[: len(TRACE_FIELDS)]
             writer.writerow(row)
-            rows.append(row)
-            if stop_for_tilt(rows[-1][10]):
+            measurements[tick] = row
+            progress["samples"] = tick + 1
+            if stop_for_tilt(row[10]):
                 break
+        rows = measurements[: tick + 1]
         report = evaluate(rows, walker.weight, walker.height, steps)
         if diagnostics:
             report["diagnostics"] = recorder.finish(report)

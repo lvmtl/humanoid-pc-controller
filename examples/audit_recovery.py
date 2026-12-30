@@ -70,7 +70,7 @@ def verify_clock(data, result, protocol):
             not waiting
             and not waits[tick]
             and (
-                result["controller"] == "baseline"
+                result["controller"] != "gate"
                 or (swing - 2050) not in range(0, 9000, 2250)
             )
         ):

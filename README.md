@@ -31,11 +31,11 @@ Open `runs/op3/report.md` to see the model checks, balance result and four measu
 | ROBOTIS OP3 | Packaged | 4 and 50 steps | 4 and 50 steps |
 | Berkeley Humanoid Lite | Packaged | 4 steps, 50 with endurance gains | 4 steps, 50 with endurance gains |
 | Unitree G1 | External | 4 and 50 steps | Encoder range exceeded |
-| Booster T1 | External | 4 and 50 steps | Shoulder encoder range exceeded |
+| Booster T1 | External | 4 and 50 steps | 4 and 50 steps with a separate profile |
 
-The [T1 integration log](docs/booster-t1.md) shows the generated profile, gain trials and limitations. For a failed walk, download the [offline Lite comparison](docs/reports/lite.html) and open it locally. It aligns the original 13-step failure and the 50-step candidate by simulation time.
+The [T1 integration log](docs/booster-t1.md) shows the generated profile, gain trials and limitations. For a failed walk, download the [offline Lite comparison](docs/reports/lite.html) and open it locally. It aligns the original 13-step failure and the 50-step candidate by simulation time. Generate a [synchronized 3D replay](docs/lite-gains.md#synchronized-3d-replay) from fresh diagnostics.
 
-The [planner benchmark](docs/performance.md) reports the timing and exact trace comparisons at 4, 50 and 100 steps.
+The [performance benchmark](docs/performance.md) records a 27.8% reduction in median 50-step time against v1.6.0 with identical traces across five pairs.
 
 ## Walk for 50 steps
 
@@ -78,6 +78,8 @@ A wrong foot name produces a specific suggestion before the simulation starts.
 Run a portable trial with `--diagnostics` to record per-joint torque, tracking error, foot slip and support changes. The [Lite gain study](docs/lite-gains.md) compares 56 short trials and eight 50-step walks. Lowering KP recovered both left-push cases but increased tracking error. An experimental simulator predictor completed all eight delayed trials using a known command queue.
 
 ## Test recovery under disturbances
+
+The [known-delay experiment](docs/recovery.md#known-delay-feedback-prediction) raised Lite recovery from 13 to 25 of 30 scenarios on each backend. The predictor uses a simulated command queue.
 
 The [recovery study](docs/recovery.md) compares a bounded support pause with the original controller across 150 pairs of randomized trials. Each trial records the push, foot loads, delay, gate decisions and final outcome. The experimental gate can stop a simulation when support fails to return within 250 ms.
 

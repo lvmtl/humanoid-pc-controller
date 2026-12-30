@@ -1,0 +1,1873 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "package": "1.6.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "seed": 160091,
+  "pairs": [
+    {
+      "backend": "mujoco",
+      "index": 0,
+      "scenario": {
+        "seed": 336112249,
+        "tick": 4491,
+        "push_bw": 0.02047963314981719,
+        "friction": 0.7855334906248073,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.982,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.047070893177256,
+        "push_ticks": 0,
+        "trace_sha256": "e2deb05f9e32bb041749165804a7e163cac47b21e8b33c46a9256abfdc894f31",
+        "first_failure_s": 3.235999999999865
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.187733349469936,
+        "push_ticks": 50,
+        "trace_sha256": "cc0120b64b1e44809ed7044e3447c5b1ef7f0f47481e61c169f3860fac193aa4",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 1,
+      "scenario": {
+        "seed": 3566036840,
+        "tick": 4492,
+        "push_bw": -0.07392149293174996,
+        "friction": 1.1873634666664659,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.984,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.047470368415889,
+        "push_ticks": 0,
+        "trace_sha256": "ccf4d6832cf93f62f26d7d3ae3543ed1cff1aaae081b9d60c3e72866312e132a",
+        "first_failure_s": 3.6059999999998245
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.033951432187934,
+        "push_ticks": 50,
+        "trace_sha256": "0e2a378b6dc2dd26ec7cd4310745faccfee7cc1cc98f319e87b7576e787a021d",
+        "first_failure_s": 10.382000000000136
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 2,
+      "scenario": {
+        "seed": 2901600337,
+        "tick": 2268,
+        "push_bw": -0.07354001346321187,
+        "friction": 1.2476291578863072,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.5360000000000005,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.239855669060657,
+        "push_ticks": 50,
+        "trace_sha256": "5ac581fd4cc81b497abfa0a0a7c32434d8b62864153869027de735ef8e34eb08",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.239855669060657,
+        "push_ticks": 50,
+        "trace_sha256": "5ac581fd4cc81b497abfa0a0a7c32434d8b62864153869027de735ef8e34eb08",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 3,
+      "scenario": {
+        "seed": 3109424765,
+        "tick": 4939,
+        "push_bw": -0.07099828502736659,
+        "friction": 1.244914275492492,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.878,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2978307203896042,
+        "push_ticks": 50,
+        "trace_sha256": "67f212ad8692b00d23d473c024ab5549f646bb113c7b3696f4c743d2053e40cd",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2978307203896042,
+        "push_ticks": 50,
+        "trace_sha256": "67f212ad8692b00d23d473c024ab5549f646bb113c7b3696f4c743d2053e40cd",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 4,
+      "scenario": {
+        "seed": 1381861002,
+        "tick": 1725,
+        "push_bw": 0.057924488252400576,
+        "friction": 1.2399834015644844,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.45,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.01983550586686,
+        "push_ticks": 50,
+        "trace_sha256": "cf29d845ecfa463814333a8b0bdb5c1a51b710006f425fc248e72c6724d5e0e3",
+        "first_failure_s": 3.6419999999998205
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2261228405293414,
+        "push_ticks": 50,
+        "trace_sha256": "552e53ae58ebcb0f86f534fc03a5ea7a7f9a32e90c45f2b517dc4f6a6bf260d1",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 5,
+      "scenario": {
+        "seed": 2192272066,
+        "tick": 2274,
+        "push_bw": 0.06059072567328731,
+        "friction": 1.2310090380832954,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.548,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.038576339112646,
+        "push_ticks": 50,
+        "trace_sha256": "9f6bc061f2e1d081a434fe2a962595f84a88b41e2c635d78b93e2e78e424547d",
+        "first_failure_s": 5.823999999999581
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.038576339112646,
+        "push_ticks": 50,
+        "trace_sha256": "9f6bc061f2e1d081a434fe2a962595f84a88b41e2c635d78b93e2e78e424547d",
+        "first_failure_s": 5.823999999999581
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 6,
+      "scenario": {
+        "seed": 2380413093,
+        "tick": 2679,
+        "push_bw": 0.028157935137143396,
+        "friction": 0.7686669036842615,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.3580000000000005,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1862424566394107,
+        "push_ticks": 50,
+        "trace_sha256": "a8b90813df803cd53b1cbb977c80551a113f4745f5c2d3a41a387a9279f16086",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1862424566394107,
+        "push_ticks": 50,
+        "trace_sha256": "a8b90813df803cd53b1cbb977c80551a113f4745f5c2d3a41a387a9279f16086",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 7,
+      "scenario": {
+        "seed": 2034788396,
+        "tick": 4610,
+        "push_bw": -0.04523817722608435,
+        "friction": 0.9322439533986093,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 9.22,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.200813258615549,
+        "push_ticks": 50,
+        "trace_sha256": "1b06060fe47a80ca1711c517948e7e745c78a1c26dca73601c2ec3ecad79aadb",
+        "first_failure_s": 10.344000000000124
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.200813258615549,
+        "push_ticks": 50,
+        "trace_sha256": "1b06060fe47a80ca1711c517948e7e745c78a1c26dca73601c2ec3ecad79aadb",
+        "first_failure_s": 10.344000000000124
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 8,
+      "scenario": {
+        "seed": 1390680369,
+        "tick": 4666,
+        "push_bw": -0.028832809825300027,
+        "friction": 0.7231077082969386,
+        "delay_ticks": 3,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.332,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.014229545380392,
+        "push_ticks": 0,
+        "trace_sha256": "269eddcf6961f8437a0799f40b4fdd10b44ff60b1668fa5a4bf30f7ccf163273",
+        "first_failure_s": 0.8640000000000007
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.026751282893116,
+        "push_ticks": 50,
+        "trace_sha256": "4fd7837ce37e873e0b97a05755fced6027fbc8c1f38a672e23792506224dfd77",
+        "first_failure_s": 12.590000000000874
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 9,
+      "scenario": {
+        "seed": 892400550,
+        "tick": 2315,
+        "push_bw": 0.028596932086290563,
+        "friction": 1.1134643428638498,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.63,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5643334003143967,
+        "push_ticks": 50,
+        "trace_sha256": "5e9f59c543f03fbc74107f5a76a8b6152bda0717cd24b69b5ae24c3c28bf926f",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5643334003143967,
+        "push_ticks": 50,
+        "trace_sha256": "5e9f59c543f03fbc74107f5a76a8b6152bda0717cd24b69b5ae24c3c28bf926f",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 10,
+      "scenario": {
+        "seed": 1414818406,
+        "tick": 4498,
+        "push_bw": -0.02693868904232558,
+        "friction": 1.0826756754502522,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.996,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.087326026084831,
+        "push_ticks": 0,
+        "trace_sha256": "455818ba69b55830336f6cc214dbf2e0c4a08f8e31231d8c7aa69a2b7ea2c554",
+        "first_failure_s": 3.4039999999998467
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2025176794254056,
+        "push_ticks": 50,
+        "trace_sha256": "90047711b9ced495ba0cbfe1758f9b51dc3d46e2f5d0596396856a92b6733a64",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 11,
+      "scenario": {
+        "seed": 4182904586,
+        "tick": 2115,
+        "push_bw": -0.032942543183283775,
+        "friction": 1.205708830310705,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.23,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2311572858669844,
+        "push_ticks": 50,
+        "trace_sha256": "8f6a2015ec2a1ef6ba623f056a4dc3f0116faa8c472f6d97d1c2d72f556e6381",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2311572858669844,
+        "push_ticks": 50,
+        "trace_sha256": "8f6a2015ec2a1ef6ba623f056a4dc3f0116faa8c472f6d97d1c2d72f556e6381",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 12,
+      "scenario": {
+        "seed": 2082468853,
+        "tick": 1924,
+        "push_bw": 0.043354476854535307,
+        "friction": 0.7481445086816533,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.848,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.011507729413355,
+        "push_ticks": 0,
+        "trace_sha256": "bfc02696817b526a778be12619c87bea665807754a681ff6b7346c558c0d126b",
+        "first_failure_s": 0.8600000000000007
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4676604883578612,
+        "push_ticks": 50,
+        "trace_sha256": "4cd86cabbfc088e3ece7e9367fc2615694cdebab63a119811061d54e3137345e",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 13,
+      "scenario": {
+        "seed": 322202151,
+        "tick": 4000,
+        "push_bw": 0.018583829849010268,
+        "friction": 0.7227882877719335,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.0,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.479186610211535,
+        "push_ticks": 50,
+        "trace_sha256": "3e37bc6ec76191a70d1ba74253496edf92e18c527ddf6f276642c3de48e6e862",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.479186610211535,
+        "push_ticks": 50,
+        "trace_sha256": "3e37bc6ec76191a70d1ba74253496edf92e18c527ddf6f276642c3de48e6e862",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 14,
+      "scenario": {
+        "seed": 3553611448,
+        "tick": 1995,
+        "push_bw": -0.04668534407275001,
+        "friction": 1.0000301813863002,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.99,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2066356727639436,
+        "push_ticks": 50,
+        "trace_sha256": "4d85f2d23af393a69ce92260ed181adc1fc2df4a8878a8399036e90b9e338f83",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2066356727639436,
+        "push_ticks": 50,
+        "trace_sha256": "4d85f2d23af393a69ce92260ed181adc1fc2df4a8878a8399036e90b9e338f83",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 15,
+      "scenario": {
+        "seed": 949120966,
+        "tick": 2000,
+        "push_bw": 0.051301400150410424,
+        "friction": 1.185081408290627,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 4.0,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.01288064171326,
+        "push_ticks": 50,
+        "trace_sha256": "8a0399822bbcf97291413ab4398cfa76e8139f4ff99dd38f435edb5e1445d27a",
+        "first_failure_s": 3.617999999999823
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.070413243487108,
+        "push_ticks": 50,
+        "trace_sha256": "30c335e020fb93efc182002fb226771e3d49ffb1950767d1d5490b8051c382c3",
+        "first_failure_s": 5.791999999999584
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 16,
+      "scenario": {
+        "seed": 2748584196,
+        "tick": 2310,
+        "push_bw": -0.05839786429328463,
+        "friction": 0.7244938868265053,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.62,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.075274820956963,
+        "push_ticks": 25,
+        "trace_sha256": "dfee5f7ef253ae155d5e9952b802f683a5a08105f3ba183a35d440f901017a1e",
+        "first_failure_s": 3.183999999999871
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.233148916363467,
+        "push_ticks": 50,
+        "trace_sha256": "343f5c981da31c98ade4b15e8c800909c23506c504737b4c9283310967fa0a4b",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 17,
+      "scenario": {
+        "seed": 2096976339,
+        "tick": 4788,
+        "push_bw": -0.05503211826366001,
+        "friction": 0.9844840127364365,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.576,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.06158266432106,
+        "push_ticks": 0,
+        "trace_sha256": "7a7401de84ae87e7966758c3915a83a572b4dce616046b5080639998a46c5ad4",
+        "first_failure_s": 3.3619999999998513
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1936268982149225,
+        "push_ticks": 50,
+        "trace_sha256": "fce28497a3d4cb84872beecc83280fcadcfa8600d795760f2e2bbb2eff19e395",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 18,
+      "scenario": {
+        "seed": 2567355335,
+        "tick": 2601,
+        "push_bw": 0.03987328517053164,
+        "friction": 1.0653882860100221,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.202,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.012070549889641,
+        "push_ticks": 0,
+        "trace_sha256": "a81a8117f6d89dce3b5e465e4a8c1a315be549083f779d362b22e1c85955e2c2",
+        "first_failure_s": 0.9860000000000008
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.189220858201207,
+        "push_ticks": 50,
+        "trace_sha256": "3bc74a9108aedf491c1cab67a4dca69328743495389cf8db16a66ef9d766c532",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 19,
+      "scenario": {
+        "seed": 2878836153,
+        "tick": 2001,
+        "push_bw": 0.04089313663846757,
+        "friction": 0.9135769096936612,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 4.002,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.073894327500604,
+        "push_ticks": 0,
+        "trace_sha256": "4fbee03287aab505c703034c7f1157cf8f66a4e9b798371f97adda50b1fa6703",
+        "first_failure_s": 0.9020000000000007
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.6224296385078847,
+        "push_ticks": 50,
+        "trace_sha256": "40708f34a28f3c249c0121f9a1f446d471e7e10797bba22585f3a69ed890daa6",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 20,
+      "scenario": {
+        "seed": 2348833475,
+        "tick": 2636,
+        "push_bw": -0.023034423476478844,
+        "friction": 0.7211209531287329,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.272,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.007460824864468,
+        "push_ticks": 0,
+        "trace_sha256": "cf5e74a3027a3a8ef4ff76afc170fa6078e826b650e4df6e03c2aa6eb2dd76d7",
+        "first_failure_s": 3.1879999999998705
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4614700828734963,
+        "push_ticks": 50,
+        "trace_sha256": "9231723012e865d842d672a9d2fafb20c70331cdc67c6cb400f27ca08308d756",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 21,
+      "scenario": {
+        "seed": 612010517,
+        "tick": 4588,
+        "push_bw": -0.027938261231525544,
+        "friction": 1.1008014144876332,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 9.176,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5009927022923097,
+        "push_ticks": 50,
+        "trace_sha256": "c78cb5b9dc38057d8fa7001db11d9e2fe788030ffbaa3f8538fda558a010433a",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5009927022923097,
+        "push_ticks": 50,
+        "trace_sha256": "c78cb5b9dc38057d8fa7001db11d9e2fe788030ffbaa3f8538fda558a010433a",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 22,
+      "scenario": {
+        "seed": 4091740611,
+        "tick": 1913,
+        "push_bw": 0.034578425210824895,
+        "friction": 0.7030957600903299,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.826,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.043156715601551,
+        "push_ticks": 0,
+        "trace_sha256": "f2d9bb5b85762e01be0372f44b1615981bf677939d642c727225172993137577",
+        "first_failure_s": 0.8880000000000007
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4049671242021216,
+        "push_ticks": 50,
+        "trace_sha256": "bf9b5ea4fa0adb3a6162afec7748b2d0342c8c92cbaaf3425a9f9ec19c36c2d3",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 23,
+      "scenario": {
+        "seed": 1042355264,
+        "tick": 1834,
+        "push_bw": -0.019440180708985885,
+        "friction": 1.0549040469297686,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.668,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.019232329866373,
+        "push_ticks": 50,
+        "trace_sha256": "cd733b4356d5019e78563d907e127b41029f76f64b4f8d5c2cccd787d19a015e",
+        "first_failure_s": 3.353999999999852
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1997904474229335,
+        "push_ticks": 50,
+        "trace_sha256": "ff8907b412d68ba111c60925e9409cb2b8f5d222232b585c682b26e5d6c53b08",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 24,
+      "scenario": {
+        "seed": 2962151825,
+        "tick": 4747,
+        "push_bw": 0.04377201435204082,
+        "friction": 1.1945920236056853,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.494,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.068198625186952,
+        "push_ticks": 0,
+        "trace_sha256": "4ddd75431dd615aaeb291f9fec690328c58b7ad1127c23ca69feb79f6d761715",
+        "first_failure_s": 3.6059999999998245
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2173263516798634,
+        "push_ticks": 50,
+        "trace_sha256": "015b06e8a05edbeb02eea7308e617c426caeac1cf375d4aeb79d553ade2fae3e",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 25,
+      "scenario": {
+        "seed": 1657182608,
+        "tick": 4810,
+        "push_bw": 0.03162745105099374,
+        "friction": 0.6834745293134175,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.620000000000001,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4233619585220936,
+        "push_ticks": 50,
+        "trace_sha256": "efde06d87858281f1127de4a39078da2378957ddb3396e71915b6a8fd671f5f9",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4233619585220936,
+        "push_ticks": 50,
+        "trace_sha256": "efde06d87858281f1127de4a39078da2378957ddb3396e71915b6a8fd671f5f9",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 26,
+      "scenario": {
+        "seed": 3440715046,
+        "tick": 1725,
+        "push_bw": -0.03670344229698909,
+        "friction": 1.0995944564229747,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.45,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2160005364445454,
+        "push_ticks": 50,
+        "trace_sha256": "9e1329cd42dbe10efd6509d4cdab188f60410245444a50a1023e08d6f05d581e",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2160005364445454,
+        "push_ticks": 50,
+        "trace_sha256": "9e1329cd42dbe10efd6509d4cdab188f60410245444a50a1023e08d6f05d581e",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 27,
+      "scenario": {
+        "seed": 121853204,
+        "tick": 1949,
+        "push_bw": -0.0427625675389861,
+        "friction": 1.0586737118671097,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.898,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2118250032619002,
+        "push_ticks": 50,
+        "trace_sha256": "a1b21b8cc608eda204afdae9bb0f08482314907e1cb40f9c90873129a544f047",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2118250032619002,
+        "push_ticks": 50,
+        "trace_sha256": "a1b21b8cc608eda204afdae9bb0f08482314907e1cb40f9c90873129a544f047",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 28,
+      "scenario": {
+        "seed": 343434579,
+        "tick": 2454,
+        "push_bw": 0.027000627922006887,
+        "friction": 0.7130028517515192,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 4.908,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.7934772347294654,
+        "push_ticks": 50,
+        "trace_sha256": "ee86521be028a9110b3664eafbb7aeeaf5acd3390189e8c59abd8ac3b0fa7806",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.7934772347294654,
+        "push_ticks": 50,
+        "trace_sha256": "ee86521be028a9110b3664eafbb7aeeaf5acd3390189e8c59abd8ac3b0fa7806",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 29,
+      "scenario": {
+        "seed": 510367584,
+        "tick": 2658,
+        "push_bw": 0.023793259313499997,
+        "friction": 0.6992253261147977,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.316,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1732685793451214,
+        "push_ticks": 50,
+        "trace_sha256": "141d1f1580b5cdacb9ec0ab630f4d66f8a6c52b93129c52df9fe598c7584e947",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1732685793451214,
+        "push_ticks": 50,
+        "trace_sha256": "141d1f1580b5cdacb9ec0ab630f4d66f8a6c52b93129c52df9fe598c7584e947",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 0,
+      "scenario": {
+        "seed": 336112249,
+        "tick": 4491,
+        "push_bw": 0.02047963314981719,
+        "friction": 0.7855334906248073,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.982,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.03145142500682,
+        "push_ticks": 0,
+        "trace_sha256": "e8cdf6c1e97c34ab4dd34d11434dfae3b86467567ae769140932d12012e2462b",
+        "first_failure_s": 3.001999999999891
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.187510694626882,
+        "push_ticks": 50,
+        "trace_sha256": "c0b3c494802a410a98f912b7014a8b604a2f11318da34057efe56dd52b22807a",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 1,
+      "scenario": {
+        "seed": 3566036840,
+        "tick": 4492,
+        "push_bw": -0.07392149293174996,
+        "friction": 1.1873634666664659,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.984,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.067133805625977,
+        "push_ticks": 0,
+        "trace_sha256": "abcc0acfbcb7e83627b7f903dbaa978c90b9ce2791c2deffc3cccfece8c40ef3",
+        "first_failure_s": 3.2059999999998685
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 3.877554848882936,
+        "push_ticks": 50,
+        "trace_sha256": "2ec8722adcdb13ccba4c0b742a4a0843b2784ef775db4e21c06c02451a047fbe",
+        "first_failure_s": 10.310000000000112
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 2,
+      "scenario": {
+        "seed": 2901600337,
+        "tick": 2268,
+        "push_bw": -0.07354001346321187,
+        "friction": 1.2476291578863072,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.5360000000000005,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.250456743659793,
+        "push_ticks": 50,
+        "trace_sha256": "7585be8d2cb12a81fdaf2b3743d7ddc59892a52a65d32a7448d57b7a229af2d2",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.250456743659793,
+        "push_ticks": 50,
+        "trace_sha256": "7585be8d2cb12a81fdaf2b3743d7ddc59892a52a65d32a7448d57b7a229af2d2",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 3,
+      "scenario": {
+        "seed": 3109424765,
+        "tick": 4939,
+        "push_bw": -0.07099828502736659,
+        "friction": 1.244914275492492,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.878,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.309126239575837,
+        "push_ticks": 50,
+        "trace_sha256": "6d5a24fd7f83977456bf0558a704afd17aa1e345b09a667b70a676f576758cc4",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.309126239575837,
+        "push_ticks": 50,
+        "trace_sha256": "6d5a24fd7f83977456bf0558a704afd17aa1e345b09a667b70a676f576758cc4",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 4,
+      "scenario": {
+        "seed": 1381861002,
+        "tick": 1725,
+        "push_bw": 0.057924488252400576,
+        "friction": 1.2399834015644844,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.45,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.003498683015515,
+        "push_ticks": 50,
+        "trace_sha256": "2bfa1827d6abba17b6c6736fecb51d9dcbe6dc02b3fb2d7a7147d9328b4def2a",
+        "first_failure_s": 3.19399999999987
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.216231669460963,
+        "push_ticks": 50,
+        "trace_sha256": "639b62c2a25da31f4f31ced7d2eeed2dd00a212334dafb8f4370a6a37bded4c5",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 5,
+      "scenario": {
+        "seed": 2192272066,
+        "tick": 2274,
+        "push_bw": 0.06059072567328731,
+        "friction": 1.2310090380832954,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.548,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 3.858919980396577,
+        "push_ticks": 50,
+        "trace_sha256": "ff5363aa4886bb25f751ae0d4419417f3a978f42dabc79a7b331149ccfa729a2",
+        "first_failure_s": 5.769999999999587
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 3.858919980396577,
+        "push_ticks": 50,
+        "trace_sha256": "ff5363aa4886bb25f751ae0d4419417f3a978f42dabc79a7b331149ccfa729a2",
+        "first_failure_s": 5.769999999999587
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 6,
+      "scenario": {
+        "seed": 2380413093,
+        "tick": 2679,
+        "push_bw": 0.028157935137143396,
+        "friction": 0.7686669036842615,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.3580000000000005,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.193149497104413,
+        "push_ticks": 50,
+        "trace_sha256": "79a5ef9b368bfa5bc2739f2cea764e188b2a91b5b4a3eddd1dd949b043cf2e7b",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.193149497104413,
+        "push_ticks": 50,
+        "trace_sha256": "79a5ef9b368bfa5bc2739f2cea764e188b2a91b5b4a3eddd1dd949b043cf2e7b",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 7,
+      "scenario": {
+        "seed": 2034788396,
+        "tick": 4610,
+        "push_bw": -0.04523817722608435,
+        "friction": 0.9322439533986093,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 9.22,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 2.7165291300190684,
+        "push_ticks": 50,
+        "trace_sha256": "a384fedbb0c3839c60e0e0eb42007d4f00c4c3ad0d863fa70561943b483a2bd1",
+        "first_failure_s": 10.326000000000118
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 2.7165291300190684,
+        "push_ticks": 50,
+        "trace_sha256": "a384fedbb0c3839c60e0e0eb42007d4f00c4c3ad0d863fa70561943b483a2bd1",
+        "first_failure_s": 10.326000000000118
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 8,
+      "scenario": {
+        "seed": 1390680369,
+        "tick": 4666,
+        "push_bw": -0.028832809825300027,
+        "friction": 0.7231077082969386,
+        "delay_ticks": 3,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.332,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.2409447715826661,
+        "push_ticks": 0,
+        "trace_sha256": "1160c77a9dcf3339dff3881740cae877a5792856ae7899754f82729d0bb7d290",
+        "first_failure_s": 0.06400000000000004
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.01089936837882,
+        "push_ticks": 50,
+        "trace_sha256": "f6b2697c532dcebc82ba6a79da9cd4f829d91ee1217ccf4eaaddd89761f8b5fb",
+        "first_failure_s": 12.592000000000874
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 9,
+      "scenario": {
+        "seed": 892400550,
+        "tick": 2315,
+        "push_bw": 0.028596932086290563,
+        "friction": 1.1134643428638498,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.63,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.566651531634024,
+        "push_ticks": 50,
+        "trace_sha256": "981abbf76b1fa895ccfebf2be40029738719859de4c4f59d9b62b00938469ff1",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.566651531634024,
+        "push_ticks": 50,
+        "trace_sha256": "981abbf76b1fa895ccfebf2be40029738719859de4c4f59d9b62b00938469ff1",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 10,
+      "scenario": {
+        "seed": 1414818406,
+        "tick": 4498,
+        "push_bw": -0.02693868904232558,
+        "friction": 1.0826756754502522,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.996,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.052658438781148,
+        "push_ticks": 0,
+        "trace_sha256": "716fd30cb8b05fbae62bbebdeeddd7456655ce74c7c94b54b1bde366bf2dcdce",
+        "first_failure_s": 3.2399999999998648
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.19281766497689,
+        "push_ticks": 50,
+        "trace_sha256": "a6170180b5d1bcd41ba857af659a6c89a4cb31c80ff95ac2cff2c4bbd04fe10c",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 11,
+      "scenario": {
+        "seed": 4182904586,
+        "tick": 2115,
+        "push_bw": -0.032942543183283775,
+        "friction": 1.205708830310705,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.23,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2420622926133533,
+        "push_ticks": 50,
+        "trace_sha256": "d74398f9ea21ae6c1867fb937cf7788c28ef0fa200938a04e67437010485c0e9",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2420622926133533,
+        "push_ticks": 50,
+        "trace_sha256": "d74398f9ea21ae6c1867fb937cf7788c28ef0fa200938a04e67437010485c0e9",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 12,
+      "scenario": {
+        "seed": 2082468853,
+        "tick": 1924,
+        "push_bw": 0.043354476854535307,
+        "friction": 0.7481445086816533,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.848,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.24096808990231933,
+        "push_ticks": 0,
+        "trace_sha256": "a3c7b4632c8940d58813fbac2ed82e4cd06848011b22f8a42350aca64bb5c201",
+        "first_failure_s": 0.06400000000000004
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.467287731950654,
+        "push_ticks": 50,
+        "trace_sha256": "4fc73d00a73e60455931bafa8fa7bc486092ffa0f058b235977e87402db17736",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 13,
+      "scenario": {
+        "seed": 322202151,
+        "tick": 4000,
+        "push_bw": 0.018583829849010268,
+        "friction": 0.7227882877719335,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.0,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4751380937710907,
+        "push_ticks": 50,
+        "trace_sha256": "f503f232b5f2462ea80577311ec7fc4ba9d40eaf542a7936e7fa1cdb6861d315",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4751380937710907,
+        "push_ticks": 50,
+        "trace_sha256": "f503f232b5f2462ea80577311ec7fc4ba9d40eaf542a7936e7fa1cdb6861d315",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 14,
+      "scenario": {
+        "seed": 3553611448,
+        "tick": 1995,
+        "push_bw": -0.04668534407275001,
+        "friction": 1.0000301813863002,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.99,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.216548559806916,
+        "push_ticks": 50,
+        "trace_sha256": "2741ce536bb174e627f1713394149ae15d87153630bbefb4516963601e988f22",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.216548559806916,
+        "push_ticks": 50,
+        "trace_sha256": "2741ce536bb174e627f1713394149ae15d87153630bbefb4516963601e988f22",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 15,
+      "scenario": {
+        "seed": 949120966,
+        "tick": 2000,
+        "push_bw": 0.051301400150410424,
+        "friction": 1.185081408290627,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 4.0,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.03899516143561,
+        "push_ticks": 50,
+        "trace_sha256": "f623ff7b51ae12b656d688a96903e389d300abbbf29efbaacd47d72e80f17f31",
+        "first_failure_s": 3.19399999999987
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 3.824626917593722,
+        "push_ticks": 50,
+        "trace_sha256": "9fd1631218ee4b0d6de01682325f599a68127ca41f02e9e24c79eb0b66b29e7e",
+        "first_failure_s": 5.7519999999995886
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 16,
+      "scenario": {
+        "seed": 2748584196,
+        "tick": 2310,
+        "push_bw": -0.05839786429328463,
+        "friction": 0.7244938868265053,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.62,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.002287634538721,
+        "push_ticks": 0,
+        "trace_sha256": "b019f32e2f84d7761309c211e1bb72859f8b5280d7aa2230f3fb1f9a4e83decd",
+        "first_failure_s": 3.0619999999998844
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2242935684255567,
+        "push_ticks": 50,
+        "trace_sha256": "7d8d4aa3408161dd5cb1baaa2335c283f5dbb7a7f31f111a0d8cd12dbdb8f204",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 17,
+      "scenario": {
+        "seed": 2096976339,
+        "tick": 4788,
+        "push_bw": -0.05503211826366001,
+        "friction": 0.9844840127364365,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.576,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.05681032065857,
+        "push_ticks": 0,
+        "trace_sha256": "6165996c9b10aa4bf7e8ddb49e938413b49a850d4544893072f2191c6e16d888",
+        "first_failure_s": 3.1219999999998778
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.183677971300889,
+        "push_ticks": 50,
+        "trace_sha256": "ea0acdb9a5461a3f958dca342fcca379187082cb451cbde23ccda934caca9659",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 18,
+      "scenario": {
+        "seed": 2567355335,
+        "tick": 2601,
+        "push_bw": 0.03987328517053164,
+        "friction": 1.0653882860100221,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.202,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.32040358022968635,
+        "push_ticks": 0,
+        "trace_sha256": "4ec880e8a260063fd95b0d41be4973024b3770a70d4eb238bddc0c04ba5e67d9",
+        "first_failure_s": 0.06800000000000005
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.178067392117511,
+        "push_ticks": 50,
+        "trace_sha256": "5f8e447e1e559aa63baf0bc6de6a401082d47c1c0879b2c3672ba2f559e2ced8",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 19,
+      "scenario": {
+        "seed": 2878836153,
+        "tick": 2001,
+        "push_bw": 0.04089313663846757,
+        "friction": 0.9135769096936612,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 4.002,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.30840155160729404,
+        "push_ticks": 0,
+        "trace_sha256": "0177aff74b8866a37f55de67c4bc83efd40d55d44c610a8f3fc303a0e956140e",
+        "first_failure_s": 0.06800000000000005
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.6524623465030968,
+        "push_ticks": 50,
+        "trace_sha256": "3664db6b12c0592ebc3bf3dfd7884fe5d5cd88ee79aff6e18989c26ebf15eeaf",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 20,
+      "scenario": {
+        "seed": 2348833475,
+        "tick": 2636,
+        "push_bw": -0.023034423476478844,
+        "friction": 0.7211209531287329,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.272,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.021081915488145,
+        "push_ticks": 0,
+        "trace_sha256": "ec0b8971e514538232489c16aece20b231517d4f9678f41091472b43310c268d",
+        "first_failure_s": 3.073999999999883
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4602314917495507,
+        "push_ticks": 50,
+        "trace_sha256": "9d16ea3f3fc90309f18a0ab0d231756700fa86fd1eae8f5fd46dc0e5d7fc484f",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 21,
+      "scenario": {
+        "seed": 612010517,
+        "tick": 4588,
+        "push_bw": -0.027938261231525544,
+        "friction": 1.1008014144876332,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 9.176,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4806246812458683,
+        "push_ticks": 50,
+        "trace_sha256": "776e5dc96d05584a5ff8a6db8f522bf393b3a2a1e3a17f426c23854bbbf9b85f",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4806246812458683,
+        "push_ticks": 50,
+        "trace_sha256": "776e5dc96d05584a5ff8a6db8f522bf393b3a2a1e3a17f426c23854bbbf9b85f",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 22,
+      "scenario": {
+        "seed": 4091740611,
+        "tick": 1913,
+        "push_bw": 0.034578425210824895,
+        "friction": 0.7030957600903299,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.826,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.24083447543262393,
+        "push_ticks": 0,
+        "trace_sha256": "e22877533aa0389e05b2c87e73e1ad4dd9bc854447438beb901620f5c432c813",
+        "first_failure_s": 0.06400000000000004
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4077895011611674,
+        "push_ticks": 50,
+        "trace_sha256": "b1627888431586d6dd9e27826d27cb570c6e2d2f99e7a06b4f166d5f27fe735d",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 23,
+      "scenario": {
+        "seed": 1042355264,
+        "tick": 1834,
+        "push_bw": -0.019440180708985885,
+        "friction": 1.0549040469297686,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.668,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.01165238418351,
+        "push_ticks": 50,
+        "trace_sha256": "81df525f074c8da7608e41891b6f881a1287512c7a72c6682b08c46d81426773",
+        "first_failure_s": 3.265999999999862
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1899962544877813,
+        "push_ticks": 50,
+        "trace_sha256": "cf897d54dc469f2ed547ab3f6f79fba90a4e0f48a804d3479eb9492ea00dc8d7",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 24,
+      "scenario": {
+        "seed": 2962151825,
+        "tick": 4747,
+        "push_bw": 0.04377201435204082,
+        "friction": 1.1945920236056853,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.494,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.031322570614115,
+        "push_ticks": 0,
+        "trace_sha256": "dbed24edffdd6011ed7dd6fe758048b274644aa358ce67208c47f578d828308c",
+        "first_failure_s": 3.19399999999987
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2073414991485376,
+        "push_ticks": 50,
+        "trace_sha256": "fe4868b9787dbeb256d25622997e6d9ed97a78b8916d246f954de8389ed0ce1b",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 25,
+      "scenario": {
+        "seed": 1657182608,
+        "tick": 4810,
+        "push_bw": 0.03162745105099374,
+        "friction": 0.6834745293134175,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.620000000000001,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4381685777503543,
+        "push_ticks": 50,
+        "trace_sha256": "e7882391ebfd987af725b952a61468ca77a27c84f9666dc0542516b602d435bd",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4381685777503543,
+        "push_ticks": 50,
+        "trace_sha256": "e7882391ebfd987af725b952a61468ca77a27c84f9666dc0542516b602d435bd",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 26,
+      "scenario": {
+        "seed": 3440715046,
+        "tick": 1725,
+        "push_bw": -0.03670344229698909,
+        "friction": 1.0995944564229747,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.45,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.226124798387531,
+        "push_ticks": 50,
+        "trace_sha256": "0a1a06cb79cd2b0baa2e1b433f3a45546eb744778174f5d2abe2bd337b2aa38d",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.226124798387531,
+        "push_ticks": 50,
+        "trace_sha256": "0a1a06cb79cd2b0baa2e1b433f3a45546eb744778174f5d2abe2bd337b2aa38d",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 27,
+      "scenario": {
+        "seed": 121853204,
+        "tick": 1949,
+        "push_bw": -0.0427625675389861,
+        "friction": 1.0586737118671097,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.898,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2220093881461844,
+        "push_ticks": 50,
+        "trace_sha256": "19f2ea338de782f3ba15f035c0e9790b1eeb9f514c8b7900802a4ced031653eb",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2220093881461844,
+        "push_ticks": 50,
+        "trace_sha256": "19f2ea338de782f3ba15f035c0e9790b1eeb9f514c8b7900802a4ced031653eb",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 28,
+      "scenario": {
+        "seed": 343434579,
+        "tick": 2454,
+        "push_bw": 0.027000627922006887,
+        "friction": 0.7130028517515192,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 4.908,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.7782995687826184,
+        "push_ticks": 50,
+        "trace_sha256": "2dbfdf20736d3a80efca82f7a63270dfe9106512d13f4f48fc9a7709fcb7d6ce",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.7782995687826184,
+        "push_ticks": 50,
+        "trace_sha256": "2dbfdf20736d3a80efca82f7a63270dfe9106512d13f4f48fc9a7709fcb7d6ce",
+        "first_failure_s": null
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 29,
+      "scenario": {
+        "seed": 510367584,
+        "tick": 2658,
+        "push_bw": 0.023793259313499997,
+        "friction": 0.6992253261147977,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 5.316,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.184502184923847,
+        "push_ticks": 50,
+        "trace_sha256": "71f0ee238489952944f8f3af1a5c862282ea067943d2befce028b50145fc986e",
+        "first_failure_s": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.184502184923847,
+        "push_ticks": 50,
+        "trace_sha256": "71f0ee238489952944f8f3af1a5c862282ea067943d2befce028b50145fc986e",
+        "first_failure_s": null
+      }
+    }
+  ]
+}

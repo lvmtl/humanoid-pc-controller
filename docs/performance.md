@@ -1,5 +1,20 @@
 # Portable walk performance
 
+## Follow-up against v1.6.0
+
+The inverse kinematics loop now computes body transforms and subtree COM directly, reuses its Jacobian and error buffers, and stores measured rows in a fixed-size numeric array. The [five alternating pairs](benchmarks/ik-v16-followup.json) compare the released controller with the updated controller using the same cached planner on one Apple Silicon host. All ten OP3 runs passed with identical trace hashes and step events.
+
+| 50 steps | Median wall time | Median command time | Process peak MiB |
+| --- | ---: | ---: | ---: |
+| v1.6.0 | 52.62 s | 29.28 s | 120.19 |
+| Updated | 37.96 s | 16.53 s | 120.19 |
+
+Median wall time fell 27.8%, exceeding the 20% target. The first pair ran alongside other tests and was slower for both controllers. All five pairs improved. Peak RSS is cumulative within the process, so these measurements cannot establish a memory reduction.
+
+Run `python examples/profile_walk.py --against-v16 --steps 50 --out runs/direct-v16` in a checkout containing the v1.6.0 tag. The benchmark loads the tagged controller with the same installed dependencies and rejects failed runs or trace mismatches.
+
+## Original planner comparison
+
 The planner now caches cumulative foot offsets for completed strides. It evaluates the current stride and the preceding transfer at each tick. Repeated addition preserves the original floating-point order. The bounded cache holds up to 32 schedules.
 
 The [measurements](benchmarks/planner-v16.json) cover five paired repetitions at each horizon. All 30 OP3 runs passed and each horizon produced a single trace hash across the two implementations. The checks include the complete step sequences, final holds and acceptance verdicts.

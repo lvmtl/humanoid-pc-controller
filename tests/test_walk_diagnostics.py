@@ -27,7 +27,12 @@ def test_planned_phase(tick, expected):
     assert phase(tick, 4) == expected
 
 
-def test_diagnostics_preserve_portable_trace(tmp_path):
+def test_diagnostics_preserve_portable_trace(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "examples"))
+    from compare_walk import read_trial
+
     plain = walk.run("op3", "mujoco", tmp_path / "plain", steps=2)
     folder = tmp_path / "instrumented"
     result = walk.run("op3", "mujoco", folder, steps=2, diagnostics=True)
@@ -38,6 +43,15 @@ def test_diagnostics_preserve_portable_trace(tmp_path):
     ).read_bytes()
     trace = folder / "diagnostics.csv"
     assert hashlib.sha256(trace.read_bytes()).hexdigest() == info["sha256"]
+    trial = read_trial(folder)
+    frames = trial["poses"]["frames"]
+    assert len(frames) == 800
+    assert frames[0][0] == 0.002
+    assert frames[-1][0] == 15.982
+    with (folder / "poses.json").open("a") as stream:
+        stream.write(" ")
+    with pytest.raises(ValueError, match="Pose digest mismatch"):
+        read_trial(folder)
     assert info["final_window_s"] == [11.0, 16.0]
     with trace.open() as stream:
         rows = csv.DictReader(stream)
