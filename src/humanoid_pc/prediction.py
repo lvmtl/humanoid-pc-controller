@@ -18,6 +18,7 @@ class PredictiveWalker(walk.Walker):
             (np.zeros_like(robot.limits) for _ in range(delay)), maxlen=delay
         )
         self.preview = copy(robot)
+        self.use_applied_force = True
         self.preview.manager = None
         self.preview.data = mj.MjData(robot.model)
 
@@ -25,6 +26,8 @@ class PredictiveWalker(walk.Walker):
         live = self.robot
         predicted = self.preview.data
         mj.mj_copyData(predicted, live.model, live.data)
+        if not self.use_applied_force:
+            predicted.xfrc_applied[:] = 0
         for torque in self.pending:
             predicted.ctrl[:] = torque
             mj.mj_step(live.model, predicted)

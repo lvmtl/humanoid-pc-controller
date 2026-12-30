@@ -166,3 +166,31 @@ def test_replay_is_independent_of_prng(monkeypatch):
     monkeypatch.setattr(np.random, "default_rng", fail)
     assert list(recovery_pairs.scenarios("evaluation"))[3].friction == 0.894658479847147
     assert len(list(recovery_pairs.scenarios("development"))) == 12
+
+
+@pytest.mark.parametrize("delay", [0, 1, 2, 3])
+def test_estimate_unknown_torque_delay(delay):
+    from humanoid_pc.adaptive import DelayEstimator
+
+    estimator = DelayEstimator()
+    commands = np.random.default_rng(17).normal(size=(40, 6))
+    for tick, command in enumerate(commands):
+        applied = commands[tick - delay - 1] if tick > delay else np.zeros(6)
+        estimator.observe(np.round(applied, 2))
+        estimator.record(command)
+    assert estimator.delay == delay
+    assert estimator.samples == 36
+
+
+def test_adaptive_prediction_ignores_external_force_schedule():
+    from humanoid_pc.adaptive import AdaptiveWalker
+    from humanoid_pc.portable_walk import load_profile
+
+    source, config = load_profile("berkeley-lite-endurance")
+    with recovery.TopologyRobot(source, feet=config["feet"]) as robot:
+        walker = AdaptiveWalker(robot, config["seed"], config["kp"], config["kd"])
+        robot.data.xfrc_applied[1, 1] = 20.0
+        walker.command(0)
+        assert not walker.preview.data.xfrc_applied.any()
+        assert robot.data.xfrc_applied[1, 1] == 20.0
+        assert robot.data.time == 0

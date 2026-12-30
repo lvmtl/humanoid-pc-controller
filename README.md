@@ -79,6 +79,8 @@ Run a portable trial with `--diagnostics` to record per-joint torque, tracking e
 
 ## Test recovery under disturbances
 
+The [adaptive Lite controller](docs/recovery.md#adaptive-feedback-with-unknown-fixed-delay) recovered all five previous failures on both backends. It recovered 25 of 30 independent scenarios while estimating fixed torque delay from observed actuator output.
+
 The [known-delay experiment](docs/recovery.md#known-delay-feedback-prediction) raised Lite recovery from 13 to 25 of 30 scenarios on each backend. The predictor uses a simulated command queue.
 
 The [recovery study](docs/recovery.md) compares a bounded support pause with the original controller across 150 pairs of randomized trials. Each trial records the push, foot loads, delay, gate decisions and final outcome. The experimental gate can stop a simulation when support fails to return within 250 ms.

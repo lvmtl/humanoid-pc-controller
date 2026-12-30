@@ -123,6 +123,9 @@ jobs:
         run: |
           hpc sweep --suite walk-v1 --revision "$GITHUB_SHA" --jobs 2 --out runs/matrix
           python examples/verify_sweep.py runs/matrix --compare runs/diff
+      - name: Verify adaptive Lite recovery on both backends
+        if: runner.os == 'Linux'
+        run: python examples/adaptive_pairs.py --regression --jobs 2 --out runs/adaptive
       - name: Audit packaged 50-step trials on both backends
         if: runner.os == 'Linux' && github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
         run: |

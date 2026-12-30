@@ -1,0 +1,1003 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "package": "1.6.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "seed": 160091,
+  "results": [
+    {
+      "backend": "mujoco",
+      "index": 0,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.190819653592492,
+        "trace_sha256": "0c56d2e6e9f3462f1875b31b13eeb551fb47d6e3d5d69fed0d623d58f9003fce",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.00725305384780709
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 1,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 3.5021587576278415,
+        "trace_sha256": "9ef27d6ebf8e4d81585303d85292de4363167cce5a99de206af141312c7cb8eb",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.01504415421307536
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 2,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.239622417679181,
+        "trace_sha256": "a094c38f1c3263a4aff37e05c0ab6bc2811a914a8530debaf638036c7b3b9e41",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.0098049556480541
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 3,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.238967981980506,
+        "trace_sha256": "c86b7f5d10762f75aa3b5627a9cb1031ef1bbcb71c398c5db8a4f52280d15757",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008831685239109006
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 4,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2440108958689153,
+        "trace_sha256": "236ea21fcd67079e10109dcc95e55c1e81e51a87f85f7fde7e09fe5deeaa31d5",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.01004593381225405
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 5,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5874228568553757,
+        "trace_sha256": "3c62124d05af264707a9f317ae739b4c63380fcb124557a99d8416260662c5fe",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.01625911731457908
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 6,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1827830792474643,
+        "trace_sha256": "4940818b7c8adb5320484508c1481f8959dfc5f030c2c83fcf45f44c67050155",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007301156707407034
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 7,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2008913085960944,
+        "trace_sha256": "5004c013720a29bba198f6d84e61327e8018eb304f29fc71a55635c901b601b4",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.011147088274754434
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 8,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.201923153120438,
+        "trace_sha256": "ac02b3e13cab0ad3fac09187b4fb153cf325177457eb89665c47bb637c4a1aef",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.00756825894503936
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 9,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.217414476872229,
+        "trace_sha256": "7cfaaf88c9c71df777c0c6dee6373b13d1ddf074b3bcb00c05d43ea19c0dae00",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007346288793088396
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 10,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2201964576817974,
+        "trace_sha256": "d2975666fc4b357efe479e700a556f1fc58f78a02072fa9258756b34062ba677",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007449363961897009
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 11,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.230960821769003,
+        "trace_sha256": "a2622cbe34d6240ec46a0a60dcbe7ab0e22c368fd0c0b06ea62d900a0c0752f1",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.00739699820916857
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 12,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2053542279458176,
+        "trace_sha256": "61c8ed38d00ca57609a3ed0567114d0e895a26064df43ebf22d7836b950ca9e2",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.0073834307940132855
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 13,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.176477977496916,
+        "trace_sha256": "543f0ddd689c013bce16181f5dce9c918ccd63b60be65460d923c4b7eaf829b2",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.0073287937809367034
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 14,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.206507569035444,
+        "trace_sha256": "0dfcaa8019cbb1fbce35ef5b7fde689d9938a6f3c2f3e9fe8b1ec1187d8bfc6f",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007281014623877081
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 15,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.233486247467124,
+        "trace_sha256": "2453ff6d8899b1e2ea75f380bc52d60830e1c93bcbf7b277fbe92b838580f93f",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.008163135143131293
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 16,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1824881378348393,
+        "trace_sha256": "70646ae93ae8cc5dee11550c4c10b1409419a1e8cfc17042174b3dff13054118",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007447795822603051
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 17,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2113303031608376,
+        "trace_sha256": "51df5f4b4897941155254ef3da3176b068ee22a15591e40ce12494cb2d7cd401",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.008221540720107258
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 18,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2384313697103675,
+        "trace_sha256": "53c3b8b424ca66bed3e48e7b105b6a1c4299cfbb5cc4d3888b5ad2e90b5fb810",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007294506362024235
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 19,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2250740928885793,
+        "trace_sha256": "e67a1124e2274b67a0a6a77af2511ab38068ac7965685a27a139bfca454aeb09",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007289648919770065
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 20,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.182012641604833,
+        "trace_sha256": "d371776f0902e23481c01853050100cbab866117fe1aaf6a7fc4b4c97b749181",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.00740225313762894
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 21,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2159823433114405,
+        "trace_sha256": "073bfcc29c8eca5fcbfa960f578a2252f3ed38b454961ac321f7ce3c32a22a96",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007511879910026022
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 22,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.199169735448084,
+        "trace_sha256": "d74d6f01d1258fc3b7555b1fa03d4dc9fbd59718ee61bb02f51cc50845824aad",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007316098424717822
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 23,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2174651726676773,
+        "trace_sha256": "5243c8ef272e7a0384043baab5045bb1a7c52a3d9674ee1b9a12cbe835c7be2a",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007291278707922523
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 24,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.235066190355083,
+        "trace_sha256": "4dabc5fca6d1b54d63198df826708d5fd7b0f8567e2535ac91ff07e134f08553",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.0073580100971856995
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 25,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1709483776958796,
+        "trace_sha256": "12ee7160389901b4330e3a6129eb0dc6cb2f467c4bc602bafa018158688a7ff3",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007383617431315603
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 26,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.215849226511827,
+        "trace_sha256": "9d0b31cab7d2f1e0207668b47d852988d362a1d8a7659a7bf82b8dda7ceab9dc",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007320518901991711
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 27,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2116856187429588,
+        "trace_sha256": "92240515c4c4c01500122029ba94a340a710de6d7e60aeec31547279f78fddf7",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007290931414139466
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 28,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.175102103305098,
+        "trace_sha256": "65e1ffc3b244e68b9ebf207f15fa6350ed74fdd12ad2088f61af6a8460a07bef",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007465216845190178
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 29,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1731665754246854,
+        "trace_sha256": "82f74f50258259a26e2c77716f48382de3ffe583b50513ae574c2f2f27a440b5",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.00729704595249295
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 0,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.181060722107516,
+        "trace_sha256": "dee234344e3f4e1722fdec4d34db5a99d0dd6be66fe737e7ebb30858c2c7dac3",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007244773779842974
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 1,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 3.4991908887310514,
+        "trace_sha256": "117bde56d21f8d80e681a93787b25a26933e643bfa1d19b0f74320248293d1d9",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.015058942943692075
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 2,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2300969539084905,
+        "trace_sha256": "e45af86fea286af508bd04fa5a3467dfde95789217138c7ad84e11e5927a3b8d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.009813439438554727
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 3,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.229270743934414,
+        "trace_sha256": "d07990f0cdce17256d92130849bfe03b963183e009dacedde0a39503637777f5",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008814748203339686
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 4,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2335386454814112,
+        "trace_sha256": "07297659e305870da79ca95d352c14c6092c442845a0ea7da6bb224855cfe4b2",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.010049384069979485
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 5,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5803484943846833,
+        "trace_sha256": "3265b38424b49561ee9dfb5398861953ab1ae5e3f44ef66535bd838ae583f611",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.016251577495989655
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 6,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.173336574840202,
+        "trace_sha256": "92762ebafe18a10f60d5e6723bec33aeb6b3eee27be074b7c809842e47f232d0",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007298972077169624
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 7,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.191490292745713,
+        "trace_sha256": "67f6c9db8daf6d35ced7aa6f28e0a2240141b1ef22329e1d0d611595811d9d24",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.011175200059097726
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 8,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1912210222061406,
+        "trace_sha256": "a2646d95ddd78c6912df50e4bff102af8db4d5f5ce2a39a4554d8901eadf512d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007567835941300328
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 9,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.20764258882978,
+        "trace_sha256": "57a2b10d5779ccec4aa1b3795ad8fddd1d8835e51be01190dfe90ca2a303e817",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007346618507673058
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 10,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2102033988661844,
+        "trace_sha256": "606e140f542e5ebffe61b3a55cea2df1e80e6ac4b65146d7aeebbe7d103c197b",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.0074420722350053295
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 11,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.22137319901604,
+        "trace_sha256": "5dcf4c7fe72d84c9deaa71343d31a271ae89e7f48015fb343e30ff9ffe238007",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007401414452247244
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 12,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.194458102519444,
+        "trace_sha256": "cc68b8a015e137e3b2499862b42f70cada9b6c802fea9d9cf97e94c7bbba7207",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007395055596543989
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 13,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.167289122979602,
+        "trace_sha256": "ab538289fe1db1bef4045e21e2207e18285aa4b33dfeacdf32a75d32b5cc1efa",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007316571535348205
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 14,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1972727559176906,
+        "trace_sha256": "ec98241f3abd39330b72dd9774c2deba1517cd6d499224c734e2fb359908488d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.0072787055376558555
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 15,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2233812631428425,
+        "trace_sha256": "98719a609312f604bc5441d4cd8654e511923e6ca093f003712d4fd6e8ac9882",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.008177252871821592
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 16,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1728549569065896,
+        "trace_sha256": "901ef3cedc52f38d3588fc53628628185cf4fd7da4dbaea7a0ace72b221308f3",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007444543123825843
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 17,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.201468380334251,
+        "trace_sha256": "2556e4e34a37c087f0746165c21ade645ee2ee96b2d5aeb1ae0465c6bea63027",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.008239291482620925
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 18,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.227423860986128,
+        "trace_sha256": "c0c8b30bbdf576d6583b33587186896f09dd38177b83ea6f8acd380115f2807d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007296357256590428
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 19,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2144094902685882,
+        "trace_sha256": "df18ff1eba6b0201c00469b74a19b6704edbf59755931ac5bc676b6de5761e90",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007283221886945374
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 20,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.172231940866577,
+        "trace_sha256": "6921d8699aac92ed3e29d283160a3ab305936b7a0d90832832adff74436e0b2b",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007395338702503827
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 21,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.206417958152498,
+        "trace_sha256": "836e61288b596ffec12871f275baf9a245000a755072013ae0771313e2d02f25",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007500470737840921
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 22,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.188554870631503,
+        "trace_sha256": "1b9f41131ae04e73ceba147c80a07c57bd672e7341e37812a62242c1002fc806",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007317070394608455
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 23,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2073337898450016,
+        "trace_sha256": "baea0dbb19ac320d9c8edc704f59050745a923cd84ab9aab639be0ea375af788",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007284582061992311
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 24,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2247995434535754,
+        "trace_sha256": "418d70eb23c4cee58f1531ede14c48beb2cdfa8ec1868dead89393d2c7aa018c",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007357227006500251
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 25,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.161235508345498,
+        "trace_sha256": "8c85cd3a607c8c7e4387328fc3c01dacab47fc4ca9db3dbed542a5c62789aec3",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007394252691897311
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 26,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.206352355107512,
+        "trace_sha256": "bc38a4615ac9545ebdc2b85b1401060ae6472441893d399551c886a9814469c8",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007316882786009067
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 27,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.202190691111085,
+        "trace_sha256": "0baff1d9d59e1d017eb242c22641ffabb6ddd1dc68ce0532c7bda31a16cb962d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007305981684500341
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 28,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.165710831141066,
+        "trace_sha256": "3e1690eded8a463c31921687c689b6f55e4aa2442a8be4d7e7b38d06a5317966",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007476822637694214
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 29,
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1638224378537534,
+        "trace_sha256": "e6a458f2ab19fa09216ee2656e208756c7d1cc3d33c0c486699559a824f6f96d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007305244867942586
+      }
+    }
+  ]
+}

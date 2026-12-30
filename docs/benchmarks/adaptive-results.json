@@ -1,0 +1,2623 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "package": "1.6.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "seed": 160211,
+  "pairs": [
+    {
+      "backend": "mujoco",
+      "index": 0,
+      "scenario": {
+        "seed": 1791759292,
+        "tick": 4807,
+        "push_bw": 0.05808899690302739,
+        "friction": 1.1156815182988191,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.614,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.013840017773592,
+        "trace_sha256": "4742b6f647430c69e6db6c1cab04000331de607edcb083050c40f468193aeff7",
+        "first_failure_s": 11.132000000000387,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.013840017773592,
+        "trace_sha256": "4742b6f647430c69e6db6c1cab04000331de607edcb083050c40f468193aeff7",
+        "first_failure_s": 11.132000000000387,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.055983299525822,
+        "trace_sha256": "883ca17007ebbe514c86cf10aad48809b6ef20f64d0beaac3a50b81806b93cd7",
+        "first_failure_s": 13.704000000001246,
+        "stop_reason": "tilt",
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 1,
+      "scenario": {
+        "seed": 49357760,
+        "tick": 2103,
+        "push_bw": -0.07329341698710068,
+        "friction": 1.0014783837009205,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.206,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.595745625306104,
+        "trace_sha256": "b048b42fa0532d68eb8fb12121941a62841e36169e56d729835b1df407c53fff",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.595745625306104,
+        "trace_sha256": "b048b42fa0532d68eb8fb12121941a62841e36169e56d729835b1df407c53fff",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.206628580632327,
+        "trace_sha256": "dc46e5d5a94fd3e88b6d63c6810d5a02b7553d81284107309d8d5ba732673098",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008214805948128416
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 2,
+      "scenario": {
+        "seed": 3219917347,
+        "tick": 4141,
+        "push_bw": 0.06982821266913351,
+        "friction": 0.845270884135346,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.282,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.054903744382548,
+        "trace_sha256": "adc0e6415648f20cb0505bc23ca34fa4c4aaa8748947650173439b6e6c90f8f2",
+        "first_failure_s": 0.9080000000000007,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.050534802773292,
+        "trace_sha256": "3e951fe4a91057e7ee997c171a5750c4d73564b222e32c06cc2d570821228bdf",
+        "first_failure_s": 8.771999999999599,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.046830204874622,
+        "trace_sha256": "7561ea2f5e1ccfd32234318a8d2550fe5a80f34aaacbf1901785240b62841857",
+        "first_failure_s": 9.147999999999724,
+        "stop_reason": "tilt",
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 3,
+      "scenario": {
+        "seed": 976590736,
+        "tick": 4371,
+        "push_bw": 0.07011085153621915,
+        "friction": 0.6611014888726774,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.742,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.02528666670945,
+        "trace_sha256": "4c1de4dceec3fa9fbab935a514babc50b9dfe69abddfa17514ebf112e040a200",
+        "first_failure_s": 3.0499999999998857,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.023671609759344,
+        "trace_sha256": "56194d821728d14242d723fa29e18b3a4d8aad1a617460cf63d8d7abb1d570b8",
+        "first_failure_s": 9.377999999999801,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.040459714412489,
+        "trace_sha256": "bdb723915bc81a1a2c531d76b34bb320a5d439414469f7b034e8e4c07ede9083",
+        "first_failure_s": 10.856000000000295,
+        "stop_reason": "tilt",
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 4,
+      "scenario": {
+        "seed": 129669857,
+        "tick": 1780,
+        "push_bw": -0.039953122228058614,
+        "friction": 0.9106513843514045,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.56,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2005574667311114,
+        "trace_sha256": "a4f11bb1e7bae6e140b3d58e149a8d76256590713383dd5a488cbcc4ce5a92fc",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2005574667311114,
+        "trace_sha256": "a4f11bb1e7bae6e140b3d58e149a8d76256590713383dd5a488cbcc4ce5a92fc",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.19900597928775,
+        "trace_sha256": "329c920124cac3603e8f24929a61dda1b045caf3b95feadd4cb1e398f7a8faa3",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.0072468206466884295
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 5,
+      "scenario": {
+        "seed": 2099165257,
+        "tick": 4793,
+        "push_bw": -0.06585184785988406,
+        "friction": 0.7283298322180378,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.586,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.06201332576928,
+        "trace_sha256": "2481d1fee9fb105d0263920997ca9e898cebb5ae62214ba9d645ac846e45aca6",
+        "first_failure_s": 3.165999999999873,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.3257865232816406,
+        "trace_sha256": "93198367b54b70234423a4ae2d7739243b9aa34fe88361daef82ac2d8b38d8d8",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1830282889708172,
+        "trace_sha256": "2f9d8b034b19a47070ca339108531a095c8bea74b679a1e853df96aac5185caf",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.009249183903789555
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 6,
+      "scenario": {
+        "seed": 2230768774,
+        "tick": 4244,
+        "push_bw": -0.02827323096119288,
+        "friction": 0.9681547359125577,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.488,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.042989027033153,
+        "trace_sha256": "6a90e4689df5650249951ae84437d2205e9c88d5069300e95c0d84d98b8da805",
+        "first_failure_s": 3.4399999999998427,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2315886241155507,
+        "trace_sha256": "e72c907f2d5069eb5ab09c1e560c8e5ab7e441b3bae6e3357df84e0e19a45ec4",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2099843904836476,
+        "trace_sha256": "70add888c2b1a82470910ffb36d546785740da1740e5c13e34fc038f21ebaae7",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007329706551318666
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 7,
+      "scenario": {
+        "seed": 313504373,
+        "tick": 4654,
+        "push_bw": -0.015353423556714936,
+        "friction": 0.6741312471067352,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.308,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.456264814664676,
+        "trace_sha256": "08187d02d0fd45937ffefd7a6e145e081461b8bc05e797035be812107d494767",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.456264814664676,
+        "trace_sha256": "08187d02d0fd45937ffefd7a6e145e081461b8bc05e797035be812107d494767",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.169636444432452,
+        "trace_sha256": "093d0be0b2da06804b82f55146b767a69368b92610fd1b897a384ee370a88306",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007434924698401915
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 8,
+      "scenario": {
+        "seed": 3418276862,
+        "tick": 4856,
+        "push_bw": 0.043054802940125196,
+        "friction": 1.1039753435209247,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.712,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.266095661122557,
+        "trace_sha256": "b382768d4edbae5113e680ad3ef4be078ab431f8745da56e971b0ac2dfef9928",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.266095661122557,
+        "trace_sha256": "b382768d4edbae5113e680ad3ef4be078ab431f8745da56e971b0ac2dfef9928",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2163350123898744,
+        "trace_sha256": "1cd6055a1e4739b61605f5a4b00d7ae2a577a072dca7acf0e84c0d98eb57b24f",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007822760130893818
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 9,
+      "scenario": {
+        "seed": 3325893242,
+        "tick": 4682,
+        "push_bw": 0.023303071214269392,
+        "friction": 0.7600060747298696,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.364,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.032184571425162,
+        "trace_sha256": "b55ff9386c83469352d126068e25395dcba56a78dc69625a6c55d2c634f9ebc1",
+        "first_failure_s": 3.229999999999866,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.20262692079178,
+        "trace_sha256": "ab1c2ecd71d9bd3e18fb9ee6cad8ebec506285a8712071a80ec80a55eca2043a",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1873770312161476,
+        "trace_sha256": "9892d5b6ded17f496a6739b0ba2369acb75ba6911938bf24c2c5e09e9a3e9c7e",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007265350379231998
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 10,
+      "scenario": {
+        "seed": 4196570045,
+        "tick": 2115,
+        "push_bw": 0.04066069467381219,
+        "friction": 1.1787029944973892,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.23,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.0274750159621,
+        "trace_sha256": "5f24c028e195a8e350a0fed16a9cbfb3c6e43b8a7bbd92f18b8379f306a5ced0",
+        "first_failure_s": 6.265999999999532,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.0274750159621,
+        "trace_sha256": "5f24c028e195a8e350a0fed16a9cbfb3c6e43b8a7bbd92f18b8379f306a5ced0",
+        "first_failure_s": 6.265999999999532,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2263806880682124,
+        "trace_sha256": "d69c9d5ebb1aaca96cc725267e831c53de0ea705c470f736f3286ba875653364",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008873780910801526
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 11,
+      "scenario": {
+        "seed": 3454996670,
+        "tick": 1823,
+        "push_bw": -0.03268840735597111,
+        "friction": 1.188649360900981,
+        "delay_ticks": 3,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.646,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.083530071740695,
+        "trace_sha256": "74f124f212cb5bd183fb8c64abd753581a05c1ad0dd289dd7e1f16fafc091121",
+        "first_failure_s": 1.0080000000000007,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.204891653091088,
+        "trace_sha256": "6852c62ac9d21ddb5074a38970676dba2fbab559adfd691b24047b545967a7cc",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2539958015432555,
+        "trace_sha256": "31eb3f157386ef85c5dbb165a55978155e3c8f3cc27d97175eeba52b59d583fd",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.00736943979452095
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 12,
+      "scenario": {
+        "seed": 2653606331,
+        "tick": 4087,
+        "push_bw": -0.01592597321856191,
+        "friction": 0.8687421143844002,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.174,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.003938235834852,
+        "trace_sha256": "b83f05a9d51e5003c8109c8b86bb190f2f5780060cf618f951852a189aa659cb",
+        "first_failure_s": 3.335999999999854,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1832359521947926,
+        "trace_sha256": "5b24c4d0907bed1c47815ff2b6d7ba819a973ff703080c30113b40fb9e5fe5fa",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.200896830759722,
+        "trace_sha256": "e60c4fc3b582176f54781576d7265f56c2f7ba6c732bbe5ae727c3db3e96affa",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007249511425319885
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 13,
+      "scenario": {
+        "seed": 1321054731,
+        "tick": 4345,
+        "push_bw": -0.04085252438995197,
+        "friction": 1.2497482167880356,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.69,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.01136607266855,
+        "trace_sha256": "95abcdb2f9f7cc59e232f61be47187b762b12404324a688a8901955ac3ba9374",
+        "first_failure_s": 3.629999999999822,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.054573391503634,
+        "trace_sha256": "f5ca2734d9f45725b35c16a0a2f1abc263a46cfbb144e2789e91600544e632ca",
+        "first_failure_s": 10.656000000000228,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.5756577813365644,
+        "trace_sha256": "57d1050f30078eef46e0e23d563f45ccbdccc12e0ea745e1aabcc40ab2693ace",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.008645636963388943
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 14,
+      "scenario": {
+        "seed": 675758655,
+        "tick": 4250,
+        "push_bw": -0.019526666041697328,
+        "friction": 1.038485442984756,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.5,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.209960393818542,
+        "trace_sha256": "fc0a7a4b65c3ad9ab6b4a0264cccc752d9da2a1f345cbe6f7c7cd3904ca64cb0",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.209960393818542,
+        "trace_sha256": "fc0a7a4b65c3ad9ab6b4a0264cccc752d9da2a1f345cbe6f7c7cd3904ca64cb0",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.209824563680329,
+        "trace_sha256": "9202286eb37ef01039cf756ec869c9044cd03f7052cbc665d5c79014bb2a3783",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007338060038327768
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 15,
+      "scenario": {
+        "seed": 2968089699,
+        "tick": 3982,
+        "push_bw": 0.01724050757186599,
+        "friction": 1.024215478339071,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 7.964,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.013026702782202,
+        "trace_sha256": "3474e10ef5fc1f82c86b1c48f561782de2df1a278756a1f6edc3591564251182",
+        "first_failure_s": 1.0160000000000007,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2742728331032924,
+        "trace_sha256": "bb176403d9dc0791d7ed3a9f1b4c157c2716593488a26c9e66d8c3bbd0b878e0",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.234628293997434,
+        "trace_sha256": "a1d8d1dc5f0d76f84b2eaf1409fe8987b8119b43f8c978d8ff3722ba477df1dd",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007289072308841394
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 16,
+      "scenario": {
+        "seed": 140537132,
+        "tick": 4677,
+        "push_bw": -0.031131169267769414,
+        "friction": 0.7046687105805262,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.354000000000001,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.001314037960217,
+        "trace_sha256": "609d55fa658c419d91908376e3f1a2675669f2273ef533dfb5b1d0953d9529a9",
+        "first_failure_s": 12.570000000000867,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.001314037960217,
+        "trace_sha256": "609d55fa658c419d91908376e3f1a2675669f2273ef533dfb5b1d0953d9529a9",
+        "first_failure_s": 12.570000000000867,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1739376592187383,
+        "trace_sha256": "bd581b44a8c41fb82c5d4cb3d08e39c6feba92535627befdf84b8ccb7106c98b",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007826498175021622
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 17,
+      "scenario": {
+        "seed": 3588633619,
+        "tick": 3961,
+        "push_bw": -0.026518650149295348,
+        "friction": 0.6533881994615793,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 7.922000000000001,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1667916665019935,
+        "trace_sha256": "fae6603b264ab75392978d65a13b581a336d63fb17265f3245348f2f78ce94c9",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1667916665019935,
+        "trace_sha256": "fae6603b264ab75392978d65a13b581a336d63fb17265f3245348f2f78ce94c9",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.166693489924097,
+        "trace_sha256": "7ebd276174879e4289f1e3572dc33fe475b412de99496d817203ac3560d451ca",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008060535300543244
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 18,
+      "scenario": {
+        "seed": 3155907208,
+        "tick": 4402,
+        "push_bw": 0.05087416957604915,
+        "friction": 0.9963761128739962,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.804,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.7972054567094333,
+        "trace_sha256": "7070fbb81eb96ef11295276c4670df710dd430f3ba1836932c7fe4e1b6158c40",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.7972054567094333,
+        "trace_sha256": "7070fbb81eb96ef11295276c4670df710dd430f3ba1836932c7fe4e1b6158c40",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2062027839633727,
+        "trace_sha256": "fe8a3f148ce28250b8b24950c20e22c14cb52b2326f26a724138e9cfcbe2f549",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.00724255243071178
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 19,
+      "scenario": {
+        "seed": 3617048894,
+        "tick": 4796,
+        "push_bw": -0.018307457122344006,
+        "friction": 0.9291969438917307,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.592,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.081837058376278,
+        "trace_sha256": "35148f52330c4c4e2584a74d508371d5ca1def40d7409f409bd06301c80e8d7c",
+        "first_failure_s": 3.3619999999998513,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.188899800849525,
+        "trace_sha256": "5fdcc84ee1ed50e17995367cf722a2ba58710b2b008f118c4620e749531bbea0",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2065786632606863,
+        "trace_sha256": "9ad4cb18ab3e425a66637f65c735d9f8ac550e8bb2baf3aea65ad4d8d9caa52c",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007323363186697887
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 20,
+      "scenario": {
+        "seed": 2768026228,
+        "tick": 4215,
+        "push_bw": 0.06399141609756533,
+        "friction": 0.9401533581305411,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.43,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.051128608189002,
+        "trace_sha256": "f802aa8ec78cf2400414c3e51cc1a6297b26ae8a22f63370f3134d675dd74f87",
+        "first_failure_s": 8.957999999999661,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.051128608189002,
+        "trace_sha256": "f802aa8ec78cf2400414c3e51cc1a6297b26ae8a22f63370f3134d675dd74f87",
+        "first_failure_s": 8.957999999999661,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.024340137755573,
+        "trace_sha256": "4ab563d1a16d893b7291b39c422cbc9af280d2e0d07661668afd5a0d2812bbed",
+        "first_failure_s": 9.605999999999877,
+        "stop_reason": "tilt",
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 21,
+      "scenario": {
+        "seed": 2451107989,
+        "tick": 4530,
+        "push_bw": -0.0516742102104932,
+        "friction": 1.0472446658216792,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 9.06,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.05394986606984,
+        "trace_sha256": "23b1b3d6f4ba7ff5ea5323d3f4b8af046a8b3d5e8fbe0632a9b528ef83be6d0d",
+        "first_failure_s": 3.347999999999853,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.001926405100546,
+        "trace_sha256": "7e43a49b36f4cfd78559d029c6c3597ea8ef7027d448636a3e396add91e588da",
+        "first_failure_s": 10.384000000000137,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4236572576686197,
+        "trace_sha256": "4c82e98d3680b4954cf1d65575e67bcdfc4eb4c2d73f09f56c96b855fced8197",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.012980080705954574
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 22,
+      "scenario": {
+        "seed": 3774608172,
+        "tick": 4764,
+        "push_bw": -0.04748489177666795,
+        "friction": 1.154823207602626,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.528,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2230212654025707,
+        "trace_sha256": "189cf08a18ab8fe13cf21e544f7fd6816ad3c6478d2bb000c92b2cb0f10268f9",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2230212654025707,
+        "trace_sha256": "189cf08a18ab8fe13cf21e544f7fd6816ad3c6478d2bb000c92b2cb0f10268f9",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2228521125543614,
+        "trace_sha256": "2da5e07fb631c21597827e4a861f343a214b7ba35f2d1211d1f33616066e3044",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.00851508865931334
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 23,
+      "scenario": {
+        "seed": 2434566149,
+        "tick": 2346,
+        "push_bw": 0.05372153379165105,
+        "friction": 1.0906284730855504,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.692,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.177576912049211,
+        "trace_sha256": "652a808abb35535719babce07a5b201fdfca4cfcb102d70848bae79695090dd6",
+        "first_failure_s": 5.841999999999579,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.177576912049211,
+        "trace_sha256": "652a808abb35535719babce07a5b201fdfca4cfcb102d70848bae79695090dd6",
+        "first_failure_s": 5.841999999999579,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2148834786143885,
+        "trace_sha256": "a80f5c45f6321e4ebbaa08a023796ce6f0bc94e9d27fb8d5323033a8796ed435",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.01368649912138178
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 24,
+      "scenario": {
+        "seed": 837676995,
+        "tick": 1873,
+        "push_bw": 0.04393850753024773,
+        "friction": 0.8692272326402978,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.746,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.322510240186993,
+        "trace_sha256": "13cf88a0285965ae85ea4e18041766bbe6b0708d3b0e9a0e2b68eb8bc57f5bda",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.322510240186993,
+        "trace_sha256": "13cf88a0285965ae85ea4e18041766bbe6b0708d3b0e9a0e2b68eb8bc57f5bda",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.194991887119249,
+        "trace_sha256": "b7daede988726df5f97b8cf31a2543697e01f491d132373a4842fb3bbb364f6d",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007834820325025076
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 25,
+      "scenario": {
+        "seed": 743855593,
+        "tick": 2234,
+        "push_bw": 0.020748456323030875,
+        "friction": 0.7129070810193329,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.468,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.043155563605708,
+        "trace_sha256": "c00c867bd809b483a3351b3723d32203f86622583534a41a11bdc557cc6cf829",
+        "first_failure_s": 3.175999999999872,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.448601747007486,
+        "trace_sha256": "ac511c0ecfdb41eb606448fb8bb142a479d9a6b4a1db36820e3fd516ca399e73",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.180872421973919,
+        "trace_sha256": "d7a2cdcff3c856dd4e9cc77b49fd7bd582fff86e7e8c770db793153ed4242ba4",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007357950976829045
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 26,
+      "scenario": {
+        "seed": 3698030024,
+        "tick": 4789,
+        "push_bw": 0.0237261069741619,
+        "friction": 1.1721144713925933,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.578,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.225544181390569,
+        "trace_sha256": "636f9b3f2e0ccc9c73f5531500cb63156087fa16b4daa9d1d1ec3683a2948e9f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.225544181390569,
+        "trace_sha256": "636f9b3f2e0ccc9c73f5531500cb63156087fa16b4daa9d1d1ec3683a2948e9f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2253654715832862,
+        "trace_sha256": "47ffce2c304f51c377a5da937f7e14f4d515c5b4c8c2af4d094f15062190746c",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007393630737959812
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 27,
+      "scenario": {
+        "seed": 2910554209,
+        "tick": 2410,
+        "push_bw": -0.0723257308160381,
+        "friction": 1.0294458083314177,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 4.82,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.011302984143095,
+        "trace_sha256": "fa7473c0fd1af9a3c877cf6f2b43449869688d5afe7820d9ef589e160e130a79",
+        "first_failure_s": 3.4859999999998377,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1974635455086795,
+        "trace_sha256": "ffd2d92b021a6750657b4ae377ecefe4e2054f700095e3d225d5a7293f296502",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2151471286451647,
+        "trace_sha256": "c47c062963de9216d60d3cf3cf32be64eb7b2435058d70acc16a73577ad879e0",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.009981006554478616
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 28,
+      "scenario": {
+        "seed": 196541626,
+        "tick": 2269,
+        "push_bw": 0.06336874925901996,
+        "friction": 0.6643153075609258,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.538,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.166458763521849,
+        "trace_sha256": "4bb3d5c6bc26eaab3233d180b8aea8404aaa7dae4c5e318ce41b00bbfc8f7804",
+        "first_failure_s": 0.7800000000000006,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.01604410283089,
+        "trace_sha256": "2a26946ee8d61309f7a91ebbffb1e4007bda58a91c128387b508ae9dd47528d9",
+        "first_failure_s": 5.799999999999583,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.013209097678454,
+        "trace_sha256": "d14e22253a4b8e352c9c4a94f5ac88b93d36e9d329447d5685bc367d8b551976",
+        "first_failure_s": 9.187999999999738,
+        "stop_reason": "tilt",
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "mujoco",
+      "index": 29,
+      "scenario": {
+        "seed": 446150936,
+        "tick": 2285,
+        "push_bw": 0.061819616468005816,
+        "friction": 0.9968725545675311,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.57,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.059858940698117,
+        "trace_sha256": "fb5d012a71786a2b9c124ad3a4251e09b30986ddaa4b87f6133a7d1852fab703",
+        "first_failure_s": 1.0040000000000007,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.025577075548675,
+        "trace_sha256": "4483c4d26830fd6bf00218af374edf8ecf755f23c2145334592379c1d5405eff",
+        "first_failure_s": 5.929999999999569,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.559736852744824,
+        "trace_sha256": "5ceb3b1abf2f1e76d71f6505b440b11d96be30c28bb96d25d88957c3450b3bdd",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.016445308088633502
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 0,
+      "scenario": {
+        "seed": 1791759292,
+        "tick": 4807,
+        "push_bw": 0.05808899690302739,
+        "friction": 1.1156815182988191,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.614,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.047220507002168,
+        "trace_sha256": "c22f739112478c56d559b45aa21a663edfb4c96376acd354dd74dbbcf7ea8b5f",
+        "first_failure_s": 11.132000000000387,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.047220507002168,
+        "trace_sha256": "c22f739112478c56d559b45aa21a663edfb4c96376acd354dd74dbbcf7ea8b5f",
+        "first_failure_s": 11.132000000000387,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.03181136406503,
+        "trace_sha256": "1275ea8461b9bf002d294a5fcc47a029704bbbbdcc5ed490ed43bf70eaf46dea",
+        "first_failure_s": 13.700000000001245,
+        "stop_reason": "tilt",
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 1,
+      "scenario": {
+        "seed": 49357760,
+        "tick": 2103,
+        "push_bw": -0.07329341698710068,
+        "friction": 1.0014783837009205,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.206,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.580357359464697,
+        "trace_sha256": "e92e300134917928f3a34cf25438c83e793ef511dbfb38925460549a04b0d00e",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.580357359464697,
+        "trace_sha256": "e92e300134917928f3a34cf25438c83e793ef511dbfb38925460549a04b0d00e",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1974506686892648,
+        "trace_sha256": "93b649b98cb940ea9163bbb983b717665edfa46959aa776990c4b17ea429a99a",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.00821443944924127
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 2,
+      "scenario": {
+        "seed": 3219917347,
+        "tick": 4141,
+        "push_bw": 0.06982821266913351,
+        "friction": 0.845270884135346,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.282,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.3124851501681446,
+        "trace_sha256": "73ac311a6150ad299915e092e8510a72ca35a3b4ab00b80019e324a288630d6b",
+        "first_failure_s": 0.06800000000000005,
+        "stop_reason": "left_shoulder_yaw: motor feedback 30.3174 rad/s exceeds \u00b130 rad/s"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.060589583942246,
+        "trace_sha256": "d29797dc0f28478b40300587d4a96b26865ff4fd6dcf0c2135fe6cf08bf73cf4",
+        "first_failure_s": 8.769999999999598,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.00255800694464,
+        "trace_sha256": "f8156c489c7c1c044a0073057b001dba84bb1de175ca9d74a1671b6f7c40f946",
+        "first_failure_s": 9.145999999999724,
+        "stop_reason": "tilt",
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 3,
+      "scenario": {
+        "seed": 976590736,
+        "tick": 4371,
+        "push_bw": 0.07011085153621915,
+        "friction": 0.6611014888726774,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.742,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.009705670804864,
+        "trace_sha256": "5bf26ae21615dd8de465d45ac804da96fa49126e05c7d02793abe57df10f55d1",
+        "first_failure_s": 2.8799999999999044,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.02500493772502,
+        "trace_sha256": "52da43b041b9326b3c5cbe70b081f00813c7347fab034c3c7a1a39affa5b5c98",
+        "first_failure_s": 9.379999999999802,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.056216949196203,
+        "trace_sha256": "5b9b3bf5bb55122d8f35c6c65acd54941d9c7cecafac6c128af8112b9e100ea7",
+        "first_failure_s": 10.764000000000264,
+        "stop_reason": "tilt",
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 4,
+      "scenario": {
+        "seed": 129669857,
+        "tick": 1780,
+        "push_bw": -0.039953122228058614,
+        "friction": 0.9106513843514045,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.56,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2097275348604484,
+        "trace_sha256": "1f0f7c8f168c2c8515453a5bb99c8818ac392040b9928affbd6639a4cc48345b",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2097275348604484,
+        "trace_sha256": "1f0f7c8f168c2c8515453a5bb99c8818ac392040b9928affbd6639a4cc48345b",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1896110205895467,
+        "trace_sha256": "b5c62448d8ab5a65d1cf0e133e467e0081caf4a728f3cc31350de00edac0d870",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007239592755948441
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 5,
+      "scenario": {
+        "seed": 2099165257,
+        "tick": 4793,
+        "push_bw": -0.06585184785988406,
+        "friction": 0.7283298322180378,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.586,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.062602554973209,
+        "trace_sha256": "61759a542e68d1c944b145f7b1a6699d5ec5c1e4a98535cdb1ab5aefb72c829e",
+        "first_failure_s": 2.9419999999998976,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.3230855571270794,
+        "trace_sha256": "b4751be301e38c95a7400aeddab02389c101652b1bbb332d1a88b4198343c701",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1732829364294832,
+        "trace_sha256": "a79d01a0c607bad487e43b80fba138f77db84a7491aeb213929ce7ee920fd974",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.009252835535385334
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 6,
+      "scenario": {
+        "seed": 2230768774,
+        "tick": 4244,
+        "push_bw": -0.02827323096119288,
+        "friction": 0.9681547359125577,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.488,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.009809328357624,
+        "trace_sha256": "0214d6161baa88c8d0ea27ef5e21424b5646b5c9c050de1b80e055d0651174d9",
+        "first_failure_s": 3.0859999999998817,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2327188402444125,
+        "trace_sha256": "de8ac5668b3ab01bdbfa9b85980dcf4e25b4cb8950985383a8ef1286b76664ee",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.200092911796179,
+        "trace_sha256": "d1e6d91be6774b03436c32b8abd0f218d1464923f51de5b62389c856dff94e6c",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.0073194312510484845
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 7,
+      "scenario": {
+        "seed": 313504373,
+        "tick": 4654,
+        "push_bw": -0.015353423556714936,
+        "friction": 0.6741312471067352,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.308,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4687881609772404,
+        "trace_sha256": "756b82a8eefa77c47c1c3b078e1355723ad439db4a92e727614e1a67f84b68ee",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4687881609772404,
+        "trace_sha256": "756b82a8eefa77c47c1c3b078e1355723ad439db4a92e727614e1a67f84b68ee",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1598765689880075,
+        "trace_sha256": "796ac2a5991b41568dab1da06fffdb6c50b5b4ca7650e3b9da9e1c317e59d3f5",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007437601272110486
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 8,
+      "scenario": {
+        "seed": 3418276862,
+        "tick": 4856,
+        "push_bw": 0.043054802940125196,
+        "friction": 1.1039753435209247,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.712,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2833060722300877,
+        "trace_sha256": "d30185b81c0e496f758480179536555f7ff0c2446e48a8305f25a68eb6592535",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2833060722300877,
+        "trace_sha256": "d30185b81c0e496f758480179536555f7ff0c2446e48a8305f25a68eb6592535",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.206872158255609,
+        "trace_sha256": "8d13f05bcec72dcce4417da5c9bfd0023e65d1fb09d2f7b92c2403b60e4ff463",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007822192699117825
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 9,
+      "scenario": {
+        "seed": 3325893242,
+        "tick": 4682,
+        "push_bw": 0.023303071214269392,
+        "friction": 0.7600060747298696,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.364,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.024939264584134,
+        "trace_sha256": "78959a077461bef952a814a5bc494e0b764d133faddfb00a573e4d49310209c7",
+        "first_failure_s": 2.927999999999899,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2008589583842513,
+        "trace_sha256": "d706ba17153e9961a65ea1eda4d25219f048aa0c65195f934da73e2fc8ae055f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.177639095723839,
+        "trace_sha256": "bdfb5611cd7143df753e9fe44284b37731aef28617b232dd9b98ecee08e1d445",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007278955748530032
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 10,
+      "scenario": {
+        "seed": 4196570045,
+        "tick": 2115,
+        "push_bw": 0.04066069467381219,
+        "friction": 1.1787029944973892,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.23,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.007336862610746,
+        "trace_sha256": "dd169f875efdc0a6cb7ff70b37b8d3bde46eb7e1aac6b0025b110d69bca677f1",
+        "first_failure_s": 6.257999999999533,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.007336862610746,
+        "trace_sha256": "dd169f875efdc0a6cb7ff70b37b8d3bde46eb7e1aac6b0025b110d69bca677f1",
+        "first_failure_s": 6.257999999999533,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.216688870133764,
+        "trace_sha256": "a3ff981b816014f90cc96f7c63b959baaa10703d715aab9b1c0b9cd0d7ab28a9",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008851247625605838
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 11,
+      "scenario": {
+        "seed": 3454996670,
+        "tick": 1823,
+        "push_bw": -0.03268840735597111,
+        "friction": 1.188649360900981,
+        "delay_ticks": 3,
+        "side": "right",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.646,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.30650644457779713,
+        "trace_sha256": "5b5a741816e0c61bea23cbfb6cbe75bc77f59feb08f3bbd4eb2b25d9b29a529f",
+        "first_failure_s": 0.06800000000000005,
+        "stop_reason": "left_shoulder_yaw: motor feedback 30.0319 rad/s exceeds \u00b130 rad/s"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.194015818946157,
+        "trace_sha256": "a8fb27397b8477ccc40aa6af15c169d5a941a91a98f6086a48e83d6a91d5dd68",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.242979183002092,
+        "trace_sha256": "24f15f1326cef69f3fa978cd42c6646fb5ddf04006fc7e00d31ffe9497c8d902",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007387347380808502
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 12,
+      "scenario": {
+        "seed": 2653606331,
+        "tick": 4087,
+        "push_bw": -0.01592597321856191,
+        "friction": 0.8687421143844002,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.174,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.030166873220379,
+        "trace_sha256": "c1fb812f6423958460400f468985dcccd2afe2fc974ec9d8974815f506b627dd",
+        "first_failure_s": 3.1339999999998764,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1731586416622672,
+        "trace_sha256": "068e2a9e01a2e5abdfd33f50eafdd5c8ca3d7163982a2a6b1e4189781a84f806",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.191220806385228,
+        "trace_sha256": "28084ecd3088a260021b18d0f83daed7cfa0555536ef35409d49223fd22bc1d1",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.0072449048323599465
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 13,
+      "scenario": {
+        "seed": 1321054731,
+        "tick": 4345,
+        "push_bw": -0.04085252438995197,
+        "friction": 1.2497482167880356,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.69,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.013681617029865,
+        "trace_sha256": "7d7e2a0126317b871b1653a602fb22182a930b805811bd3064a5631521e0b11f",
+        "first_failure_s": 3.2039999999998687,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 2.9758249294322856,
+        "trace_sha256": "37eef4e2c9f0e7a5fe32f70653372b608bd2fbdb4d8f27f9e5fedc2ca6acc945",
+        "first_failure_s": 10.312000000000113,
+        "stop_reason": "left_knee_pitch: motor feedback 32.5867 rad/s exceeds \u00b130 rad/s"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.569130380196282,
+        "trace_sha256": "a64ecb9ca9bb3886146daf08e2d73346c2b5f5e4aad065cf078b760178339407",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.008728670245030998
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 14,
+      "scenario": {
+        "seed": 675758655,
+        "tick": 4250,
+        "push_bw": -0.019526666041697328,
+        "friction": 1.038485442984756,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.5,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2205362123893617,
+        "trace_sha256": "6e5713f2635e92b75b364d5e485092be37093d9fd0d1817acc1defab4e13b86b",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2205362123893617,
+        "trace_sha256": "6e5713f2635e92b75b364d5e485092be37093d9fd0d1817acc1defab4e13b86b",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.200355703195094,
+        "trace_sha256": "639ec729cbe5a3f123afd4f773e3d2f88aa018452230d0ecd7a9fb02e7f592c7",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.0073320005100766155
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 15,
+      "scenario": {
+        "seed": 2968089699,
+        "tick": 3982,
+        "push_bw": 0.01724050757186599,
+        "friction": 1.024215478339071,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 7.964,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.318337202549907,
+        "trace_sha256": "4bd842609ffaaf7af4765607ba82980fcf339e7620c1893e405665a6d30af08d",
+        "first_failure_s": 0.06800000000000005,
+        "stop_reason": "left_shoulder_yaw: motor feedback 30.2535 rad/s exceeds \u00b130 rad/s"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2733154062371668,
+        "trace_sha256": "e99bd9da046cd73160dca195ba8bd8cb4816dfc24c4e37648aeb182d1253326f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2233891426838706,
+        "trace_sha256": "61091460ffc431a1e6180517ffd289dd1473873a6509744ea3804c8bd4613c87",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.007300372323904578
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 16,
+      "scenario": {
+        "seed": 140537132,
+        "tick": 4677,
+        "push_bw": -0.031131169267769414,
+        "friction": 0.7046687105805262,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.354000000000001,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.035434165017795,
+        "trace_sha256": "cbb41194ec6dbfe677d88e4302b5fcfd3220ed9582ff017461155502901a4dfb",
+        "first_failure_s": 12.57600000000087,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.035434165017795,
+        "trace_sha256": "cbb41194ec6dbfe677d88e4302b5fcfd3220ed9582ff017461155502901a4dfb",
+        "first_failure_s": 12.57600000000087,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.164458984818932,
+        "trace_sha256": "53d3d9c1fbad5dea52af14562399e0d9c38b778c7fd46d4abc17c9d109e04ddf",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007865121309709493
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 17,
+      "scenario": {
+        "seed": 3588633619,
+        "tick": 3961,
+        "push_bw": -0.026518650149295348,
+        "friction": 0.6533881994615793,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 7.922000000000001,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.177913648030968,
+        "trace_sha256": "14f0d01cb4060e6b36ba82d6d4c3a6e67ccafb974fe25317dba14bcba6f525b4",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.177913648030968,
+        "trace_sha256": "14f0d01cb4060e6b36ba82d6d4c3a6e67ccafb974fe25317dba14bcba6f525b4",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.157126300531,
+        "trace_sha256": "aa4e116230c7c442d13b150b79e9115ac75d9721bdbc47e91114cf02a9eaba32",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.008062664281691051
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 18,
+      "scenario": {
+        "seed": 3155907208,
+        "tick": 4402,
+        "push_bw": 0.05087416957604915,
+        "friction": 0.9963761128739962,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 8.804,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.789841758820025,
+        "trace_sha256": "9b7cba0d764a85fad7626389969f55fadc4d0b140a49327babbed1f8c3c40b87",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.789841758820025,
+        "trace_sha256": "9b7cba0d764a85fad7626389969f55fadc4d0b140a49327babbed1f8c3c40b87",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1970837500083378,
+        "trace_sha256": "5a90a5d49207a90e7024db2b6ecf74d8dc6bf72489a4a0088d4624f327952521",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007247702795857623
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 19,
+      "scenario": {
+        "seed": 3617048894,
+        "tick": 4796,
+        "push_bw": -0.018307457122344006,
+        "friction": 0.9291969438917307,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.592,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.061499240962007,
+        "trace_sha256": "23a273a2861e3b0a7043e34db94889a92c646dd83b6d5c048e0e4e0de0fb0c42",
+        "first_failure_s": 3.037999999999887,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.178817706967811,
+        "trace_sha256": "e101629e04faf0d0912ded52bb44da72bf265ebf40c8b2f6c48fb68feac9ea2f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1970043476987096,
+        "trace_sha256": "d4cdb4c97e2fbc7ea1834c8f086d7351fc94997af0e01a64afc0f9c4148fc64e",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007307789872198871
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 20,
+      "scenario": {
+        "seed": 2768026228,
+        "tick": 4215,
+        "push_bw": 0.06399141609756533,
+        "friction": 0.9401533581305411,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "transfer",
+        "time_s": 8.43,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.0231740350413,
+        "trace_sha256": "d65a21da8ff072af6e5d17b6f9f645d651d18ba5b5ed43b0fec215374dbd057a",
+        "first_failure_s": 8.959999999999662,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.0231740350413,
+        "trace_sha256": "d65a21da8ff072af6e5d17b6f9f645d651d18ba5b5ed43b0fec215374dbd057a",
+        "first_failure_s": 8.959999999999662,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.043706318921053,
+        "trace_sha256": "0bd070edf0bb02ecdf52cb9d7e1252fbf7d95a66dfa98b81909be16dcbbeb77b",
+        "first_failure_s": 9.607999999999878,
+        "stop_reason": "tilt",
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 21,
+      "scenario": {
+        "seed": 2451107989,
+        "tick": 4530,
+        "push_bw": -0.0516742102104932,
+        "friction": 1.0472446658216792,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 2,
+        "phase": "lift",
+        "time_s": 9.06,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.037050434415901,
+        "trace_sha256": "7ed2331c6edf724c9f6f67ae8fe64b8786e642bae32d00dc8dca9be0cab61586",
+        "first_failure_s": 3.265999999999862,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.000022670524169,
+        "trace_sha256": "f30185e38e72da46806d619d9208b6667e73119d41f260aa652267f4eabe20ae",
+        "first_failure_s": 10.646000000000225,
+        "stop_reason": "tilt"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4210128932766435,
+        "trace_sha256": "d8bcaa0c9bc7f43efd82fc2049a24bd441ac3dd0943f76e684b1b56cc638f473",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.012974204304652709
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 22,
+      "scenario": {
+        "seed": 3774608172,
+        "tick": 4764,
+        "push_bw": -0.04748489177666795,
+        "friction": 1.154823207602626,
+        "delay_ticks": 0,
+        "side": "right",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.528,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.233154320493358,
+        "trace_sha256": "54637656279b7b7c0b55a3ff4649fc15b3f3e5cdbdad097643068a341976dab8",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.233154320493358,
+        "trace_sha256": "54637656279b7b7c0b55a3ff4649fc15b3f3e5cdbdad097643068a341976dab8",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2128285584025966,
+        "trace_sha256": "b846180374f5cc8533052f005f5196bad14748eb0b3664d02d1ad05b0156cb8f",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.00852440975470289
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 23,
+      "scenario": {
+        "seed": 2434566149,
+        "tick": 2346,
+        "push_bw": 0.05372153379165105,
+        "friction": 1.0906284730855504,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.692,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 2.837511518333755,
+        "trace_sha256": "33a967715cfb87e6bee51a5730e377c02b4eefc3a8fe55236b1f8957481c67c0",
+        "first_failure_s": 5.777999999999586,
+        "stop_reason": "right_ankle_yaw: motor feedback 33.7185 rad/s exceeds \u00b130 rad/s"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 2.837511518333755,
+        "trace_sha256": "33a967715cfb87e6bee51a5730e377c02b4eefc3a8fe55236b1f8957481c67c0",
+        "first_failure_s": 5.777999999999586,
+        "stop_reason": "right_ankle_yaw: motor feedback 33.7185 rad/s exceeds \u00b130 rad/s"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.20528907914268,
+        "trace_sha256": "23a0e2b2e342c2f35ba557cfddd01b8bafbd80ae9a2649a8d6c4b4bcc338c7e3",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.013676574272949809
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 24,
+      "scenario": {
+        "seed": 837676995,
+        "tick": 1873,
+        "push_bw": 0.04393850753024773,
+        "friction": 0.8692272326402978,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 1,
+        "phase": "transfer",
+        "time_s": 3.746,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.352760432160534,
+        "trace_sha256": "178dc88e85bdbce82bf68e8f9450a878b311662b140fb6b37e0a7bbd4595d89f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.352760432160534,
+        "trace_sha256": "178dc88e85bdbce82bf68e8f9450a878b311662b140fb6b37e0a7bbd4595d89f",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.1855022878475467,
+        "trace_sha256": "4fd69494425ba6ee717a561315103b4e3a6599ab54eba0fc2b3e43f145b9b352",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007835212397199004
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 25,
+      "scenario": {
+        "seed": 743855593,
+        "tick": 2234,
+        "push_bw": 0.020748456323030875,
+        "friction": 0.7129070810193329,
+        "delay_ticks": 1,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.468,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.017580469797533,
+        "trace_sha256": "0faaf6f03cba8e0259cdecb85b807bca8f7e08aa8f2914321fd01c76badbcf7f",
+        "first_failure_s": 3.0139999999998897,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.4477153184310705,
+        "trace_sha256": "5182c146813aea6e3410311bbd475753efd8974c72484d781e6279d9789aaebf",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.170930680035801,
+        "trace_sha256": "a517a0ed1caef4b5a2af4c7d7d69d5c87614d3a4d9813b42590a24fc8a3eba1f",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.007338612825494732
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 26,
+      "scenario": {
+        "seed": 3698030024,
+        "tick": 4789,
+        "push_bw": 0.0237261069741619,
+        "friction": 1.1721144713925933,
+        "delay_ticks": 0,
+        "side": "left",
+        "step": 2,
+        "phase": "lower",
+        "time_s": 9.578,
+        "duration_s": 0.1,
+        "delay_s": 0.0
+      },
+      "baseline": {
+        "recovered": true,
+        "peak_tilt_deg": 2.236324450935646,
+        "trace_sha256": "13a8e44be2e461d19de41f8e9d632f17823ab79aec55009d7a671545c8ad8f0a",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.236324450935646,
+        "trace_sha256": "13a8e44be2e461d19de41f8e9d632f17823ab79aec55009d7a671545c8ad8f0a",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.215608984775441,
+        "trace_sha256": "9036fca92446b8f72ce86e7e2b957c50004fdc3f4c16b5bd7ff552a97f7a1d8c",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 0,
+        "delay_changes": [],
+        "peak_offset_m": 0.007397871858546315
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 27,
+      "scenario": {
+        "seed": 2910554209,
+        "tick": 2410,
+        "push_bw": -0.0723257308160381,
+        "friction": 1.0294458083314177,
+        "delay_ticks": 1,
+        "side": "right",
+        "step": 1,
+        "phase": "lower",
+        "time_s": 4.82,
+        "duration_s": 0.1,
+        "delay_s": 0.002
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 15.039902845917082,
+        "trace_sha256": "432d329aa30aac94fb2a3db3b53200a569110c9481ffb520f8de434871add10f",
+        "first_failure_s": 3.181999999999871,
+        "stop_reason": "tilt"
+      },
+      "predictive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.187462026480493,
+        "trace_sha256": "ad03173f8410a1c9084b1d1018aa38a364eba988e4de698835ca4611524dfa13",
+        "first_failure_s": null,
+        "stop_reason": null
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.2052250649246696,
+        "trace_sha256": "8d3d2ae0c6802bdb96caccb4e957fa80cb04218e3d1959eb645fe122a680c249",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 1,
+        "delay_changes": [
+          [
+            4,
+            1
+          ]
+        ],
+        "peak_offset_m": 0.009982204699181029
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 28,
+      "scenario": {
+        "seed": 196541626,
+        "tick": 2269,
+        "push_bw": 0.06336874925901996,
+        "friction": 0.6643153075609258,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.538,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.2875290205562931,
+        "trace_sha256": "5d181f859839def57b1bc42c57d9eea722e92db790858c1b818a4f7f20cb9aaf",
+        "first_failure_s": 0.06800000000000005,
+        "stop_reason": "left_shoulder_yaw: motor feedback 30.4649 rad/s exceeds \u00b130 rad/s"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 3.396204709033281,
+        "trace_sha256": "efdf3745f9fe2de204a71b155841f6d9baa929587572a7edcbc0479f1e0139ce",
+        "first_failure_s": 5.7619999999995875,
+        "stop_reason": "left_ankle_yaw: motor feedback -31.1702 rad/s exceeds \u00b130 rad/s"
+      },
+      "adaptive": {
+        "recovered": false,
+        "peak_tilt_deg": 15.028697800189327,
+        "trace_sha256": "484942170d593a7a205d04ade0fd29b80e04f76ffc9ff384577501abced0c94d",
+        "first_failure_s": 9.16599999999973,
+        "stop_reason": "tilt",
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.02
+      }
+    },
+    {
+      "backend": "virtual_can",
+      "index": 29,
+      "scenario": {
+        "seed": 446150936,
+        "tick": 2285,
+        "push_bw": 0.061819616468005816,
+        "friction": 0.9968725545675311,
+        "delay_ticks": 3,
+        "side": "left",
+        "step": 1,
+        "phase": "lift",
+        "time_s": 4.57,
+        "duration_s": 0.1,
+        "delay_s": 0.006
+      },
+      "baseline": {
+        "recovered": false,
+        "peak_tilt_deg": 0.31449248475320724,
+        "trace_sha256": "b64e9845cc2f28e8ab478a029936937015d37a300d12afe97bf7337a66582479",
+        "first_failure_s": 0.06800000000000005,
+        "stop_reason": "left_shoulder_yaw: motor feedback 30.2541 rad/s exceeds \u00b130 rad/s"
+      },
+      "predictive": {
+        "recovered": false,
+        "peak_tilt_deg": 3.359240912760602,
+        "trace_sha256": "6247f414d4cdf77600349982888deafe3151bd07d8980d53b7a09b9cc4063f35",
+        "first_failure_s": 5.753999999999588,
+        "stop_reason": "right_knee_pitch: motor feedback 32.5465 rad/s exceeds \u00b130 rad/s"
+      },
+      "adaptive": {
+        "recovered": true,
+        "peak_tilt_deg": 2.557669857078538,
+        "trace_sha256": "7a33b004bbc35aee2134388d8d14e7fe72e0949fd26dcfe72dbeb209cd41fe35",
+        "first_failure_s": null,
+        "stop_reason": null,
+        "estimated_delay": 3,
+        "delay_changes": [
+          [
+            4,
+            3
+          ]
+        ],
+        "peak_offset_m": 0.016471945667350562
+      }
+    }
+  ]
+}

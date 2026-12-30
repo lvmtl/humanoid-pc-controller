@@ -113,3 +113,31 @@ The [30 frozen scenarios](benchmarks/predictive-scenarios.json) use a fresh seed
 Both backends produced the same outcomes. The increase was 40 percentage points, with a 95% paired bootstrap interval of 23.3 to 56.7 points (10,000 resamples, seed 160091, resampling the 30 scenarios). Eight extra recoveries occurred at 2 ms and four at 6 ms. Two zero-delay failures and three delayed failures remained on each backend. This experiment measures compensation for known latency in Lite simulation. The support gate remains experimental.
 
 Run `python examples/predictive_pairs.py --jobs 2 --out runs/predictive` to reproduce the comparison. The script audits the pulse, command FIFO, clock, trace hashes and recovery score before saving results.
+
+## Adaptive feedback with unknown fixed delay
+
+The experimental [adaptive walker](../src/humanoid_pc/adaptive.py) compares the last applied joint torques with the four most recent clipped commands. It selects the lag with the lowest cumulative squared error and rebuilds the pending queue when the estimate changes. The controller takes no delay argument. Its preview clears applied external forces and receives no pulse timing. It uses the simulator's actuator torque observations, including quantized virtual CAN output, and assumes a fixed delay of at most three ticks.
+
+A decaying lateral velocity correction is bounded to 20 mm. The controller adds a roll correction from the measured body orientation and reduces swing height to 55% of the original plan. The combined intervention was tuned on the previous confirmation set. Each outcome uses the original walking and recovery checks.
+
+The [replay](benchmarks/adaptive-replay.json) recovered all 30 previous scenarios on each backend, including cases 1, 5, 7, 8 and 15. The two previously failing zero-delay cases recovered. The largest pulse reached a peak tilt of about 3.50°. The replay is a regression check on development data.
+
+The [independent scenarios](benchmarks/adaptive-scenarios.json) use seed 160211. The [results](benchmarks/adaptive-results.json) contain 180 audited trials. Both backends agreed on every outcome. Each row below counts distinct scenarios on one backend.
+
+| Delay | Scenarios | Baseline | Known-delay predictor | Adaptive |
+| --- | ---: | ---: | ---: | ---: |
+| 0 ms | 15 | 10 | 10 | 13 |
+| 2 ms | 10 | 0 | 7 | 9 |
+| 6 ms | 5 | 0 | 2 | 3 |
+| Total | 30 | 10 | 19 | 25 |
+
+The adaptive walker gained six recoveries over the known-delay predictor with zero losses. The paired difference was 20 percentage points. Resampling the 30 scenarios 10,000 times with seed 160211 gives a 95% percentile interval of 6.7 to 33.3 points. The two backends share the same draws. All 60 adaptive runs identified the fixed delay correctly. Five new cases (0, 2, 3, 20 and 28) still failed, with lateral pulses between 5.81% and 7.01% of body weight. Two had zero delay. Variable latency and physical torque sensing remain untested.
+
+Both nominal 50-step runs passed, with peak tilt of 2.207° in MuJoCo and 2.197° in virtual CAN. The default walker and support gate retain their original behavior.
+
+```sh
+python examples/adaptive_pairs.py --regression --jobs 2 --out runs/adaptive-regression
+python examples/adaptive_pairs.py --replay --jobs 2 --out runs/adaptive-replay
+python examples/adaptive_pairs.py --jobs 2 --out runs/adaptive-holdout
+python examples/adaptive_pairs.py --nominal --out runs/adaptive-nominal
+```

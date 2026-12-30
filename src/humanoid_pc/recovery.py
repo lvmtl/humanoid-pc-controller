@@ -10,6 +10,7 @@ import numpy as np
 
 from . import portable_walk as walk
 from . import walk_suite as suite
+from .adaptive import AdaptiveWalker
 from .prediction import PredictiveWalker
 from .topology import TopologyRobot
 from .virtual_can import FeedbackRangeError
@@ -213,7 +214,9 @@ def summarize(rows, scenario, weight, height, joints, stop):
     }
 
 
-def trial(profile, backend, scenario, enabled, out, *, steps=4, predict=False):
+def trial(
+    profile, backend, scenario, enabled, out, *, steps=4, predict=False, adaptive=False
+):
     walk.validate_steps(steps)
     if scenario is not None and steps != 4:
         raise ValueError("recovery-v1 requires four steps")
@@ -229,7 +232,9 @@ def trial(profile, backend, scenario, enabled, out, *, steps=4, predict=False):
         torque_limit=config.get("torque_limit", 5.0),
     ) as robot:
         gains = (config["seed"], config.get("kp", 8.0), config.get("kd", 0.35))
-        if predict and scenario and scenario.delay_ticks:
+        if adaptive:
+            walker = AdaptiveWalker(robot, *gains)
+        elif predict and scenario and scenario.delay_ticks:
             walker = PredictiveWalker(robot, *gains, scenario.delay_ticks)
         else:
             walker = walk.Walker(robot, *gains)
@@ -266,7 +271,13 @@ def trial(profile, backend, scenario, enabled, out, *, steps=4, predict=False):
             profile=config,
             backend=backend,
             scenario=scenario.describe() if scenario else None,
-            controller="predictive" if predict else "gate" if enabled else "baseline",
+            controller="adaptive"
+            if adaptive
+            else "predictive"
+            if predict
+            else "gate"
+            if enabled
+            else "baseline",
             events=gate.events,
             waited_ticks=gate.waited,
             weight_N=walker.weight,
@@ -277,5 +288,11 @@ def trial(profile, backend, scenario, enabled, out, *, steps=4, predict=False):
                 (folder / "trace.csv").read_bytes()
             ).hexdigest(),
         )
+        if adaptive:
+            result.update(
+                estimated_delay=walker.estimator.delay,
+                delay_changes=walker.changes,
+                peak_offset_m=walker.peak_offset,
+            )
     suite.write_json(folder / "summary.json", result)
     return result

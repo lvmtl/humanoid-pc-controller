@@ -105,7 +105,7 @@ def matches_sources(sources, frozen):
     # original gate and baseline still use the same feedback path.
     position_only = {
         **cached,
-        "humanoid_pc.recovery": "005f0a145f412a2311f5bd579832c13e8daab6bbbe4592ef56bb2cfeef17dd1a",
+        "humanoid_pc.recovery": "dfbfa674b14f922470f808222ce3aa900dcce2df7fdfbb7c461e965fbd739f94",
         "humanoid_pc.portable_walk": "7e98cfedc6326b4afab0595b0dc69ab3906b31a029c3fb66ef6e2528bc66a428",
     }
     return sources in (frozen["sources"], reviewed, cached, position_only)
