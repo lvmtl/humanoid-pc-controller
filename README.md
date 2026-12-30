@@ -37,6 +37,8 @@ The [T1 integration log](docs/booster-t1.md) shows the generated profile, gain t
 
 The [performance benchmark](docs/performance.md) records a 27.8% reduction in median 50-step time against v1.6.0 with identical traces across five pairs.
 
+See the [v1.6.1 audit](docs/audit-1.6.1.md) for the command inventory, repeated OP3 benchmarks and regression checks.
+
 ## Walk for 50 steps
 
 <!-- endurance:start -->

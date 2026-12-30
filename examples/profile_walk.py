@@ -104,6 +104,10 @@ def main():
     modes.add_argument("--against-v16", action="store_true")
     parser.add_argument("--steps", type=int, nargs="+", default=[4, 50, 100])
     args = parser.parse_args()
+    if args.repeat < 1 or len(set(args.steps)) != len(args.steps):
+        parser.error("Use a positive repetition count and unique step counts")
+    for steps in args.steps:
+        walk.validate_steps(steps)
     candidate = walk
     baseline = (
         original_controller() if args.full_controller or args.against_v16 else candidate

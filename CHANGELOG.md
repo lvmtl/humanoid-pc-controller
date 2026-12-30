@@ -2,8 +2,12 @@
 
 ## Unreleased
 
-- Added experimental fixed-delay estimation and lateral balance feedback for Lite, with independent paired trials and a ten-run recovery regression check.
+## 1.6.1
 
+- Added a [compatibility inventory and benchmark](docs/audit-1.6.1.md) with repeated OP3 traces, torque checks and independent CSV scoring.
+- Reject incomplete walk-v1 verdicts, invalid fingerprints and inconsistent measurements before comparing runs.
+- Reject empty or invalid profiling matrices before creating output.
+- Added experimental fixed-delay estimation and lateral balance feedback for Lite, with independent paired trials and a ten-run recovery regression check.
 - Added audited Lite recovery trials for known torque delays and a separate virtual CAN profile for Booster T1.
 - Added synchronized 3D skeleton playback to walking comparisons with recorded diagnostics.
 - Reduced inverse kinematics work and stored long walking traces in a fixed-size numeric buffer.

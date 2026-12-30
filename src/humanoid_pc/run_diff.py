@@ -3,6 +3,7 @@
 import itertools
 import json
 import math
+import re
 from pathlib import Path
 
 from .sweep import KEY, METRICS, prepare, table
@@ -35,6 +36,12 @@ def _number(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
+def _digest(value):
+    return (
+        isinstance(value, str) and re.fullmatch(r"[0-9a-fA-F]{64}", value) is not None
+    )
+
+
 def _index(data):
     """Require exactly the declared Cartesian product, independent of row order."""
     for key in ("controller", "environment", "fixture"):
@@ -44,8 +51,7 @@ def _index(data):
     if (
         not isinstance(controller["revision"], str)
         or not controller["revision"]
-        or not isinstance(controller["sha256"], str)
-        or len(controller["sha256"]) != 64
+        or not _digest(controller["sha256"])
         or not _number(controller["kp_scale"])
         or controller["kp_scale"] <= 0
         or not data["environment"]["mujoco"]
@@ -73,7 +79,8 @@ def _index(data):
         if (
             row["passed"] is not (row["status"] == "PASS")
             or not isinstance(row["checks"], dict)
-            or not row["checks"]
+            or not {"complete", "alternating_steps", "upright", "stopped", "forward"}
+            <= row["checks"].keys()
             or any(type(v) is not bool for v in row["checks"].values())
             or all(row["checks"].values()) != row["passed"]
         ):
@@ -86,13 +93,36 @@ def _index(data):
             raise ValueError(f"Incomplete trial {key}")
         if not all(_number(row[k]) for k in (*METRICS, "step_count", "duration_s")):
             raise ValueError(f"Missing or non-finite measurements {key}")
+        if (
+            type(row["step_count"]) is not int
+            or not 0 <= row["step_count"] <= row["samples"]
+            or (row["checks"]["alternating_steps"] and row["step_count"] != 4)
+            or row["checks"]["complete"] != (row["samples"] == TICKS)
+            or not 0 <= row["saturation_fraction"] <= 1
+            or not 0 <= row["peak_tilt_deg"] <= 180
+            or min(
+                row[k]
+                for k in (
+                    "foot_slip_m",
+                    "support_drift_m",
+                    "tracking_rmse_rad",
+                    "final_speed_m_s",
+                )
+            )
+            < 0
+        ):
+            raise ValueError(f"Invalid walking measurements {key}")
         if not math.isclose(row["duration_s"], row["samples"] * DT):
             raise ValueError(f"Sample count and duration disagree {key}")
         if (row["passed"] and row["first_failure_s"] is not None) or (
-            not row["passed"] and not _number(row["first_failure_s"])
+            not row["passed"]
+            and (
+                not _number(row["first_failure_s"])
+                or not DT <= row["first_failure_s"] <= row["duration_s"] + 1e-9
+            )
         ):
             raise ValueError(f"Invalid first failure time {key}")
-        if not row["asset_sha256"] or not row["profile"]:
+        if not _digest(row["asset_sha256"]) or not row["profile"]:
             raise ValueError(f"Missing model fingerprint or profile {key}")
         index[key] = row
     if set(index) != expected:

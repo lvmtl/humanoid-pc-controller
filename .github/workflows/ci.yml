@@ -116,6 +116,9 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install . "mujoco==${{ matrix.mujoco }}"
+      - name: Check repeated OP3 traces and torques
+        if: runner.os == 'Linux'
+        run: python examples/walk_baseline.py --steps 4 --repeat 2 --out runs/op3-baseline
       - name: Repeat all nominal trials three times
         run: python examples/repeat_nominal.py --jobs 2
       - name: Run and audit the full matrix against the reference

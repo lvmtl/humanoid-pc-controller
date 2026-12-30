@@ -102,7 +102,10 @@ def manifest():
                 "step_count": 4,
                 "asset_sha256": "a" * 64,
                 "profile": {"model": model},
-                "checks": {"complete": True},
+                "checks": dict.fromkeys(
+                    ("complete", "alternating_steps", "upright", "stopped", "forward"),
+                    True,
+                ),
             }
         )
     return deepcopy(
@@ -129,7 +132,11 @@ def test_comparison_is_keyed_and_detects_regression(tmp_path, manifest):
     candidate["trials"][3].update(
         status="STOPPED",
         passed=False,
-        checks={"complete": False},
+        checks={
+            **candidate["trials"][3]["checks"],
+            "complete": False,
+            "alternating_steps": False,
+        },
         samples=10,
         duration_s=0.02,
         first_failure_s=0.018,
@@ -262,7 +269,7 @@ def test_early_stop_timing_and_completed_outcome(manifest):
     row.update(
         status="STOPPED",
         passed=False,
-        checks={"complete": False},
+        checks={**row["checks"], "complete": False, "alternating_steps": False},
         samples=3000,
         duration_s=6,
         first_failure_s=5,
@@ -272,3 +279,36 @@ def test_early_stop_timing_and_completed_outcome(manifest):
     candidate["trials"][0].update(samples=2500, duration_s=5, first_failure_s=4)
     diff = assess(manifest, candidate)
     assert diff["comparisons"][0]["regressed"] == ["time_to_stop", "first_failure_s"]
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("step_count", 3),
+        ("step_count", 4.0),
+        ("saturation_fraction", 1.1),
+        ("peak_tilt_deg", 181),
+        ("tracking_rmse_rad", -0.1),
+        ("asset_sha256", "z" * 64),
+        ("checks", {"complete": True}),
+    ],
+)
+def test_impossible_measurements(manifest, field, value):
+    manifest["trials"][0][field] = value
+    with pytest.raises(ValueError):
+        assess(manifest, manifest, allow_input_changes=True)
+
+
+@pytest.mark.parametrize("time", [-1, 0, 25.002])
+def test_failure_outside_recording(manifest, time):
+    row = manifest["trials"][0]
+    row["checks"]["forward"] = False
+    row.update(status="FAIL", passed=False, first_failure_s=time)
+    with pytest.raises(ValueError, match="failure time"):
+        assess(manifest, manifest)
+
+
+def test_invalid_controller_digest(manifest):
+    manifest["controller"]["sha256"] = "z" * 64
+    with pytest.raises(ValueError, match="controller"):
+        assess(manifest, manifest)
