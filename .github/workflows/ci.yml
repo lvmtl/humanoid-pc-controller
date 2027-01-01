@@ -192,6 +192,33 @@ jobs:
           path: runs/
           retention-days: 14
 
+  dynamic-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install . "mujoco==4.2.0"
+      - name: Replay the five previous Lite failures on both backends
+        run: python examples/dynamic_pairs.py --regression --jobs 2 --out runs/fixed
+      - name: Audit step, periodic, jittered and random latency
+        run: python examples/latency_pairs.py --jobs 2 --out runs/latency
+      - name: Verify the opt-in sweep and compare with the frozen reference
+        run: |
+          hpc sweep --dynamic-lite --strict --jobs 2 --out runs/dynamic-matrix
+          python examples/verify_sweep.py runs/dynamic-matrix
+          hpc compare-runs docs/benchmarks/walk-v1.json runs/dynamic-matrix --allow-input-changes --out runs/dynamic-diff
+      - name: Run the frozen validation split
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python examples/latency_pairs.py --validation --jobs 2 --out runs/validation
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: dynamic-recovery
+          path: runs/
+          retention-days: 14
+
   platform:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     strategy:

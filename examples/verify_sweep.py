@@ -80,7 +80,18 @@ def compare_reference(folder, out):
         **reviewed,
         "humanoid_pc.walk_suite": "bcc8a405cf98ae5357104855d9a65c8863ad3bfbfb417c5622235274930938d5",
     }
-    if candidate["fixture"] not in (original["fixture"], reviewed, instrumented):
+    # v1.7 adds an opt-in controller factory. The default walker and scoring
+    # path are unchanged. Profile changes remain disallowed below.
+    selectable = {
+        **instrumented,
+        "humanoid_pc.walk_suite": "518e3ad037d50b417a1ccaab74b23c9ea4170713f294eb471e4e6bbe1e12dcb4",
+    }
+    if candidate["fixture"] not in (
+        original["fixture"],
+        reviewed,
+        instrumented,
+        selectable,
+    ):
         raise ValueError("Unreviewed simulation or measurement fixture")
     diff = compare(reference, folder, out, allow_input_changes=True)
     if any(

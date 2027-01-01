@@ -11,6 +11,7 @@ import numpy as np
 from . import portable_walk as walk
 from . import walk_suite as suite
 from .adaptive import AdaptiveWalker
+from .dynamic import DynamicWalker, VariableDelay
 from .prediction import PredictiveWalker
 from .topology import TopologyRobot
 from .virtual_can import FeedbackRangeError
@@ -122,9 +123,15 @@ class SupportGate:
         return self.clock - 1
 
 
-def measure(walker, scenario, gate, rows):
+def measure(walker, scenario, gate, rows, *, channel=None):
     robot = walker.robot
-    delay = suite.TorqueDelay(scenario.delay_ticks if scenario else 0, len(robot.names))
+    delay = (
+        channel
+        if channel is not None
+        else suite.TorqueDelay(
+            scenario.delay_ticks if scenario else 0, len(robot.names)
+        )
+    )
     loads = (0.0, 0.0)
     for tick in range(3500 + STRIDE_TICKS * walker.steps):
         plan = gate.next_tick(tick, loads, walker.weight)
@@ -138,6 +145,13 @@ def measure(walker, scenario, gate, rows):
         robot.data.xfrc_applied[1, 1] = force
         raw = walker.command(plan)
         clipped = np.clip(raw, -robot.limits, robot.limits)
+        if channel is not None:
+            estimate = getattr(walker, "estimator", None)
+            channel.estimates.append(
+                (estimate.delay_ms, estimate.confidence)
+                if isinstance(walker, DynamicWalker)
+                else (2 * estimate.delay, 0.0)
+            )
         sent = delay.dispatch(clipped)
         trip = None
         try:
@@ -215,11 +229,36 @@ def summarize(rows, scenario, weight, height, joints, stop):
 
 
 def trial(
-    profile, backend, scenario, enabled, out, *, steps=4, predict=False, adaptive=False
+    profile,
+    backend,
+    scenario,
+    enabled,
+    out,
+    *,
+    steps=4,
+    predict=False,
+    adaptive=False,
+    dynamic=False,
+    latency_ms=None,
 ):
     walk.validate_steps(steps)
     if scenario is not None and steps != 4:
         raise ValueError("recovery-v1 requires four steps")
+    if dynamic and (predict or adaptive or enabled):
+        raise ValueError("Select one recovery controller")
+    channel = None
+    if latency_ms is not None:
+        if (
+            not (dynamic or adaptive)
+            or predict
+            or enabled
+            or scenario is None
+            or scenario.delay_ticks
+        ):
+            raise ValueError(
+                "Variable latency requires an adaptive or dynamic trial with zero fixed delay"
+            )
+        channel = VariableDelay(latency_ms, DEADLINE)
     source, config = walk.load_profile(profile)
     folder = Path(out)
     folder.mkdir(parents=True, exist_ok=False)
@@ -232,7 +271,9 @@ def trial(
         torque_limit=config.get("torque_limit", 5.0),
     ) as robot:
         gains = (config["seed"], config.get("kp", 8.0), config.get("kd", 0.35))
-        if adaptive:
+        if dynamic:
+            walker = DynamicWalker(robot, *gains)
+        elif adaptive:
             walker = AdaptiveWalker(robot, *gains)
         elif predict and scenario and scenario.delay_ticks:
             walker = PredictiveWalker(robot, *gains, scenario.delay_ticks)
@@ -248,7 +289,11 @@ def trial(
                 scenario.friction
             )
         try:
-            stop = measure(walker, scenario, gate, rows)
+            if channel is None:
+                stop = measure(walker, scenario, gate, rows)
+            else:
+                stop = measure(walker, scenario, gate, rows, channel=channel)
+                channel.save(folder / "latency.npz")
         finally:
             with (folder / "trace.csv").open("x", newline="") as stream:
                 writer = csv.writer(stream)
@@ -271,7 +316,9 @@ def trial(
             profile=config,
             backend=backend,
             scenario=scenario.describe() if scenario else None,
-            controller="adaptive"
+            controller="dynamic"
+            if dynamic
+            else "adaptive"
             if adaptive
             else "predictive"
             if predict
@@ -288,7 +335,11 @@ def trial(
                 (folder / "trace.csv").read_bytes()
             ).hexdigest(),
         )
-        if adaptive:
+        if channel is not None:
+            result["latency_sha256"] = hashlib.sha256(
+                (folder / "latency.npz").read_bytes()
+            ).hexdigest()
+        if adaptive or dynamic:
             result.update(
                 estimated_delay=walker.estimator.delay,
                 delay_changes=walker.changes,

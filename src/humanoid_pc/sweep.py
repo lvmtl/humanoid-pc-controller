@@ -146,6 +146,7 @@ def run(
     revision=None,
     jobs=1,
     kp_scale=1.0,
+    dynamic_lite=False,
 ):
     """Run a full or filtered matrix. Results always use the selected key order."""
     selection = {}
@@ -170,6 +171,11 @@ def run(
         raise ValueError("Use a short revision label with letters, numbers or ._/-+")
     out = prepare(out)
     code = digest(portable_walk)
+    if dynamic_lite:
+        from . import adaptive, dynamic, prediction
+
+        parts = [digest(m) for m in (portable_walk, prediction, adaptive, dynamic)]
+        code = hashlib.sha256("".join(parts).encode()).hexdigest()
     report = {
         "protocol": PROTOCOL,
         "selection": selection,
@@ -184,7 +190,12 @@ def run(
             for module in (walk_suite, topology, virtual_can, damiao, gait)
         },
     }
-    tasks = [(*key, out, kp_scale) for key in itertools.product(*selection.values())]
+    if dynamic_lite:
+        report["controller"]["lite"] = "dynamic"
+    tasks = [
+        (*key, out, kp_scale, dynamic_lite)
+        for key in itertools.product(*selection.values())
+    ]
     if jobs == 1:
         rows = [trial(*task) for task in tasks]
     else:
@@ -203,6 +214,11 @@ def run(
 def register(commands):
     parser = commands.add_parser(
         "sweep", help="Measure walking under steps, lateral pushes and command delay"
+    )
+    parser.add_argument(
+        "--dynamic-lite",
+        action="store_true",
+        help="Use experimental dynamic feedback on Berkeley Lite only",
     )
     parser.add_argument("--suite", choices=["walk-v1"], default="walk-v1")
     parser.add_argument("--model", action="append", choices=ROBOTS)
@@ -256,6 +272,7 @@ def execute(args):
         jobs=args.jobs,
         revision=args.revision,
         kp_scale=args.kp_scale,
+        dynamic_lite=args.dynamic_lite,
     )
     rows = report["trials"]
     print(f"{sum(r['passed'] for r in rows)}/{len(rows)} passed | {args.out}/report.md")

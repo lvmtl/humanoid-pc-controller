@@ -52,17 +52,23 @@ class AdaptiveWalker(PredictiveWalker):
         self.previous_velocity = velocity
         estimate = self.estimator
         estimate.observe(live.data.ctrl)
+        self.update_preview(tick)
+        raw = super().command(tick, step_scale)
+        estimate.record(np.clip(raw, -live.limits, live.limits))
+        return raw
+
+    def update_preview(self, tick):
+        estimate = self.estimator
         if estimate.delay != self.pending.maxlen:
             self.changes.append([tick, estimate.delay])
             self.pending = deque(
                 list(estimate.history)[-estimate.delay :] if estimate.delay else [],
                 maxlen=estimate.delay,
             )
-        raw = super().command(tick, step_scale)
-        estimate.record(np.clip(raw, -live.limits, live.limits))
-        return raw
 
     def solve(self, t, advance, lateral, lift):
         # Keep the swing closer to the ground while correcting lateral roll.
         roll_offset = 0.15 * self.robot.data.xmat[1, 5]
-        return super().solve(t, advance, lateral + self.offset + roll_offset, lift * 0.55)
+        return super().solve(
+            t, advance, lateral + self.offset + roll_offset, lift * 0.55
+        )

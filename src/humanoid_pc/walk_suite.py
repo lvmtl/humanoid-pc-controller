@@ -218,7 +218,7 @@ def summarize(rows, height, weight, count, case, stop_reason=None):
     }
 
 
-def trial(model, backend, name, out, kp_scale=1.0):
+def trial(model, backend, name, out, kp_scale=1.0, dynamic_lite=False):
     """Save retained measurements even if this case tips over or faults."""
     case = CASES[name]
     directory = Path(out) / model / backend / name
@@ -234,7 +234,10 @@ def trial(model, backend, name, out, kp_scale=1.0):
     }
     start = time.perf_counter()
     try:
-        source, profile = walk.load_profile(model)
+        use_dynamic = dynamic_lite and model == "berkeley-lite"
+        source, profile = walk.load_profile(
+            walk.PROFILES / "berkeley-lite-sweep.yaml" if use_dynamic else model
+        )
         result["profile"] = profile
         with TopologyRobot(
             source,
@@ -242,7 +245,13 @@ def trial(model, backend, name, out, kp_scale=1.0):
             backend=backend,
             torque_limit=profile.get("torque_limit", 5.0),
         ) as robot:
-            walker = walk.Walker(
+            controller = walk.Walker
+            if use_dynamic:
+                from .dynamic import DynamicWalker
+
+                controller = DynamicWalker
+                result["controller"] = "dynamic"
+            walker = controller(
                 robot,
                 profile["seed"],
                 profile.get("kp", 8.0) * kp_scale,

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.7.0
+
+- Added [dynamic Lite recovery](docs/dynamic-recovery.md) with online latency estimation, fractional-delay torque prediction and feedback gain adjustment.
+- Added a separate `--dynamic-lite` sweep profile, paired latency experiments, full command replay checks and a frozen 30-scenario validation set.
+- Retained the default walking protocol and existing fixed-delay recovery controllers.
+
 ## 1.6.1
 
 - Added a [compatibility inventory and benchmark](docs/audit-1.6.1.md) with repeated OP3 traces, torque checks and independent CSV scoring.

@@ -31,7 +31,10 @@ def frozen_protocol():
 def recorded_scenarios(rows):
     for row in rows:
         case = recovery.Scenario(
-            **{k: row[k] for k in ("seed", "tick", "push_bw", "friction", "delay_ticks")}
+            **{
+                k: row[k]
+                for k in ("seed", "tick", "push_bw", "friction", "delay_ticks")
+            }
         )
         if case.describe() != row:
             raise ValueError("Inconsistent frozen trial metadata")
@@ -108,7 +111,13 @@ def matches_sources(sources, frozen):
         "humanoid_pc.recovery": "dfbfa674b14f922470f808222ce3aa900dcce2df7fdfbb7c461e965fbd739f94",
         "humanoid_pc.portable_walk": "7e98cfedc6326b4afab0595b0dc69ab3906b31a029c3fb66ef6e2528bc66a428",
     }
-    return sources in (frozen["sources"], reviewed, cached, position_only)
+    # v1.7 preserves the original fixed delay line and walker by default.
+    selectable = {
+        **position_only,
+        "humanoid_pc.walk_suite": "518e3ad037d50b417a1ccaab74b23c9ea4170713f294eb471e4e6bbe1e12dcb4",
+        "humanoid_pc.recovery": "677bce5a0631508aaebef506365a18623e7d87e6f7e5b729e2630040be9da30c",
+    }
+    return sources in (frozen["sources"], reviewed, cached, position_only, selectable)
 
 
 def pair(task):

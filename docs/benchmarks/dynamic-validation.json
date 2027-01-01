@@ -1,0 +1,482 @@
+[
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 2321349255,
+      "tick": 4135,
+      "push_bw": -0.07194783222633157,
+      "friction": 0.8693276897253812,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 8.27,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 644191530,
+      "tick": 2534,
+      "push_bw": -0.03592907450176336,
+      "friction": 0.8681027911979772,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 5.0680000000000005,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 1359971724,
+      "tick": 1930,
+      "push_bw": 0.01860219697199063,
+      "friction": 0.8318907999800602,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.86,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 3053243711,
+      "tick": 2642,
+      "push_bw": 0.04592978773522046,
+      "friction": 0.8210607937329873,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 5.284,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 913306222,
+      "tick": 2446,
+      "push_bw": 0.03276928131149876,
+      "friction": 1.0560282685127322,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 4.892,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 3293302957,
+      "tick": 2198,
+      "push_bw": -0.06854457573747977,
+      "friction": 0.7967331409468947,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.396,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 2974070559,
+      "tick": 2187,
+      "push_bw": 0.029248099741236117,
+      "friction": 0.7618237804799339,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.374,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 1646246870,
+      "tick": 4889,
+      "push_bw": 0.024794815311728325,
+      "friction": 0.734846193283102,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.778,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 2892379029,
+      "tick": 4792,
+      "push_bw": 0.01623511556288902,
+      "friction": 0.9429706280615052,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.584,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 765929405,
+      "tick": 1926,
+      "push_bw": -0.06600345395515976,
+      "friction": 0.6682905767166262,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.852,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 298687367,
+      "tick": 4797,
+      "push_bw": -0.03776893488078064,
+      "friction": 1.1489685488281585,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.594,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 2184049701,
+      "tick": 4470,
+      "push_bw": -0.03557173157217579,
+      "friction": 1.1247407916315464,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 8.94,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 3706097374,
+      "tick": 2490,
+      "push_bw": 0.01601550017650937,
+      "friction": 1.043373933452154,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 4.98,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 1273838403,
+      "tick": 4598,
+      "push_bw": -0.03618896626015311,
+      "friction": 0.9138502865463161,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 9.196,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 2324748841,
+      "tick": 2339,
+      "push_bw": 0.05183409244045476,
+      "friction": 1.1998400000003728,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.678,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 3849850681,
+      "tick": 4606,
+      "push_bw": 0.06703093838621604,
+      "friction": 1.0036103651058768,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 9.212,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 3809256409,
+      "tick": 1960,
+      "push_bw": -0.02285030813125377,
+      "friction": 0.8019348123488743,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.92,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 1668522678,
+      "tick": 4558,
+      "push_bw": 0.0524468231823013,
+      "friction": 0.8450827581370858,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 9.116,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 1874327887,
+      "tick": 4504,
+      "push_bw": 0.06627317731894491,
+      "friction": 1.1749974921194446,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 9.008000000000001,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 521687926,
+      "tick": 4092,
+      "push_bw": -0.02955016087877124,
+      "friction": 0.8625231786784809,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 8.184000000000001,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 2181682553,
+      "tick": 1686,
+      "push_bw": 0.0492056229186996,
+      "friction": 0.6957085681588838,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.372,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 2010082361,
+      "tick": 4567,
+      "push_bw": -0.03800428411735663,
+      "friction": 0.7319852668162709,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lift",
+      "time_s": 9.134,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 970631087,
+      "tick": 4831,
+      "push_bw": 0.04946037170827399,
+      "friction": 0.9265483011436747,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.662,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 3045804232,
+      "tick": 4791,
+      "push_bw": -0.07252093282302766,
+      "friction": 0.8418980620392158,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "lower",
+      "time_s": 9.582,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 618694739,
+      "tick": 2637,
+      "push_bw": 0.06256031372359838,
+      "friction": 0.7650073371211733,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 1,
+      "phase": "lower",
+      "time_s": 5.274,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 397552963,
+      "tick": 3924,
+      "push_bw": 0.06459114691259187,
+      "friction": 1.008960888244053,
+      "delay_ticks": 0,
+      "side": "left",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 7.848,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "jitter",
+    "scenario": {
+      "seed": 2905997191,
+      "tick": 2092,
+      "push_bw": -0.033537464283357854,
+      "friction": 0.6681079075241116,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "lift",
+      "time_s": 4.184,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "random",
+    "scenario": {
+      "seed": 2275745169,
+      "tick": 4267,
+      "push_bw": -0.045852624308749715,
+      "friction": 1.0786203432644732,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 8.534,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "step",
+    "scenario": {
+      "seed": 1175147409,
+      "tick": 1926,
+      "push_bw": -0.03544064427134867,
+      "friction": 0.896963656204409,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 1,
+      "phase": "transfer",
+      "time_s": 3.852,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  },
+  {
+    "mode": "periodic",
+    "scenario": {
+      "seed": 546087825,
+      "tick": 4131,
+      "push_bw": -0.05955935905307788,
+      "friction": 0.9571038836641146,
+      "delay_ticks": 0,
+      "side": "right",
+      "step": 2,
+      "phase": "transfer",
+      "time_s": 8.262,
+      "duration_s": 0.1,
+      "delay_s": 0.0
+    }
+  }
+]

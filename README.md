@@ -81,6 +81,8 @@ Run a portable trial with `--diagnostics` to record per-joint torque, tracking e
 
 ## Test recovery under disturbances
 
+The [v1.7 dynamic Lite controller](docs/dynamic-recovery.md) recovered 30/30 frozen variable-delay scenarios on each backend with simulated latency from 0 to 15 ms. The opt-in `hpc sweep --dynamic-lite` profile passed 28/28 walk-v1 cases. The default sweep remains unchanged.
+
 The [adaptive Lite controller](docs/recovery.md#adaptive-feedback-with-unknown-fixed-delay) recovered all five previous failures on both backends. It recovered 25 of 30 independent scenarios while estimating fixed torque delay from observed actuator output.
 
 The [known-delay experiment](docs/recovery.md#known-delay-feedback-prediction) raised Lite recovery from 13 to 25 of 30 scenarios on each backend. The predictor uses a simulated command queue.

@@ -107,7 +107,41 @@ def verify_clock(data, result, protocol):
     require(timeline == result["events"], "Event timeline mismatch")
 
 
-def audit_trial(folder, result, scenario, protocol):
+def audit_latency(folder, result, data, latency_ms):
+    path = folder / "latency.npz"
+    require(
+        hashlib.sha256(path.read_bytes()).hexdigest() == result["latency_sha256"],
+        "Latency digest mismatch",
+    )
+    n = len(data)
+    with np.load(path) as recorded:
+        cmd, sent, estimates = (
+            recorded[k] for k in ("commands", "dispatched", "estimates")
+        )
+        ms = recorded["latency_ms"]
+        np.testing.assert_array_equal(ms, latency_ms[:n])
+    require(
+        cmd.shape == sent.shape == (n, result["joint_count"])
+        and estimates.shape == (n, 2),
+        "Invalid latency recording",
+    )
+    require(
+        np.isfinite(estimates).all()
+        and np.all((0 <= estimates[:, 0]) & (estimates[:, 0] <= 15))
+        and np.all((0 <= estimates[:, 1]) & (estimates[:, 1] <= 1)),
+        "Invalid latency estimate",
+    )
+    padded = np.pad(cmd, ((8, 0), (0, 0)))
+    indices = np.arange(n) + 8 - ms // 2
+    expected = padded[indices].copy()
+    odd = ms % 2 == 1
+    expected[odd] = (expected[odd] + padded[indices[odd] - 1]) / 2
+    np.testing.assert_array_equal(sent, expected)
+    np.testing.assert_allclose(np.linalg.norm(cmd, axis=1), data[:, 18], rtol=1e-12)
+    np.testing.assert_allclose(np.linalg.norm(sent, axis=1), data[:, 19], rtol=1e-12)
+
+
+def audit_trial(folder, result, scenario, protocol, *, latency_ms=None):
     require(read(folder / "summary.json") == result, f"Summary mismatch {folder}")
     data = read_trace(folder, result)
     require(result["scenario"] == scenario.describe(), f"Scenario mismatch {folder}")
@@ -116,8 +150,14 @@ def audit_trial(folder, result, scenario, protocol):
     np.testing.assert_array_equal(
         data[:, 16], pulse * scenario.push_bw * result["weight_N"]
     )
-    expected = np.pad(data[:, 18], (scenario.delay_ticks, 0))[: len(data)]
-    np.testing.assert_array_equal(data[:, 19], expected)
+    if latency_ms is not None:
+        audit_latency(folder, result, data, latency_ms)
+    else:
+        require(
+            "latency_sha256" not in result, "Variable trial requires its delay schedule"
+        )
+        expected = np.pad(data[:, 18], (scenario.delay_ticks, 0))[: len(data)]
+        np.testing.assert_array_equal(data[:, 19], expected)
     verify_clock(data, result, protocol)
     stop = result["stop_reason"]
     require(len(data) == protocol["deadline_ticks"] or stop, "Unexplained truncation")
