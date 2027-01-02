@@ -117,7 +117,19 @@ def matches_sources(sources, frozen):
         "humanoid_pc.walk_suite": "518e3ad037d50b417a1ccaab74b23c9ea4170713f294eb471e4e6bbe1e12dcb4",
         "humanoid_pc.recovery": "677bce5a0631508aaebef506365a18623e7d87e6f7e5b729e2630040be9da30c",
     }
-    return sources in (frozen["sources"], reviewed, cached, position_only, selectable)
+    # The native loop is opt-in. Recovery continues to use Walker.command.
+    native_option = {
+        **selectable,
+        "humanoid_pc.portable_walk": "8bfcc6c9aabe38d24defc29a6713cc47b62a72ee3d998dc13c0ecdafc489bee6",
+    }
+    return sources in (
+        frozen["sources"],
+        reviewed,
+        cached,
+        position_only,
+        selectable,
+        native_option,
+    )
 
 
 def pair(task):

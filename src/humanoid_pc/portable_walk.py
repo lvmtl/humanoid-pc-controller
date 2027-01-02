@@ -386,7 +386,9 @@ def load_profile(profile):
     return source, config
 
 
-def run(profile, backend, out, *, steps=4, heading_gain=0.0, diagnostics=False):
+def run(
+    profile, backend, out, *, steps=4, heading_gain=0.0, diagnostics=False, fast=False
+):
     source, config = load_profile(profile)
     return run_config(
         source,
@@ -396,16 +398,29 @@ def run(profile, backend, out, *, steps=4, heading_gain=0.0, diagnostics=False):
         steps=steps,
         heading_gain=heading_gain,
         diagnostics=diagnostics,
+        fast=fast,
     )
 
 
 def run_config(
-    source, config, backend, out, *, steps=4, heading_gain=0.0, diagnostics=False
+    source,
+    config,
+    backend,
+    out,
+    *,
+    steps=4,
+    heading_gain=0.0,
+    diagnostics=False,
+    fast=False,
 ):
     """Run a validated configuration, including one prepared in memory."""
     validate_steps(steps)
     if type(heading_gain) not in (float, int) or not 0 <= heading_gain <= 1:
         raise ValueError("heading gain must be between 0 and 1")
+    if fast and (backend != "mujoco" or diagnostics or heading_gain):
+        raise ValueError(
+            "Fast mode requires direct MuJoCo without diagnostics or heading feedback"
+        )
     progress = {"samples": 0}
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -422,6 +437,7 @@ def run_config(
                 steps,
                 heading_gain,
                 diagnostics,
+                fast,
             )
         except (Exception, KeyboardInterrupt) as error:
             status = (
@@ -456,7 +472,7 @@ def _save(out, report):
 
 
 def _simulate(
-    stream, progress, source, config, backend, steps, heading_gain, diagnostics
+    stream, progress, source, config, backend, steps, heading_gain, diagnostics, fast
 ):
     feet = config["feet"]
     if len(feet) != 2 or feet[0] == feet[1]:
@@ -487,21 +503,29 @@ def _simulate(
         writer = csv.writer(stream)
         writer.writerow(TRACE_FIELDS)
         measurements = np.empty((3500 + 2250 * steps, len(TRACE_FIELDS)))
-        for tick in range(len(measurements)):
-            raw, clipped = walker.step(tick)
-            row = observe(walker, include_slip=diagnostics)
-            if not np.isfinite(row).all():
-                raise ValueError(f"Non-finite measurement at tick {tick}")
-            if diagnostics:
-                recorder.record(tick, row, raw, clipped, clipped)
-                row = row[: len(TRACE_FIELDS)]
-            writer.writerow(row)
-            measurements[tick] = row
-            progress["samples"] = tick + 1
-            if stop_for_tilt(row[10]):
-                break
-        rows = measurements[: tick + 1]
+        if fast:
+            from .fast import simulate
+
+            digest = simulate(walker, measurements, stream, progress)
+            rows = measurements[: progress["samples"]]
+        else:
+            for tick in range(len(measurements)):
+                raw, clipped = walker.step(tick)
+                row = observe(walker, include_slip=diagnostics)
+                if not np.isfinite(row).all():
+                    raise ValueError(f"Non-finite measurement at tick {tick}")
+                if diagnostics:
+                    recorder.record(tick, row, raw, clipped, clipped)
+                    row = row[: len(TRACE_FIELDS)]
+                writer.writerow(row)
+                measurements[tick] = row
+                progress["samples"] = tick + 1
+                if stop_for_tilt(row[10]):
+                    break
+            rows = measurements[: tick + 1]
         report = evaluate(rows, walker.weight, walker.height, steps)
+        if fast:
+            report.update(kernel="cpp", torque_sha256=digest)
         if diagnostics:
             report["diagnostics"] = recorder.finish(report)
         report.update(

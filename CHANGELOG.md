@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.8.0
+
+- Added opt-in native walking for direct MuJoCo, with the original 500 Hz control loop and full CSV recording.
+- Added same-machine reference comparisons for OP3 and Lite and repeated OP3 benchmarks with trace and torque digests.
+- Kept the Python path as the default, including virtual CAN, diagnostics and heading feedback.
+
 ## 1.7.0
 
 - Added [dynamic Lite recovery](docs/dynamic-recovery.md) with online latency estimation, fractional-delay torque prediction and feedback gain adjustment.

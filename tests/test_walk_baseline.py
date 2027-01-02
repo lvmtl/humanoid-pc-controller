@@ -85,3 +85,32 @@ def test_published_op3_evidence():
         assert {(r["trace"], r["torque"]) for r in serial["trials"]} == {
             (r["trace"], r["torque"]) for r in rows if r["steps"] == n
         }
+
+
+def test_native_op3_evidence():
+    import json
+
+    folder = Path(__file__).resolve().parents[1] / "docs" / "benchmarks"
+    reference = json.loads((folder / "walk-v161.json").read_text())["trials"]
+    report = json.loads((folder / "walk-v18.json").read_text())
+    assert report["jobs"] == 1 and report["kernel"] == "cpp"
+    rows = report["trials"]
+    medians = summarize(rows, [4, 50, 100], 10)
+    assert medians[50] <= 10
+    for row in rows:
+        original = next(r for r in reference if r["steps"] == row["steps"])
+        for key in (
+            "trace",
+            "torque",
+            "peak_tilt_deg",
+            "distance_m",
+            "final_speed_m_s",
+            "events",
+            "samples",
+            "timestep_s",
+            "checks",
+            "python",
+            "numpy",
+            "mujoco",
+        ):
+            assert row[key] == original[key], (key, row["steps"], row["repeat"])

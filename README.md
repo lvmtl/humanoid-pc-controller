@@ -35,7 +35,7 @@ Open `runs/op3/report.md` to see the model checks, balance result and four measu
 
 The [T1 integration log](docs/booster-t1.md) shows the generated profile, gain trials and limitations. For a failed walk, download the [offline Lite comparison](docs/reports/lite.html) and open it locally. It aligns the original 13-step failure and the 50-step candidate by simulation time. Generate a [synchronized 3D replay](docs/lite-gains.md#synchronized-3d-replay) from fresh diagnostics.
 
-The [performance benchmark](docs/performance.md) records a 27.8% reduction in median 50-step time against v1.6.0 with identical traces across five pairs.
+The [v1.8 native benchmark](docs/performance.md#native-walking-in-v18) completed 50 OP3 steps in **8.82 seconds** at the median of ten runs on Apple Silicon. Use `hpc portable-walk op3 --fast --steps 50 --out runs/native50` with MuJoCo 4.2.0 on a supported build. The default Python path is unchanged.
 
 See the [v1.6.1 audit](docs/audit-1.6.1.md) for the command inventory, repeated OP3 benchmarks and regression checks.
 

@@ -19,6 +19,10 @@ hpc portable-walk berkeley-lite --backend virtual_can --out runs/lite-can
 
 Each folder contains a 500 Hz trace and a JSON report with the model hash, profile, measured steps and acceptance checks. The process exits with a nonzero status if a check fails. The built-in [OP3](../src/humanoid_pc/assets/walking/op3.yaml) and [Lite](../src/humanoid_pc/assets/walking/berkeley-lite.yaml) profiles each have three fields.
 
+## Native walking
+
+Use `hpc portable-walk op3 --steps 50 --fast --out runs/native-op3` for the [v1.8 native benchmark](performance.md#native-walking-in-v18). The same flag works with the packaged Lite endurance profile. Direct MuJoCo, contiguous joint order, zero heading gain and no global MuJoCo callbacks are required. For virtual CAN, heading feedback, diagnostics or an unsupported build, leave out `--fast`. The reference implementation remains the default.
+
 ## Test a third robot from an independent checkout
 
 The [G1 example](../examples/g1-walk.yaml) uses the original 29-joint MJCF and its meshes from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_g1). Run from the project root. The sparse checkout keeps the source model outside this package.

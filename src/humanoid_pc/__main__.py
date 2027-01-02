@@ -123,6 +123,11 @@ def main():
         action="store_true",
         help="Record joint torques, support and failure timing",
     )
+    portable.add_argument(
+        "--fast",
+        action="store_true",
+        help="Use the optional native direct MuJoCo kernel",
+    )
     portable.add_argument("--out", type=Path, default=Path("runs/portable-walk"))
     omni = commands.add_parser("omni", help="Finch 18 body-frame velocity sequence")
     omni.add_argument(
@@ -204,6 +209,7 @@ def main():
                 args.out,
                 steps=args.steps,
                 heading_gain=args.heading_gain,
+                fast=args.fast,
                 diagnostics=args.diagnostics,
             )
             print(

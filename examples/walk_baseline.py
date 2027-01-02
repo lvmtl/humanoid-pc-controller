@@ -32,7 +32,7 @@ SUMMARY_FIELDS = (
 
 
 def trial(task):
-    root, steps, index = task
+    root, steps, index, fast = task
     folder = root / f"{steps}-{index}"
     torque = hashlib.sha256()
     apply = walk.Walker.apply
@@ -42,8 +42,13 @@ def trial(task):
         return apply(self, command)
 
     start = perf_counter()
-    with patch.object(walk.Walker, "apply", measured):
-        result = walk.run("op3", "mujoco", folder, steps=steps)
+    if fast:
+        result = walk.run("op3", "mujoco", folder, steps=steps, fast=True)
+        digest = result["torque_sha256"]
+    else:
+        with patch.object(walk.Walker, "apply", measured):
+            result = walk.run("op3", "mujoco", folder, steps=steps)
+        digest = torque.hexdigest()
     elapsed = perf_counter() - start
     with (folder / "trace.csv").open("rb") as stream:
         trace = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -53,7 +58,7 @@ def trial(task):
         repeat=index,
         elapsed_s=elapsed,
         trace=trace,
-        torque=torque.hexdigest(),
+        torque=digest,
         events=len(result["steps"]),
         **{k: result[k] for k in SUMMARY_FIELDS},
     )
@@ -128,7 +133,14 @@ def verify(root, horizons, repeat):
         if inputs is None:
             inputs = identity
         if (
-            inputs != identity
+            (
+                report.get("kernel") == "cpp"
+                and (
+                    saved.get("kernel") != "cpp"
+                    or saved.get("torque_sha256") != row["torque"]
+                )
+            )
+            or inputs != identity
             or saved["backend"] != "mujoco"
             or saved["profile"]["model"] != "op3"
             or audit(folder / "trace.csv", saved) != row["trace"]
@@ -142,6 +154,9 @@ def verify(root, horizons, repeat):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--fast", action="store_true", help="Benchmark the native kernel"
+    )
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--repeat", type=int, default=10)
     parser.add_argument("--steps", nargs="+", type=int, default=[4, 50, 100])
@@ -164,7 +179,7 @@ def main():
         return
     root = prepare(args.out)
     tasks = [
-        (root, n, i)
+        (root, n, i, args.fast)
         for n in sorted(args.steps, reverse=True)
         for i in range(args.repeat)
     ]
@@ -173,6 +188,7 @@ def main():
         rows = list(pool.map(trial, tasks))
     elapsed = perf_counter() - start
     report = {
+        "kernel": "cpp" if args.fast else "reference",
         "jobs": args.jobs,
         "repeat": args.repeat,
         "wall_s": elapsed,
