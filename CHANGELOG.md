@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 2.0.0
+
+- Added [Humanoid Studio](docs/studio.md) for synchronized mesh replay, live simulation controls and offline reports.
+- Added model import, gain screening, disturbance validation and optional video export.
+
 ## 1.9.0
 
 - Added [automatic model adaptation](docs/adaptation.md) with backend-specific profiles and validation before YAML export.

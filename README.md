@@ -18,6 +18,12 @@ Four independent four-step simulations, aligned by simulation time and shown at 
 | Berkeley Lite, dynamic latency | **30/30** recoveries per backend with 0–15 ms simulated delay | [Validation scenarios](docs/dynamic-recovery.md) |
 | OP3 and Lite, walk-v1 | **28/28** cases passed with the opt-in Lite controller | [Disturbance protocol](docs/robustness.md) |
 
+## Humanoid Studio
+
+![Humanoid Studio showing synchronized OP3 and Berkeley Lite simulations](docs/studio.png)
+
+Run `hpc studio op3 berkeley-lite-endurance --out runs/pair` and open `runs/pair/studio.html` to replay synchronized walking experiments. The [Studio guide](docs/studio.md) covers live controls, comparison, video export and model validation.
+
 ## Quick start
 
 Requires Python 3.11–3.13 and a C++17 compiler. On Ubuntu install `build-essential python3-dev python3-venv` for your Python version. On macOS install Xcode Command Line Tools.

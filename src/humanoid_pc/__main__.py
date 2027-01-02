@@ -192,10 +192,20 @@ def main():
         sub.add_argument(
             "--backend", choices=["mock", "mujoco", "virtual_can"], default="mujoco"
         )
+    from .studio import cli as studio
+
+    studio.register(commands)
+    from . import experiments
+
+    experiments.register(commands)
     args = parser.parse_args()
     if args.cmd == "can":
         return cli.run(args)
     try:
+        if args.cmd in ("import", "optimize", "validate"):
+            return experiments.execute(args)
+        if args.cmd in ("studio", "visualize"):
+            return studio.execute(args)
         if args.cmd in ("sweep", "compare-runs"):
             return sweep.execute(args)
         if args.cmd == "inspect":

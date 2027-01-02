@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humanoid Studio</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#0a1522;color:#e2edf8}
+body{max-width:1500px;margin:auto;padding:1rem 3%}
+header,section,.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+header{justify-content:space-between}h1{font-size:1.5rem;letter-spacing:-.04em}
+section{background:#132536;padding:1rem;border-radius:12px}
+button,select,input[type=number]{font:inherit;border:1px solid #415b70;border-radius:6px;background:#1b3246;padding:.45rem;color:inherit}
+button{cursor:pointer}button:hover{background:#295473}
+#play{background:#66e2c5;color:#092432;font-weight:bold;min-width:5rem}
+#time{flex:1;min-width:140px;accent-color:#66e2c5}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1rem;margin:1rem 0}
+article{background:#102031;border-radius:12px;padding:1rem;min-width:0}
+h2{font-size:1.1rem;margin:0;overflow-wrap:anywhere}
+canvas{width:100%;display:block;touch-action:none}
+.scene{cursor:grab;aspect-ratio:1.5}
+.metrics{font-variant-numeric:tabular-nums;line-height:1.6;color:#c2d7e8}
+.legend,small{color:#a8c3d8;font-size:.85rem}
+.legend b{color:#65e3c7}.legend strong{color:#f5cc62}.legend em{color:#ff997f;font-style:normal}
+.controls{margin-top:1rem}input[type=number]{width:4rem}
+#status{color:#ffbe96}label{white-space:nowrap}
+</style>
+<header><h1>Humanoid Studio</h1><span id="meta"></span></header>
+<section>
+<button id="play">Play</button>
+<select id="rate" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>5×</option><option>10×</option></select>
+<input type="range" id="time" aria-label="Simulation time" min="0" step=".002" value="0">
+<output id="clock"></output>
+<button id="failure">First failure</button>
+<button id="reset">Reset view</button>
+</section>
+<p class="legend"><b>● Center of mass</b><strong>◆ Capture point</strong><em>● Contact force</em> Drag to orbit · Scroll to zoom · Select a joint to inspect its torque</p>
+<div id="panels"></div>
+<p id="status" role="status"></p>
+<script>
+"use strict";
+const data=/*EXPERIMENT*/;
+const byId=id=>document.getElementById(id);
+const live=!data.trials[0].frames;
+const slider=byId("time"),play=byId("play");
+let az=.72, el=.18, zoom=1, running=false, t=0, last=0;
+let duration=0;
+const failures=data.trials.map(x=>x.result?.first_failure_s).filter(x=>x!=null);
+byId("meta").textContent=data.backend+"  /  "+data.steps+" steps  /  500 Hz  /  "+(live?"Live":"Replay");
+byId("failure").hidden=!failures.length;
+byId("failure").onclick=()=>{running=false;t=Math.max(0,Math.min(...failures)-.5);byId("rate").selectedIndex=0;draw()};
+byId("reset").onclick=()=>{az=.72;el=.18;zoom=1;draw()};
+function element(tag,parent,content=""){
+ const node=document.createElement(tag);node.textContent=content;parent.append(node);return node;
+}
+function control(index,values){
+ fetch(location.pathname,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index,...values})})
+ .then(res=>{if(!res.ok)throw Error("Invalid control")}).catch(e=>byId("status").textContent=e.message);
+}
+const views=data.trials.map((trial,index)=>{
+ const panel=element("article",byId("panels"));
+ const title=element("h2",panel,trial.profile+" · "+trial.controller);
+ const canvas=element("canvas",panel);canvas.className="scene";canvas.width=780;canvas.height=520;
+ const metrics=element("div",panel);metrics.className="metrics";
+ const plot=element("canvas",panel);plot.width=780;plot.height=144;
+ const joint=element("select",panel);joint.setAttribute("aria-label","Joint torque");
+ trial.joints.forEach(n=>element("option",joint,n));
+ const torque=element("span",panel);
+ joint.onchange=draw;
+ let drag;
+ canvas.onpointerdown=e=>{
+  if(live&&e.shiftKey){control(index,{push:e.offsetX<canvas.clientWidth/2?-.05:.05});return}
+  drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{
+  if(!drag)return;
+  az+=(e.clientX-drag[0])*.012;el=Math.max(-.9,Math.min(1.45,el+(e.clientY-drag[1])*.009));
+  drag=[e.clientX,e.clientY];draw();
+ };
+ canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+ canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(3,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));draw()};
+ if(live){
+  trial.frames=[];
+  element("small",panel,"Shift-click either half of the scene to apply a lateral push.");
+  const controls=element("div",panel);controls.className="controls";
+  const inputs={};
+  for(const key of ["kp","kd"]){
+   const field=element("label",controls,key.toUpperCase()+" ");
+   const input=element("input",field);input.type="number";input.step=".01";input.value=trial[key];inputs[key]=input;
+  }
+  element("button",controls,"Apply gains").onclick=()=>control(index,{kp:+inputs.kp.value,kd:+inputs.kd.value});
+  for(const sign of [-1,1])element("button",controls,sign<0?"Push right":"Push left").onclick=()=>control(index,{push:sign*.05});
+ }
+ return {trial,canvas,metrics,plot,joint,torque,title};
+});
+function render(view){
+ const {trial,canvas,metrics,plot,joint,torque}=view;
+ const frames=trial.frames;
+ if(!frames.length)return;
+ const f=t>=frames.at(-1).time?frames.at(-1):frames[Math.min(frames.length-1,Math.max(0,Math.round((t-.002)/.02)))];
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#0a1928";ctx.fillRect(0,0,780,520);
+ const scale=zoom*360/trial.extent;
+ const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ const center=f.com;
+ function project(x,y,z){
+  x-=center[0];y-=center[1];z-=trial.extent*.5;
+  const depth=x*sa+y*ca;
+  return [390+scale*(x*ca-y*sa),260-scale*(z*ce-depth*se),depth*ce+z*se];
+ }
+ function path(points,color,fill=false,width=1){
+  if(!points.length)return;
+  ctx.beginPath();points.forEach(p=>ctx.lineTo(p[0],p[1]));
+  if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ }
+ const grid=trial.height/5;
+ for(let i=-8;i<=8;i++){
+  const x=Math.round(center[0]/grid)*grid,y=Math.round(center[1]/grid)*grid;
+  path([project(x+i*grid,y-8*grid,0),project(x+i*grid,y+8*grid,0)],"#20394b");
+  path([project(x-8*grid,y+i*grid,0),project(x+8*grid,y+i*grid,0)],"#20394b");
+ }
+ const points=f.contacts.map(c=>c.slice(0,2)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const hull=[];
+ for(const order of [points,[...points].reverse()]){
+  const side=[];
+  for(const p of order){
+   while(side.length>=2){
+    const a=side.at(-2),b=side.at(-1);
+    if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0]))break;
+    side.pop();
+   }
+   side.push(p);
+  }
+  hull.push(...side.slice(0,-1));
+ }
+ path(hull.map(p=>project(...p,0)),"#4bd8ae55",true);
+ const triangles=[];
+ trial.shapes.forEach((shape,i)=>{
+  const m=f.transforms[i];
+  const vertices=shape.points.map(([x,y,z])=>project(m[0]+m[3]*x+m[4]*y+m[5]*z,m[1]+m[6]*x+m[7]*y+m[8]*z,m[2]+m[9]*x+m[10]*y+m[11]*z));
+  for(const [a,b,c] of shape.faces){
+   const p=vertices[a],q=vertices[b],r=vertices[c];
+   const u=q.map((v,j)=>v-p[j]),v=r.map((w,j)=>w-p[j]);
+   u[0]/=scale;u[1]/=scale;v[0]/=scale;v[1]/=scale;
+   const nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];
+   const shade=Math.abs((nx*.35-ny*.65+nz*.68)/(Math.hypot(nx,ny,nz)||1));
+   triangles.push([p[2]+q[2]+r[2],p,q,r,shape.foot<0?206:165,30+shade*47]);
+  }
+ });
+ triangles.sort((a,b)=>a[0]-b[0]);
+ for(const [,p,q,r,h,l] of triangles)path([p,q,r],"hsl("+h+" 42% "+l+"%)",true);
+ function dot(p,color,size){
+  ctx.beginPath();ctx.arc(p[0],p[1],size,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+ }
+ for(const [x,y,force] of f.contacts){
+  path([project(x,y,0),project(x,y,trial.height*.35*force/trial.weight)],"#ff997f",3);
+  dot(project(x,y,0),"#ff997f",4);
+ }
+ path([project(...center),project(center[0],center[1],0)],"#65e3c7",2);
+ dot(project(...center),"#65e3c7",7);dot(project(...f.capture,0),"#f5cc62",6);
+ const result=trial.result;
+ const state=result?(result.passed?"PASS":"FAIL at "+result.first_failure_s.toFixed(2)+" s"):"Live";
+ metrics.textContent=state+" · "+f.time.toFixed(2)+" s · Tilt "+f.tilt.toFixed(2)+"° · L "+f.loads[0].toFixed(1)+" N · R "+f.loads[1].toFixed(1)+" N";
+ const g=plot.getContext("2d");
+ g.fillStyle="#0a1928";g.fillRect(0,0,780,144);
+ const max=frames.reduce((peak,x)=>Math.max(peak,x.tilt),5);
+ const x=frame=>frame.time/duration*780;
+ g.strokeStyle="#65e3c7";g.beginPath();frames.forEach(frame=>g.lineTo(x(frame),75-frame.tilt/max*65));g.stroke();
+ g.fillStyle="#b2c9df";g.font="16px system-ui";g.fillText("Tilt · "+max.toFixed(1)+"°",8,19);
+ const j=joint.selectedIndex;
+ frames.forEach((frame,i)=>{
+  const ratio=frame.torque[j]/trial.limits[j];
+  g.fillStyle="hsl("+(ratio<0?202:18)+" 85% "+(17+Math.abs(ratio)*56)+"%)";
+  g.fillRect(x(frame),85,Math.max(1,780*.02/duration),35);
+ });
+ g.fillStyle="#b2c9df";g.fillText("Torque · blue negative / orange positive",8,139);
+ if(result?.first_failure_s!=null){g.fillStyle="#ff765e";g.fillRect(result.first_failure_s/duration*780,0,3,120)}
+ g.fillStyle="#fff";g.fillRect(t/duration*780,0,2,120);
+ torque.textContent="  "+f.torque[j].toFixed(3)+" N·m";
+}
+function draw(){
+ duration=Math.max(.002,...views.map(v=>v.trial.frames.at(-1)?.time||0));
+ slider.max=duration;slider.value=t;
+ byId("clock").textContent=t.toFixed(2)+" / "+duration.toFixed(2)+" s";
+ play.textContent=running?"Pause":"Play";
+ views.forEach(render);
+}
+slider.oninput=()=>{running=false;t=+slider.value;draw()};
+play.onclick=()=>{if(t>=duration)t=0;running=!running;last=performance.now();draw()};
+function animate(now){
+ if(running&&now-last>=32){
+  t=Math.min(duration,t+(now-last)*parseFloat(byId("rate").value)/1000);
+  last=now;if(t>=duration)running=false;draw();
+ }
+ requestAnimationFrame(animate);
+}
+async function poll(){
+ try{
+  const res=await fetch(location.pathname+"/frames/"+views.map(v=>v.trial.frames.length).join(","));
+  const delta=await res.json();
+  delta.forEach((frames,i)=>views[i].trial.frames.push(...frames));
+  t=Math.max(0,...views.map(v=>v.trial.frames.at(-1)?.time||0));
+  draw();setTimeout(poll,100);
+ }catch{byId("status").textContent="Live session ended. Open studio.html for the completed report."}
+}
+if(live){play.hidden=slider.hidden=byId("rate").hidden=true;poll()}
+else{draw();requestAnimationFrame(animate)}
+</script>
+</html>
