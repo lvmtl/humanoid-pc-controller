@@ -4,9 +4,19 @@
 [![Version](https://img.shields.io/github/v/tag/lvmtl/humanoid-pc-controller?sort=semver)](https://github.com/lvmtl/humanoid-pc-controller/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Check a humanoid URDF or MJCF before you tune a controller.** Find the joint or foot that blocks simulation, generate a walking profile and test balance in MuJoCo. Compare controller revisions under the same step changes, pushes and delays on a laptop. No robot hardware is required.
+**Simulate humanoid walking, test balance under disturbances and compare controllers at 500 Hz in MuJoCo.** Start with a packaged robot or inspect your own URDF or MJCF model.
 
-[Quick start](#quick-start) · [Diagnose a model](docs/inspection.md) · [Stress-test walking](#stress-test-a-controller) · [Compare robots](#compare-robots) · [Port a controller](docs/portable-walk.md) · [Walking demo](#walking-demo) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Project site](https://lvmtl.github.io/humanoid-pc-controller/) · [Model support](#model-compatibility) · [Recovery](#test-recovery-under-disturbances) · [Benchmarks](docs/performance.md) · [Contributing](CONTRIBUTING.md)
+
+![Synchronized skeleton replays of OP3, Berkeley Lite, Unitree G1 and Booster T1](docs/media/walking.gif)
+
+Four independent four-step simulations, aligned by simulation time and shown at 2× speed. [Watch the video](https://lvmtl.github.io/humanoid-pc-controller/media/walking.mp4) · [Reproduce the walks](docs/portable-walk.md)
+
+| Experiment | Measured result | Evidence |
+| --- | --- | --- |
+| OP3, 50 steps | **8.82 s** median across ten C++ runs on Apple Silicon | [Timing and identical trace and torque hashes](docs/performance.md) |
+| Berkeley Lite, dynamic latency | **30/30** recoveries per backend with 0–15 ms simulated delay | [Validation scenarios](docs/dynamic-recovery.md) |
+| OP3 and Lite, walk-v1 | **28/28** cases passed with the opt-in Lite controller | [Disturbance protocol](docs/robustness.md) |
 
 ## Quick start
 
@@ -18,11 +28,13 @@ cd humanoid-pc-controller
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install .
-hpc inspect op3 --support --walk --out runs/op3
+python -m pip install . "mujoco==4.2.0"
+hpc portable-walk op3 --out runs/op3
 ```
 
-Open `runs/op3/report.md` to see the model checks, balance result and four measured steps. For machine-readable results use `report.json`.
+Open `runs/op3/summary.json` for the four measured steps and acceptance checks. The full trace is in `runs/op3/trace.csv`. For a model inspection, run `hpc inspect op3 --support --walk --out runs/inspection`.
+
+On Apple Silicon or Linux x86-64, try `hpc portable-walk op3 --fast --steps 50 --out runs/native50`. [Watch the timing comparison](https://lvmtl.github.io/humanoid-pc-controller/media/benchmark.mp4).
 
 ## Model compatibility
 
@@ -80,6 +92,10 @@ A wrong foot name produces a specific suggestion before the simulation starts.
 Run a portable trial with `--diagnostics` to record per-joint torque, tracking error, foot slip and support changes. The [Lite gain study](docs/lite-gains.md) compares 56 short trials and eight 50-step walks. Lowering KP recovered both left-push cases but increased tracking error. An experimental simulator predictor completed all eight delayed trials using a known command queue.
 
 ## Test recovery under disturbances
+
+![Tilt during a changing-delay trial with a scheduled lateral push](docs/media/recovery.gif)
+
+In this paired Lite trial, the fixed estimator stopped at 8.37 s, before the scheduled push at 8.43 s. Dynamic feedback completed all four steps. [Watch the video](https://lvmtl.github.io/humanoid-pc-controller/media/recovery.mp4) · [Replay the experiment](docs/dynamic-recovery.md#reproduce)
 
 The [v1.7 dynamic Lite controller](docs/dynamic-recovery.md) recovered 30/30 frozen variable-delay scenarios on each backend with simulated latency from 0 to 15 ms. The opt-in `hpc sweep --dynamic-lite` profile passed 28/28 walk-v1 cases. The default sweep remains unchanged.
 

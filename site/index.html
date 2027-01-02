@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid PC Controller | MuJoCo walking and recovery</title>
+<meta name="description" content="Run humanoid walking experiments, inspect models and compare recovery under changing latency.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">Humanoid PC Controller</a><nav><a href="#start">Quick start</a><a href="https://github.com/lvmtl/humanoid-pc-controller">GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div><small>MuJoCo · Python · C++</small>
+<h1>Test how a humanoid walks and recovers.</h1>
+<p>Run a 500 Hz simulation on your computer. Inspect foot contact, replay a disturbance and compare the joint torques from two controllers.</p>
+<a class="button" href="#start">Run your first walk</a> <a href="https://github.com/lvmtl/humanoid-pc-controller/releases/tag/v1.8.0">v1.8.0 release</a></div>
+<video controls playsinline muted preload="metadata" poster="walking.png" src="media/walking.mp4" aria-label="Four synchronized skeleton replays at twice simulation speed"></video>
+</section>
+<p class="caption">Four separate four-step simulations, aligned by simulation time. The skeletons show body positions for OP3, Berkeley Lite, Unitree G1 and Booster T1.</p>
+<section class="results">
+<article><h2>8.82 seconds for 50 steps</h2>
+<video controls playsinline muted preload="metadata" poster="benchmark.png" src="media/benchmark.mp4" aria-label="OP3 elapsed time comparison"></video>
+<p>Ten OP3 runs on Apple Silicon had identical CSV and torque hashes to the Python reference. The C++ median was 8.82 seconds. A single Python rerun took 35.55 seconds.</p>
+<a href="https://github.com/lvmtl/humanoid-pc-controller/blob/main/docs/performance.md">Benchmark and reproduction commands</a></article>
+<article><h2>Recovery under changing delay</h2>
+<video controls playsinline muted preload="metadata" poster="recovery.png" src="media/recovery.mp4" aria-label="Berkeley Lite tilt before and after a scheduled push"></video>
+<p>The fixed estimator stopped at 8.37 seconds, before the scheduled push at 8.43 seconds. Dynamic feedback completed all four steps. It also recovered in 30 of 30 validation scenarios on each backend.</p>
+<a href="https://github.com/lvmtl/humanoid-pc-controller/blob/main/docs/dynamic-recovery.md">Recovery protocol and results</a></article>
+</section>
+<section id="start"><h2>Run OP3 locally</h2>
+<p>Use Python 3.11–3.13 and a C++17 compiler. The first walk writes a 500 Hz trace and an acceptance report to a new directory.</p>
+<pre><code>git clone https://github.com/lvmtl/humanoid-pc-controller.git
+cd humanoid-pc-controller
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install . "mujoco==4.2.0"
+hpc portable-walk op3 --out runs/op3</code></pre>
+<p>Read <code>runs/op3/summary.json</code> for step events, peak tilt and the final hold. Try <code>--fast</code> on Apple Silicon or Linux x86-64 with MuJoCo 4.2.0.</p>
+<a href="https://github.com/lvmtl/humanoid-pc-controller/blob/main/docs/inspection.md">Inspect your own URDF or MJCF</a></section>
+</main>
+<footer>Simulation research · MIT license · <a href="https://github.com/lvmtl/humanoid-pc-controller/blob/main/CONTRIBUTING.md">Contribute</a></footer>
+</body>
+</html>
