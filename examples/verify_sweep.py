@@ -86,11 +86,16 @@ def compare_reference(folder, out):
         **instrumented,
         "humanoid_pc.walk_suite": "518e3ad037d50b417a1ccaab74b23c9ea4170713f294eb471e4e6bbe1e12dcb4",
     }
+    unified = {
+        **selectable,
+        "humanoid_pc.walk_suite": "77103fa017f36aaf2836e0c0ed5a87e88ca6462f631727d8ed4e0dfe0557ec88",
+    }
     if candidate["fixture"] not in (
         original["fixture"],
         reviewed,
         instrumented,
         selectable,
+        unified,
     ):
         raise ValueError("Unreviewed simulation or measurement fixture")
     diff = compare(reference, folder, out, allow_input_changes=True)

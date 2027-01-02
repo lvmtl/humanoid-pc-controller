@@ -122,6 +122,13 @@ def matches_sources(sources, frozen):
         **selectable,
         "humanoid_pc.portable_walk": "8bfcc6c9aabe38d24defc29a6713cc47b62a72ee3d998dc13c0ecdafc489bee6",
     }
+    # v1.9 shares controller setup and dispatch across the walking experiments.
+    unified = {
+        **native_option,
+        "humanoid_pc.portable_walk": "9c335813c38b43d65b2d83b540489b57dbdaf62dcd86ccc4edbf780d3c7c9b83",
+        "humanoid_pc.walk_suite": "77103fa017f36aaf2836e0c0ed5a87e88ca6462f631727d8ed4e0dfe0557ec88",
+        "humanoid_pc.recovery": "03a0546bfd4e5ac6075768a8f5c56358ace7832bcca28d252ff0a288977dd6db",
+    }
     return sources in (
         frozen["sources"],
         reviewed,
@@ -129,6 +136,7 @@ def matches_sources(sources, frozen):
         position_only,
         selectable,
         native_option,
+        unified,
     )
 
 

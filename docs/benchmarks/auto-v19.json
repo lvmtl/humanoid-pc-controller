@@ -1,0 +1,86 @@
+[
+  {
+    "model": "op3",
+    "backend": "mujoco",
+    "elapsed_s": 8.305814416031353,
+    "adaptation": {
+      "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 0.14515415616426441,
+    "trace_sha256": "ec430ea23fb349fd2cba591b4ae4b4667f91d99b22da48e4df82ae186ea6796d"
+  },
+  {
+    "model": "op3",
+    "backend": "virtual_can",
+    "elapsed_s": 17.584782332996838,
+    "adaptation": {
+      "source_sha256": "41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 0.14341520800830398,
+    "trace_sha256": "1c64292a23fe0a07d971ba2d2be791d70a03c340454b96cc1f64fb14d4adf2f6"
+  },
+  {
+    "model": "lite",
+    "backend": "mujoco",
+    "elapsed_s": 8.277204166981392,
+    "adaptation": {
+      "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 2.2066331515474156,
+    "trace_sha256": "420e4c87b0e94745b74242e3c5ce0a9f348faed26e7d2e82872a33d9317e0597"
+  },
+  {
+    "model": "lite",
+    "backend": "virtual_can",
+    "elapsed_s": 20.964665333973244,
+    "adaptation": {
+      "source_sha256": "38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 2.2171608396171227,
+    "trace_sha256": "4541fde8456af33a3bb8f4646b920fba7ea77371da2fc8a82f2b2d405b23c2a6"
+  },
+  {
+    "model": "g1",
+    "backend": "mujoco",
+    "elapsed_s": 7.232370625017211,
+    "adaptation": {
+      "source_sha256": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 2.1597350555879298,
+    "trace_sha256": "6be74b5f0e2e5f53a41b2b7efc120bff610f2f1d514898c1a48c49048dcc52f2"
+  },
+  {
+    "model": "t1",
+    "backend": "mujoco",
+    "elapsed_s": 6.129939332953654,
+    "adaptation": {
+      "source_sha256": "10fb8b71033e485504c6a5006c3dbab4657a162554e4c0579b762037dd8f6c37",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 3.5824960629455536,
+    "trace_sha256": "0ceb45e4adb143f89e8e882e9eff7f89034c73e5aea3f806db1922983cfbe8bc"
+  },
+  {
+    "model": "t1",
+    "backend": "virtual_can",
+    "elapsed_s": 13.887431084061973,
+    "adaptation": {
+      "source_sha256": "10fb8b71033e485504c6a5006c3dbab4657a162554e4c0579b762037dd8f6c37",
+      "method": "catalog"
+    },
+    "steps": 4,
+    "peak_tilt_deg": 3.299646626667322,
+    "trace_sha256": "9f3aec8275773ceebb7d8b9f0d7b337aac764d8f9d48986e2bf2fc0c30f98cb2"
+  }
+]

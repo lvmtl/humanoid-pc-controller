@@ -1,6 +1,7 @@
 """Diagnose model and profile compatibility with the simulation fixtures."""
 
 import difflib
+import hashlib
 import os
 import platform
 import re
@@ -479,12 +480,22 @@ def inspect_model(
     support=False,
     walk=False,
     write_profile=None,
+    auto=False,
     out="runs/inspect",
 ):
     """Inspect a model or a walking profile. Static inspection writes nothing by default."""
     if (model is None) == (profile is None) or backend not in ("mujoco", "virtual_can"):
         raise ValueError("Supply exactly one model or profile and a supported backend.")
+    if auto:
+        if profile is not None or not write_profile or feet is not None:
+            raise ValueError(
+                "Automatic adaptation requires a model and --write-profile without foot overrides"
+            )
+        if Path(write_profile).exists():
+            raise ValueError("Choose a new --write-profile path")
+        support = walk = True
     check = Inspection(backend, support, walk)
+    trials_done = False
     source, config = None, {}
     try:
         if profile is not None or str(model) in MODELS:
@@ -509,7 +520,37 @@ def inspect_model(
             config = {"model": source.name}
         if feet is not None:
             config["feet"] = list(feet)
+        if auto:
+            path = MODELS.get(str(source), Path(source))
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            registry = yaml.safe_load(
+                (portable_walk.PROFILES / "adaptation.yaml").read_text()
+            )
+            template = registry.get(digest, {}).get(backend)
+            config = {"model": config["model"], **(template or {})}
+            check.report["adaptation"] = {
+                "source_sha256": digest,
+                "method": "catalog" if template else "inference",
+            }
         check.static(source, config)
+        if auto:
+            trials_done = True
+            check.trials(source, config, Path(out))
+            if check.report["passed"]:
+                _write_profile(write_profile, source, config)
+                check.record(
+                    "PASS",
+                    "PROFILE_WRITTEN",
+                    f"Validated and saved {Path(write_profile).name}.",
+                )
+            else:
+                check.record(
+                    "BLOCKED",
+                    "PROFILE_WRITE",
+                    "Automatic validation failed.",
+                    "Review the diagnostics and retry.",
+                )
+            return check.report
         if write_profile is not None:
             if check.report["passed"] or "feet" not in config:
                 _write_profile(write_profile, source, config)
@@ -535,5 +576,6 @@ def inspect_model(
         np.linalg.LinAlgError,
     ) as error:
         check.fail(error)
-    check.trials(source, config, Path(out))
+    if not trials_done:
+        check.trials(source, config, Path(out))
     return check.report

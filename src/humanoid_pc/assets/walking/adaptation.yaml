@@ -1,0 +1,61 @@
+106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489:
+  mujoco:
+    feet:
+    - left_ankle_roll_link
+    - right_ankle_roll_link
+    seed:
+      left_knee_joint: 0.25
+      right_knee_joint: 0.25
+    torque_limit: 60
+    kp: 1
+    kd: 0.1
+    crouch: 0.025
+10fb8b71033e485504c6a5006c3dbab4657a162554e4c0579b762037dd8f6c37:
+  mujoco:
+    feet:
+    - left_foot_link
+    - right_foot_link
+    seed:
+      Left_Knee_Pitch: 0.25
+      Right_Knee_Pitch: 0.25
+    kp: 0.7
+    kd: 0.08
+    crouch: 0.04
+    torque_limit: 50
+  virtual_can:
+    feet:
+    - left_foot_link
+    - right_foot_link
+    seed:
+      Left_Knee_Pitch: 0.25
+      Right_Knee_Pitch: 0.25
+    kp: 1.3
+    kd: 0.14
+    crouch: 0.04
+    torque_limit: 30
+41f0d50aed5d8835a47586c52793fce418283d5ce171576a16e89526febaf8a4:
+  mujoco:
+    feet: &id001
+    - l_ank_roll_link
+    - r_ank_roll_link
+    seed: &id002
+      l_knee: -0.25
+      r_knee: 0.25
+  virtual_can:
+    feet: *id001
+    seed: *id002
+38cbc05fa12a9bfbfb243c1e8aafe4f96576c3d418f343e13ea04a7535920bbb:
+  mujoco:
+    feet: &id003
+    - left_foot
+    - right_foot
+    seed: &id004
+      left_knee_pitch: 0.25
+      right_knee_pitch: 0.25
+    kp: 4.0
+    kd: 0.25
+  virtual_can:
+    feet: *id003
+    seed: *id004
+    kp: 4.0
+    kd: 0.25

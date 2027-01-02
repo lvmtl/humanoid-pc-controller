@@ -267,3 +267,35 @@ def test_unsupported_lower_feet_do_not_select_upper_legs(tmp_path):
     report = inspect_model(path)
     assert report["foot_candidates"] == ["left_ankle", "right_ankle"]
     finding(report, "SOLE_SHAPE")
+
+
+def test_auto_validates_before_publishing(tmp_path):
+    target = tmp_path / "verified.yaml"
+    result = inspect_model("op3", auto=True, write_profile=target, out=tmp_path)
+    assert result["passed"] and result["adaptation"]["method"] == "catalog"
+    assert result["requested"] == {"support": True, "walk": True}
+    assert load_profile(target) == load_profile("op3")
+    original = target.read_bytes()
+    with pytest.raises(ValueError, match="new"):
+        inspect_model("op3", auto=True, write_profile=target, out=tmp_path)
+    assert target.read_bytes() == original
+
+
+def test_auto_rejects_ambiguous_model_without_draft(tmp_path):
+    source = tmp_path / "bad.xml"
+    source.write_text("<mujoco><worldbody><body name='base'/></worldbody></mujoco>")
+    target = tmp_path / "profile.yaml"
+    result = inspect_model(source, auto=True, write_profile=target, out=tmp_path)
+    assert not result["passed"] and not target.exists()
+    assert result["adaptation"]["method"] == "inference"
+
+
+def test_auto_unknown_model_uses_geometry(tmp_path):
+    from humanoid_pc.topology import MODELS
+
+    source = tmp_path / "renamed.urdf"
+    source.write_bytes(MODELS["berkeley-lite"].read_bytes() + b"\n")
+    target = tmp_path / "profile.yaml"
+    result = inspect_model(source, auto=True, write_profile=target, out=tmp_path)
+    assert result["adaptation"]["method"] == "inference"
+    assert result["passed"] and load_profile(target)[0] == source

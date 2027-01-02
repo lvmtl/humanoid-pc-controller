@@ -10,11 +10,8 @@ import numpy as np
 
 from . import portable_walk as walk
 from . import walk_suite as suite
-from .adaptive import AdaptiveWalker
 from .dynamic import DynamicWalker, VariableDelay
-from .prediction import PredictiveWalker
-from .topology import TopologyRobot
-from .virtual_can import FeedbackRangeError
+from .topology import TopologyRobot  # noqa: F401 - retained for existing callers
 
 DT = suite.DT
 DEADLINE = suite.TICKS
@@ -143,8 +140,7 @@ def measure(walker, scenario, gate, rows, *, channel=None):
             else 0.0
         )
         robot.data.xfrc_applied[1, 1] = force
-        raw = walker.command(plan)
-        clipped = np.clip(raw, -robot.limits, robot.limits)
+        raw, clipped, sent, trip = suite.dispatch(walker, delay, plan)
         if channel is not None:
             estimate = getattr(walker, "estimator", None)
             channel.estimates.append(
@@ -152,12 +148,6 @@ def measure(walker, scenario, gate, rows, *, channel=None):
                 if isinstance(walker, DynamicWalker)
                 else (2 * estimate.delay, 0.0)
             )
-        sent = delay.dispatch(clipped)
-        trip = None
-        try:
-            walker.apply(sent)
-        except FeedbackRangeError as error:
-            trip = str(error)
         row = walk.observe(walker, include_slip=True)
         loads = row[7:9]
         row.extend(
@@ -264,23 +254,22 @@ def trial(
     folder.mkdir(parents=True, exist_ok=False)
     rows = []
     gate = SupportGate(enabled, steps)
-    with TopologyRobot(
+    controller = "baseline"
+    if dynamic:
+        controller = "dynamic"
+    elif adaptive:
+        controller = "adaptive"
+    elif predict and scenario and scenario.delay_ticks:
+        controller = "predictive"
+    with walk.walking_session(
         source,
-        backend=backend,
-        feet=config["feet"],
-        torque_limit=config.get("torque_limit", 5.0),
-    ) as robot:
-        gains = (config["seed"], config.get("kp", 8.0), config.get("kd", 0.35))
-        if dynamic:
-            walker = DynamicWalker(robot, *gains)
-        elif adaptive:
-            walker = AdaptiveWalker(robot, *gains)
-        elif predict and scenario and scenario.delay_ticks:
-            walker = PredictiveWalker(robot, *gains, scenario.delay_ticks)
-        else:
-            walker = walk.Walker(robot, *gains)
-        walker.crouch = config.get("crouch", 0.009)
-        walker.steps = steps
+        config,
+        backend,
+        controller=controller,
+        steps=steps,
+        delay_ticks=scenario.delay_ticks if scenario else 0,
+    ) as walker:
+        robot = walker.robot
         # MuJoCo combines friction from both geometries. Set both contact parties.
         if scenario is not None:
             model = robot.model

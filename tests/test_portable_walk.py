@@ -236,3 +236,18 @@ def test_published_comparison_matches_lite_manifest():
         assert trial["failure"] == row["first_failure_s"]
         assert trial["steps"] == [round(event[0], 3) for event in row["steps"]]
         assert trial["samples"][-1][0] == row["simulated_s"]
+
+
+@pytest.mark.parametrize("controller", ["baseline", "predictive", "adaptive", "dynamic"])
+def test_walking_session_owns_robot_and_applies_profile(controller):
+    from humanoid_pc import portable_walk as walk
+
+    source, config = walk.load_profile("berkeley-lite-endurance")
+    with walk.walking_session(
+        source, config, "mujoco", controller=controller, delay_ticks=1, steps=6
+    ) as walker:
+        assert walker.steps == 6 and walker.kp == config["kp"]
+        raw, clipped = walker.step(0)
+        assert raw.shape == clipped.shape == walker.robot.limits.shape
+        assert walker.robot.data.time == 0.002
+    assert walker.robot.closed

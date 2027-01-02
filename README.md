@@ -71,6 +71,7 @@ Run `hpc portable-walk berkeley-lite-endurance --steps 50 --out runs/lite-50` to
 
 ## Inspect your own model
 
+Use `hpc inspect ./robot.urdf --auto --write-profile runs/verified.yaml --out runs/validation` to select or infer a profile and save it after support and four-step walking checks pass. See [automatic adaptation](docs/adaptation.md) for the seven verified model and backend combinations.
 ```sh
 hpc inspect ./robot.urdf --write-profile runs/robot.yaml
 # Review the inferred feet and knee bends, then run the profile.

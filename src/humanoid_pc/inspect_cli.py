@@ -24,6 +24,11 @@ def register(commands):
     parser.add_argument(
         "--support", action="store_true", help="Test balance with a lateral push"
     )
+    parser.add_argument(
+        "--auto",
+        action="store_true",
+        help="Select or infer a profile, test support and walking, then save only on success",
+    )
     parser.add_argument("--walk", action="store_true", help="Run the four-step trial")
     parser.add_argument(
         "--write-profile",

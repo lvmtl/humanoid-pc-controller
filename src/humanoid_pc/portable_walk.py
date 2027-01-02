@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import platform
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -224,6 +225,65 @@ TRACE_FIELDS = [
     "tilt_deg",
     "other_contact",
 ]
+
+
+@contextmanager
+def walking_session(
+    source,
+    config,
+    backend,
+    *,
+    controller="baseline",
+    delay_ticks=0,
+    steps=4,
+    kp_scale=1.0,
+):
+    """Own the robot and controller for a single walking experiment."""
+    feet = config["feet"]
+    if len(feet) != 2 or feet[0] == feet[1]:
+        raise ValueError("expected two different feet")
+    with TopologyRobot(
+        source, backend=backend, feet=feet, torque_limit=config.get("torque_limit", 5.0)
+    ) as robot:
+        yield create_walker(
+            robot,
+            config,
+            controller=controller,
+            delay_ticks=delay_ticks,
+            steps=steps,
+            kp_scale=kp_scale,
+        )
+
+
+def create_walker(
+    robot, config, *, controller="baseline", delay_ticks=0, steps=4, kp_scale=1.0
+):
+    """Build a controller for an open robot session using one profile contract."""
+    validate_steps(steps)
+    if type(delay_ticks) is not int or delay_ticks < 0:
+        raise ValueError("Expected a nonnegative integer delay")
+    if not np.isfinite(kp_scale) or kp_scale <= 0:
+        raise ValueError("Expected a finite positive gain scale")
+    gains = (config["seed"], config.get("kp", 8.0) * kp_scale, config.get("kd", 0.35))
+    if controller == "baseline":
+        walker = Walker(robot, *gains)
+    elif controller == "predictive":
+        from .prediction import PredictiveWalker
+
+        walker = PredictiveWalker(robot, *gains, delay_ticks)
+    elif controller == "adaptive":
+        from .adaptive import AdaptiveWalker
+
+        walker = AdaptiveWalker(robot, *gains)
+    elif controller == "dynamic":
+        from .dynamic import DynamicWalker
+
+        walker = DynamicWalker(robot, *gains)
+    else:
+        raise ValueError(f"Unknown walking controller: {controller}")
+    walker.crouch = config.get("crouch", 0.009)
+    walker.steps = steps
+    return walker
 
 
 def observe(walker, *, include_slip=False):
@@ -474,25 +534,11 @@ def _save(out, report):
 def _simulate(
     stream, progress, source, config, backend, steps, heading_gain, diagnostics, fast
 ):
-    feet = config["feet"]
-    if len(feet) != 2 or feet[0] == feet[1]:
-        raise ValueError("expected two different feet")
-    from contextlib import ExitStack
-
     with ExitStack() as stack:
-        robot = stack.enter_context(
-            TopologyRobot(
-                source,
-                backend=backend,
-                feet=config["feet"],
-                torque_limit=config.get("torque_limit", 5.0),
-            )
+        walker = stack.enter_context(
+            walking_session(source, config, backend, steps=steps)
         )
-        walker = Walker(
-            robot, config["seed"], config.get("kp", 8.0), config.get("kd", 0.35)
-        )
-        walker.crouch = config.get("crouch", 0.009)
-        walker.steps = steps
+        robot = walker.robot
         walker.heading_gain = heading_gain
         if diagnostics:
             from .walk_diagnostics import Diagnostics

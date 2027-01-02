@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from . import portable_walk as walk
-from .topology import MODELS, TopologyRobot
+from .topology import MODELS
 from .virtual_can import FeedbackRangeError
 
 DT = 0.002
@@ -101,6 +101,21 @@ def write_json(path, data):
     )
 
 
+def dispatch(walker, delay, tick, step_scale=1.0, *, prefill=False):
+    """Apply one bounded command and retain the observation after a drive trip."""
+    raw = walker.command(tick, step_scale)
+    clipped = np.clip(raw, -walker.robot.limits, walker.robot.limits)
+    if prefill:
+        delay.queue = deque(clipped.copy() for _ in range(len(delay.queue)))
+    sent = delay.dispatch(clipped)
+    trip = None
+    try:
+        walker.apply(sent)
+    except FeedbackRangeError as error:
+        trip = str(error)
+    return raw, clipped, sent, trip
+
+
 def measure(walker, case, rows, *, recorder=None, prefill=False):
     robot = walker.robot
     delay = TorqueDelay(case.delay_ticks, len(robot.names))
@@ -109,17 +124,9 @@ def measure(walker, case, rows, *, recorder=None, prefill=False):
     for tick in range(TICKS):
         force = case.force(tick, walker.weight)
         robot.data.xfrc_applied[1, 1] = force
-        raw = walker.command(tick, case.step_scale)
-        clipped = np.clip(raw, -robot.limits, robot.limits)
-        if prefill and tick == 0:
-            delay.queue = deque(clipped.copy() for _ in range(case.delay_ticks))
-        dispatched = delay.dispatch(clipped)
-        trip = None
-        try:
-            walker.apply(dispatched)
-        except FeedbackRangeError as error:
-            # The physics step is complete. Retain this observation and end the trial.
-            trip = str(error)
+        raw, clipped, dispatched, trip = dispatch(
+            walker, delay, tick, case.step_scale, prefill=prefill and tick == 0
+        )
         q = robot.position
         margin = np.minimum(q - robot.bounds[:, 0], robot.bounds[:, 1] - q)
         row = [
@@ -239,25 +246,16 @@ def trial(model, backend, name, out, kp_scale=1.0, dynamic_lite=False):
             walk.PROFILES / "berkeley-lite-sweep.yaml" if use_dynamic else model
         )
         result["profile"] = profile
-        with TopologyRobot(
+        if use_dynamic:
+            result["controller"] = "dynamic"
+        with walk.walking_session(
             source,
-            feet=profile["feet"],
-            backend=backend,
-            torque_limit=profile.get("torque_limit", 5.0),
-        ) as robot:
-            controller = walk.Walker
-            if use_dynamic:
-                from .dynamic import DynamicWalker
-
-                controller = DynamicWalker
-                result["controller"] = "dynamic"
-            walker = controller(
-                robot,
-                profile["seed"],
-                profile.get("kp", 8.0) * kp_scale,
-                profile.get("kd", 0.35),
-            )
-            walker.crouch = profile.get("crouch", 0.009)
+            profile,
+            backend,
+            controller=result.get("controller", "baseline"),
+            kp_scale=kp_scale,
+        ) as walker:
+            robot = walker.robot
             result.update(
                 height_m=float(walker.height),
                 weight_n=float(walker.weight),

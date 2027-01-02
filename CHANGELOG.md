@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.9.0
+
+- Added [automatic model adaptation](docs/adaptation.md) with backend-specific profiles and validation before YAML export.
+- Unified walking controller initialization and torque dispatch across portable walking, disturbance sweeps and recovery experiments.
+
 ## 1.8.0
 
 - Added opt-in native walking for direct MuJoCo, with the original 500 Hz control loop and full CSV recording.
